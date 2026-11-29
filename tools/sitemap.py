@@ -41,6 +41,7 @@ PAGES = [
     ("sites-web-ia/",    "sites-web-ia/index.html"),
     ("saas-sur-mesure/", "saas-sur-mesure/index.html"),
     ("developpeur-wordpress/", "developpeur-wordpress/index.html"),
+    ("consultant-geo/",  "consultant-geo/index.html"),
     ("sous-traitance/",  "sous-traitance/index.html"),
     ("ia-maitrisee/",    "ia-maitrisee/index.html"),
     ("a-propos/",        "a-propos/index.html"),
