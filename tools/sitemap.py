@@ -29,7 +29,7 @@ PAGES = [
     ("articles/classer-renommer-documents-ocr-ia/", "articles/classer-renommer-documents-ocr-ia/index.html"),
     ("articles/agent-ia-chatbot-ou-automatisation/", "articles/agent-ia-chatbot-ou-automatisation/index.html"),
     ("articles/agence-ia-ou-consultant-independant/", "articles/agence-ia-ou-consultant-independant/index.html"),
-    ("articles/agent-ia-odoo/", "articles/agent-ia-odoo/index.html"),
+    ("articles/extraire-donnees-document-erp/", "articles/extraire-donnees-document-erp/index.html"),
     ("articles/automatiser-reponses-clients-ia/", "articles/automatiser-reponses-clients-ia/index.html"),
     ("articles/logiciel-metier-sur-mesure-ou-logiciel-du-marche/", "articles/logiciel-metier-sur-mesure-ou-logiciel-du-marche/index.html"),
     ("articles/ia-rgpd-ai-act-donnees-entreprise/", "articles/ia-rgpd-ai-act-donnees-entreprise/index.html"),

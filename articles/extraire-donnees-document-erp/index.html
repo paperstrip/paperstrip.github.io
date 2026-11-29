@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#17161C">
+
+<title>Extraire les données d'un document vers l'ERP avec l'IA</title>
+<meta name="description" content="Un agent IA lit les documents entrants, retrouve le bon dossier, extrait les données et les encode dans l'ERP. Le principe, et le cas d'un courtier.">
+<meta name="author" content="Arnaud Herr">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://arnaudherr.be/articles/extraire-donnees-document-erp/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Arnaud Herr">
+<meta property="og:url" content="https://arnaudherr.be/articles/extraire-donnees-document-erp/">
+<meta property="og:title" content="Extraire les données d'un document vers l'ERP avec l'IA">
+<meta property="og:description" content="Un agent IA lit les documents entrants, retrouve le bon dossier, extrait les données et les encode dans l'ERP. Le principe, et le cas d'un courtier.">
+<meta property="og:image" content="https://arnaudherr.be/assets/og.jpg">
+<meta property="og:image:alt" content="Arnaud Herr. Intégration IA en entreprise : on commence par ce qui rapporte. Agents IA, logiciels sur mesure et consultance, à Bruxelles et en Wallonie.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Extraire les données d'un document vers l'ERP avec l'IA">
+<meta name="twitter:description" content="Un agent IA lit les documents entrants, retrouve le bon dossier, extrait les données et les encode dans l'ERP. Le principe, et le cas d'un courtier.">
+<meta name="twitter:image" content="https://arnaudherr.be/assets/og.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=2026-11-07b">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#webpage",
+   "url": "https://arnaudherr.be/articles/extraire-donnees-document-erp/",
+   "name": "Extraire les données d'un document vers l'ERP avec l'IA",
+   "description": "Un agent IA lit les documents entrants, retrouve le bon dossier, extrait les données et les encode dans l'ERP. Le principe, et le cas d'un courtier.",
+   "isPartOf": {
+    "@id": "https://arnaudherr.be/#website"
+   },
+   "inLanguage": "fr-BE",
+   "breadcrumb": {
+    "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#breadcrumb"
+   },
+   "about": {
+    "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#article"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://arnaudherr.be/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://arnaudherr.be/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Extraire les données vers l'ERP",
+     "item": "https://arnaudherr.be/articles/extraire-donnees-document-erp/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "dateModified": "2026-11-29T09:00:00+00:00",
+   "datePublished": "2026-11-29T09:00:00+00:00",
+   "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#article",
+   "headline": "Extraire les données d'un document vers l'ERP avec l'IA",
+   "description": "Un agent IA lit les documents entrants, retrouve le bon dossier, extrait les données et les encode dans l'ERP. Le principe, et le cas d'un courtier.",
+   "inLanguage": "fr-BE",
+   "author": {
+    "@id": "https://arnaudherr.be/#person"
+   },
+   "publisher": {
+    "@id": "https://arnaudherr.be/#person"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#webpage"
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://arnaudherr.be/assets/og.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Extraction de données de documents"
+    },
+    {
+     "@type": "Thing",
+     "name": "OCR et IA"
+    },
+    {
+     "@type": "Thing",
+     "name": "Intégration ERP"
+    }
+   ],
+   "abstract": "Un agent IA peut lire chaque document entrant, reconnaître son type, retrouver le bon dossier dans l'ERP, en extraire les informations utiles et les encoder directement, sans ressaisie. Les cas douteux sont mis de côté pour un humain. Chez un courtier en crédit, 100 à 200 documents par mois sont traités ainsi."
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#faq",
+   "isPartOf": {
+    "@id": "https://arnaudherr.be/articles/extraire-donnees-document-erp/#webpage"
+   },
+   "inLanguage": "fr-BE",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Un agent IA peut-il remplir mon ERP à partir de documents ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui, si l'ERP accepte qu'on y écrive, par une API ou un import. L'agent lit le document, retrouve le bon dossier, extrait les informations utiles et les encode. Ce qu'il ne peut pas trancher avec certitude est mis de côté pour un humain."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il un ERP particulier ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. L'agent se branche sur n'importe quel outil qui expose une API, y compris un outil développé en interne. La logique est livrée en API, et votre intégrateur peut la brancher s'il gère déjà votre plateforme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Que se passe-t-il quand un document est illisible ou ambigu ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Il va dans une catégorie prévue pour le doute, par exemple « non classé », et une personne le traite. Un agent qui tranche à l'aveugle coûte plus cher qu'il ne rapporte."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte un agent d'extraction de documents ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "À partir de 500 € HTVA pour un agent simple branché sur un outil existant. Le montant monte avec le nombre de types de documents et de systèmes à relier, et la consommation des modèles d'IA s'ajoute à l'usage."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Mesure d'audience : Google Tag Manager, différé et soumis au consentement.
+     Tout se règle dans assets/mesure.js, commun à toutes les pages. -->
+<script src="/assets/mesure.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <div class="nav-in">
+      <a href="../../" class="logo">Arnaud Herr<span>.</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="../../consultance/">Consultance</a>
+          <a href="../../agents-metier/">Agents métier</a>
+          <a href="../../sites-web-ia/">Sites web</a>
+          <a href="../../saas-sur-mesure/">Logiciel sur mesure</a>
+          <a href="../../sous-traitance/">Sous-traitance</a>
+        </nav>
+        <a href="../../contact/" class="btn btn-sm">Parlons-en</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="megaMenu" aria-label="Ouvrir le menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="megamenu" id="megaMenu" role="dialog" aria-modal="true" aria-label="Menu principal" aria-hidden="true">
+      <div class="wrap">
+        <nav class="mega-nav" aria-label="Offres">
+          <span class="lbl">Pour les entreprises</span>
+          <a href="../../consultance/" class="mega-anim">
+            <span class="i">01</span>
+            <span class="t">Consultance</span>
+            <span class="d">Cadrer avant de construire : architecture et priorités, en amont du code.</span>
+          </a>
+          <a href="../../agents-metier/" class="mega-anim">
+            <span class="i">02</span>
+            <span class="t">Agents métier</span>
+            <span class="d">Des agents IA livrés en API, branchés sur vos outils métier.</span>
+          </a>
+          <div class="mega-palier mega-anim">
+            <span class="i">03</span>
+            <span class="t">Production sur mesure</span>
+            <span class="d">Ce qui n'existe pas encore, construit avec l'IA puis repris à la main.</span>
+            <div class="mega-sub">
+              <a href="../../sites-web-ia/">Sites web</a>
+              <a href="../../saas-sur-mesure/">Logiciel sur mesure</a>
+              <a href="../../developpeur-wordpress/">WordPress</a>
+            </div>
+          </div>
+          <span class="lbl lbl-suite">Pour les agences</span>
+          <a href="../../sous-traitance/" class="mega-anim">
+            <span class="i" aria-hidden="true"></span>
+            <span class="t">Sous-traitance</span>
+            <span class="d">Renfort technique en marque blanche, sans contact avec le client final.</span>
+          </a>
+        </nav>
+        <div class="mega-apart">
+          <span class="lbl">Notre produit</span>
+          <a href="../../pilotage-donnees/" class="mega-anim">
+            <span class="t">Pilotage par les données</span>
+            <span class="d">Vos chiffres croisés avec le contexte extérieur, interrogeables en français.</span>
+          </a>
+        </div>
+        <nav class="mega-plus" aria-label="Pages complémentaires">
+          <span class="lbl">En savoir plus</span>
+          <a href="../../ia-maitrisee/" class="mega-anim"><span class="t">La méthode</span></a>
+          <a href="../" class="mega-anim" aria-current="page"><span class="t">Articles</span></a>
+          <a href="../../a-propos/" class="mega-anim"><span class="t">Parcours</span></a>
+          <a href="../../questions-a-poser/" class="mega-anim"><span class="t">Les questions à poser</span></a>
+          <a href="../../contact/" class="mega-anim"><span class="t">Parlons-en</span></a>
+        </nav>
+<div class="mega-foot">
+          <div>
+            <p class="lbl">Écrire</p>
+            <a href="mailto:contact@arnaudherr.be">contact@arnaudherr.be</a>
+          </div>
+          <div>
+            <p class="lbl">Appeler</p>
+            <a href="tel:+32477672928">+32 477 67 29 28</a>
+          </div>
+          <div>
+            <p class="lbl">Suivre</p>
+            <a href="https://www.linkedin.com/in/arnaud-herr/" rel="noopener">LinkedIn</a>
+          </div>
+          <div>
+            <p class="lbl">Basé en</p>
+            <span>Belgique</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero" aria-labelledby="h1" data-fond="v5">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../../">Accueil</a></li>
+          <li><a href="../">Articles</a></li>
+          <li><span aria-current="page">Extraire les données vers l'ERP</span></li>
+        </ol>
+      </nav>
+      <h1 id="h1" data-rv>Extraire les données d'un document vers l'ERP, <em>sans ressaisie</em>.</h1>
+      <p class="date-art" data-rv>Par <a href="../../a-propos/">Arnaud Herr</a> · Publié le <time datetime="2026-11-29">29 novembre 2026</time></p>
+      <p class="lead" data-rv>Un document arrive par mail, quelqu'un l'ouvre, retrouve le dossier, recopie les informations dans l'ERP, puis le range. Ce travail se confie à un agent IA, à condition de prévoir ce qu'il fait quand il n'est pas sûr.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s1">
+    <div class="wrap">
+      <div class="article" data-rv>
+        <p class="cle bref"><b>En bref.</b> Un agent IA peut lire chaque document entrant, reconnaître son type, retrouver le bon dossier dans l'ERP, en extraire les informations utiles et les encoder directement, sans ressaisie. Les cas douteux sont mis de côté pour un humain. Chez un courtier en crédit, 100 à 200 documents par mois sont traités ainsi.</p>
+
+        <h2 id="s1">La ressaisie, un travail que personne ne voit</h2>
+        <p>Ouvrir un document, chercher à quel dossier il appartient, recopier ce qu'il contient dans le bon écran,
+        puis le renommer et le classer. Chaque étape prend peu de temps, mais elle revient pour chaque document, chaque
+        jour, et chaque recopie est une occasion de se tromper.</p>
+        <p>C'est le type de tâche qui fait une bonne première automatisation : elle revient souvent, ses règles sont
+        connues, et les données dont elle a besoin sont déjà dans l'ERP. Voir
+        <a class="lnk" href="../quelle-tache-automatiser-en-premier/">quelle tâche automatiser en premier</a>.</p>
+
+        <h2 id="s2">Les quatre étapes d'une extraction qui tient</h2>
+        <h3>Lire le document</h3>
+        <p>L'OCR transforme un scan ou un PDF en texte exploitable. Le texte seul ne suffit pas encore : il faut
+        savoir de quoi il s'agit.</p>
+        <h3>Reconnaître son type</h3>
+        <p>Chaque type de document appelle des informations différentes et un traitement différent : l'agent
+        commence par savoir ce qu'il a sous les yeux.</p>
+        <h3>Retrouver le bon dossier</h3>
+        <p>C'est l'étape qui décide de tout, et elle se fait en croisant le document avec l'ERP. Le nom qui figure sur
+        un document n'est pas toujours celui du client : un notaire ou un intervenant peut apparaître, et deux
+        co-emprunteurs partagent un même dossier. <b>La clé est dans vos données, pas dans le document.</b></p>
+        <h3>Extraire et encoder</h3>
+        <p>Les informations utiles sont extraites puis écrites directement dans l'ERP, et le document est renommé
+        selon votre nomenclature et rangé dans le bon dossier.</p>
+
+        <h2 id="s3">Le cas d'un courtier en crédit</h2>
+        <p>Chez un courtier en crédit, 100 à 200 documents par mois suivent ce chemin : lus par OCR, reconnus,
+        croisés avec l'ERP pour retrouver le vrai demandeur, extraits vers l'ERP, renommés selon la nomenclature du
+        cabinet et classés. Le tout tourne dans un workflow n8n. Les documents que l'agent ne peut pas trancher vont
+        dans une catégorie « non classé ». <a class="lnk" href="../classer-renommer-documents-ocr-ia/">Le classement
+        et le renommage en détail</a>.</p>
+
+        <h2 id="s4">Ce qui la fait tenir en production</h2>
+        <ul>
+          <li><b>Une sortie pour le doute</b> : un document ambigu va vers un humain, jamais dans un dossier au hasard.</li>
+          <li><b>Des tests sur de vrais documents</b>, scans de travers et pièces incomplètes compris. Un jeu de test
+          trop propre ment : <a class="lnk" href="../pourquoi-une-automatisation-plante-en-production/">un cas réel</a>.</li>
+          <li><b>Une trace de chaque traitement</b> : ce qui est entré, ce qui a été écrit dans l'ERP, et quand.</li>
+          <li><b>Des données qui restent en Europe</b> : modèles sur serveurs européens, sans conservation ni
+          entraînement. Voir <a class="lnk" href="../ia-rgpd-ai-act-donnees-entreprise/">RGPD et AI Act</a>.</li>
+        </ul>
+
+        <h2 id="s5">Avec quel ERP&nbsp;?</h2>
+        <p>N'importe lequel qui accepte qu'on y écrive, par une API ou un import, y compris un outil développé en
+        interne. L'agent est livré en API : votre équipe ou votre intégrateur le branche. Un agent simple démarre à
+        500&nbsp;€ HTVA, la consommation des modèles d'IA s'ajoute à l'usage :
+        <a class="lnk" href="../combien-coute-une-automatisation-ia/">le détail des prix</a>. L'offre complète est sur la page
+        <a class="lnk" href="../../agents-metier/">agents IA pour PME</a>.</p>
+        <aside class="auteur" aria-label="L'auteur">
+          <p><b>Arnaud Herr</b> est consultant IA et développeur freelance à Bruxelles et en Wallonie.
+          Dix ans de développement web, du front-end à la direction technique. <a class="lnk" href="../../a-propos/">Son
+          parcours</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-soft" aria-labelledby="s-faq">
+    <div class="wrap">
+      <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Un agent IA peut-il remplir mon ERP à partir de documents ?</summary>
+          <p>Oui, si l'ERP accepte qu'on y écrive, par une API ou un import. L'agent lit le document, retrouve le bon dossier, extrait les informations utiles et les encode. Ce qu'il ne peut pas trancher avec certitude est mis de côté pour un humain.</p>
+        </details>
+        <details>
+          <summary>Faut-il un ERP particulier ?</summary>
+          <p>Non. L'agent se branche sur n'importe quel outil qui expose une API, y compris un outil développé en interne. La logique est livrée en API, et votre intégrateur peut la brancher s'il gère déjà votre plateforme.</p>
+        </details>
+        <details>
+          <summary>Que se passe-t-il quand un document est illisible ou ambigu ?</summary>
+          <p>Il va dans une catégorie prévue pour le doute, par exemple « non classé », et une personne le traite. Un agent qui tranche à l'aveugle coûte plus cher qu'il ne rapporte.</p>
+        </details>
+        <details>
+          <summary>Combien coûte un agent d'extraction de documents ?</summary>
+          <p>À partir de 500 € HTVA pour un agent simple branché sur un outil existant. Le montant monte avec le nombre de types de documents et de systèmes à relier, et la consommation des modèles d'IA s'ajoute à l'usage.</p>
+        </details>
+      </div>
+      <div class="band" data-rv>
+        <div>
+          <h2>Des documents ressaisis à la main chaque jour ?</h2>
+          <p>Dites-moi lesquels et dans quel outil ils finissent. Vous saurez ce qu'un agent peut en extraire, et ce qui doit rester entre vos mains.</p>
+        </div>
+        <a href="../../contact/" class="btn btn-block">En parler</a>
+        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="../../" class="foot-logo">Arnaud Herr<span>.</span></a>
+        <p>Agents IA branchés sur vos outils métier, sites web et logiciels sur mesure.
+        J'interviens en Wallonie et à Bruxelles.</p>
+        <div class="foot-contact">
+          <a href="mailto:contact@arnaudherr.be">contact@arnaudherr.be</a>
+          <a href="tel:+32477672928">+32 477 67 29 28</a>
+        </div>
+      </div>
+
+      <nav class="foot-cols" aria-label="Plan du site">
+        <div class="foot-col">
+          <p class="foot-lbl">Les prestations</p>
+          <a href="../../agents-metier/">Agents métier</a><br>
+          <a href="../../consultance/">Consultance</a><br>
+          <a href="../../pilotage-donnees/">Pilotage par les données</a><br>
+          <a href="../../sites-web-ia/">Sites web conçus avec l'IA</a><br>
+          <a href="../../saas-sur-mesure/">Logiciel sur mesure</a><br>
+          <a href="../../developpeur-wordpress/">Développeur WordPress</a><br>
+          <a href="../../sous-traitance/">Sous-traitance pour agences</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-lbl">En savoir plus</p>
+          <a href="../../a-propos/">Parcours</a><br>
+          <a href="../../ia-maitrisee/">La méthode</a><br>
+          <a href="../">Articles</a><br>
+          <a href="../../questions-a-poser/">Les questions à poser</a><br>
+          <a href="../../contact/">Parlons-en</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-lbl">Zones d'intervention</p>
+          <a href="../../consultant-ia-bruxelles/">Bruxelles</a><br>
+          <a href="../../consultant-ia-brabant-wallon/">Brabant wallon</a><br>
+          <a href="../../consultant-ia-liege/">Liège</a><br>
+          <a href="../../consultant-ia-namur/">Namur</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot-end">
+      <p>Arnaud Herr, Belgique</p>
+      <p class="r">
+        <a href="../../mentions-legales/">Mentions légales</a>
+        <a href="https://www.linkedin.com/in/arnaud-herr/" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="../../assets/site.js?v=2026-11-07b" defer></script>
+
+</body>
+</html>
