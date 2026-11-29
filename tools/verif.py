@@ -125,7 +125,10 @@ def main():
         c = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         if not c:
             probleme(p, "pas d'adresse canonique")
-        elif c.group(1) != urljoin(BASE, url_de(p)):
+        # Une page de renvoi (noindex + meta refresh, l'ancienne adresse d'un
+        # article remplace) pointe volontairement sa canonique vers la nouvelle.
+        elif c.group(1) != urljoin(BASE, url_de(p)) and not (
+                p in hors_index and 'http-equiv="refresh"' in s):
             probleme(p, "canonique %s au lieu de %s" % (c.group(1), urljoin(BASE, url_de(p))))
 
         # --- JSON-LD ---
