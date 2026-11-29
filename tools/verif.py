@@ -91,7 +91,8 @@ def main():
             # navigateur va chercher la de toute facon. Le site etant servi
             # a la racine du domaine, le point de depart est RACINE.
             depart = "" if href.startswith("/") else base
-            cible = os.path.normpath(os.path.join(depart, href.lstrip("/").split("#")[0]))
+            # les fichiers versionnes (site.css?v=...) existent sans leur parametre
+            cible = os.path.normpath(os.path.join(depart, href.lstrip("/").split("#")[0].split("?")[0]))
             plein = os.path.join(RACINE, cible)
             if not (os.path.isfile(plein) or os.path.isfile(os.path.join(plein, "index.html"))):
                 probleme(p, "lien mort vers %s" % href)
@@ -124,7 +125,10 @@ def main():
         c = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         if not c:
             probleme(p, "pas d'adresse canonique")
-        elif c.group(1) != urljoin(BASE, url_de(p)):
+        # Une page de renvoi (noindex + meta refresh, l'ancienne adresse d'un
+        # article remplace) pointe volontairement sa canonique vers la nouvelle.
+        elif c.group(1) != urljoin(BASE, url_de(p)) and not (
+                p in hors_index and 'http-equiv="refresh"' in s):
             probleme(p, "canonique %s au lieu de %s" % (c.group(1), urljoin(BASE, url_de(p))))
 
         # --- JSON-LD ---
