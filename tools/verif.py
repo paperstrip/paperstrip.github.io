@@ -91,7 +91,8 @@ def main():
             # navigateur va chercher la de toute facon. Le site etant servi
             # a la racine du domaine, le point de depart est RACINE.
             depart = "" if href.startswith("/") else base
-            cible = os.path.normpath(os.path.join(depart, href.lstrip("/").split("#")[0]))
+            # les fichiers versionnes (site.css?v=...) existent sans leur parametre
+            cible = os.path.normpath(os.path.join(depart, href.lstrip("/").split("#")[0].split("?")[0]))
             plein = os.path.join(RACINE, cible)
             if not (os.path.isfile(plein) or os.path.isfile(os.path.join(plein, "index.html"))):
                 probleme(p, "lien mort vers %s" % href)
