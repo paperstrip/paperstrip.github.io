@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#17161C">
+
+<title>Sécuriser son site avant les fêtes : la checklist</title>
+<meta name="description" content="Du 23 au 26 décembre, plus personne ne surveille les sites. La checklist serveurs et WordPress : mises à jour, bots, anti-DDoS, sauvegardes, alertes.">
+<meta name="author" content="Arnaud Herr">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://arnaudherr.be/articles/securiser-site-avant-les-fetes/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Arnaud Herr">
+<meta property="og:url" content="https://arnaudherr.be/articles/securiser-site-avant-les-fetes/">
+<meta property="og:title" content="Sécuriser son site avant les fêtes : la checklist">
+<meta property="og:description" content="Du 23 au 26 décembre, plus personne ne surveille les sites. La checklist serveurs et WordPress : mises à jour, bots, anti-DDoS, sauvegardes, alertes.">
+<meta property="og:image" content="https://arnaudherr.be/assets/og.jpg">
+<meta property="og:image:alt" content="Arnaud Herr. Intégration IA en entreprise : on commence par ce qui rapporte. Agents IA, logiciels sur mesure et consultance, à Bruxelles et en Wallonie.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sécuriser son site avant les fêtes : la checklist">
+<meta name="twitter:description" content="Du 23 au 26 décembre, plus personne ne surveille les sites. La checklist serveurs et WordPress : mises à jour, bots, anti-DDoS, sauvegardes, alertes.">
+<meta name="twitter:image" content="https://arnaudherr.be/assets/og.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=2026-11-07b">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#webpage",
+   "url": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/",
+   "name": "Sécuriser son site avant les fêtes : la checklist",
+   "description": "Du 23 au 26 décembre, plus personne ne surveille les sites. La checklist serveurs et WordPress : mises à jour, bots, anti-DDoS, sauvegardes, alertes.",
+   "isPartOf": {
+    "@id": "https://arnaudherr.be/#website"
+   },
+   "inLanguage": "fr-BE",
+   "breadcrumb": {
+    "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#breadcrumb"
+   },
+   "about": {
+    "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#article"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://arnaudherr.be/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://arnaudherr.be/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Sécuriser son site avant les fêtes : la checklist",
+     "item": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "dateModified": "2026-12-14T08:00:00+00:00",
+   "datePublished": "2026-12-14T08:00:00+00:00",
+   "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#article",
+   "headline": "Sécuriser son site avant les fêtes : la checklist",
+   "description": "Du 23 au 26 décembre, plus personne ne surveille les sites. La checklist serveurs et WordPress : mises à jour, bots, anti-DDoS, sauvegardes, alertes.",
+   "inLanguage": "fr-BE",
+   "author": {
+    "@id": "https://arnaudherr.be/#person"
+   },
+   "publisher": {
+    "@id": "https://arnaudherr.be/#person"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#webpage"
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://arnaudherr.be/assets/og.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Sécurité des sites web"
+    },
+    {
+     "@type": "Thing",
+     "name": "Attaque par déni de service"
+    },
+    {
+     "@type": "Thing",
+     "name": "Maintenance WordPress"
+    }
+   ],
+   "citation": [
+    "https://blog.cloudflare.com/fr-fr/ddos-threat-report-2025-q4/",
+    "https://infosecurity-magazine.com/news/exploitation-accelerates-in-2025/",
+    "https://labs.cloudsecurityalliance.org/research/csa-whitepaper-collapsing-exploit-window-ai-speed-vulnerabil/"
+   ],
+   "abstract": "Pendant les fêtes, les sites restent en ligne mais plus personne ne les surveille. Avec le décalage horaire, la fenêtre à risque va du 23 au 26 décembre, puis du 30 décembre au 2 janvier. Tout se prépare avant le 20 : mises à jour, accès fermés, bots filtrés sans bloquer ceux du référencement, protection anti-DDoS en amont, sauvegardes restaurées pour de vrai et alertes qui arrivent à quelqu'un de joignable."
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#faq",
+   "isPartOf": {
+    "@id": "https://arnaudherr.be/articles/securiser-site-avant-les-fetes/#webpage"
+   },
+   "inLanguage": "fr-BE",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Pourquoi les attaques augmentent-elles pendant les fêtes ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Parce que les sites restent en ligne alors que les équipes qui les surveillent sont absentes. Une attaque ou une panne détectée le 25 au soir n'est souvent traitée que le 27. Les attaquants choisissent ces périodes pour cette raison : en décembre 2025, Cloudflare a nommé une campagne DDoS de plus de 900 attaques « The Night Before Christmas »."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Bloquer les bots nuit-il au référencement ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pas si le filtrage est bien fait. On bloque les robots d'aspiration, comme les scripts Python et les aspirateurs connus, et on laisse passer Googlebot, Bingbot et les robots des moteurs de réponse IA comme OAI-SearchBot, ChatGPT-User, PerplexityBot ou Claude-SearchBot. Bloquer ces derniers ferait disparaître le site des résultats de recherche et des réponses des IA."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Un petit site a-t-il besoin d'une protection anti-DDoS ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Un service placé devant le serveur, comme Cloudflare, coûte peu ou rien pour un petit site et absorbe des attaques qu'un serveur seul ne peut pas encaisser. Le réglage compte plus que l'outil : il ne doit pas imposer de vérification aux clients sur le panier ou le paiement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Que faire si le site tombe pendant les fêtes ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Suivre la procédure préparée avant : prévenir la personne de garde, vérifier si la panne vient du serveur, d'une mise à jour ou d'une attaque, puis restaurer la dernière sauvegarde si nécessaire. C'est pour ce moment-là qu'on teste la restauration avant le 20 décembre, et pas le 25."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Mesure d'audience : Google Tag Manager, différé et soumis au consentement.
+     Tout se règle dans assets/mesure.js, commun à toutes les pages. -->
+<script src="/assets/mesure.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <div class="nav-in">
+      <a href="../../" class="logo">Arnaud Herr<span>.</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="../../consultance/">Consultance</a>
+          <a href="../../agents-metier/">Agents métier</a>
+          <a href="../../sites-web-ia/">Sites web</a>
+          <a href="../../saas-sur-mesure/">Logiciel sur mesure</a>
+          <a href="../../sous-traitance/">Sous-traitance</a>
+        </nav>
+        <a href="../../contact/" class="btn btn-sm">Parlons-en</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="megaMenu" aria-label="Ouvrir le menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="megamenu" id="megaMenu" role="dialog" aria-modal="true" aria-label="Menu principal" aria-hidden="true">
+      <div class="wrap">
+        <nav class="mega-nav" aria-label="Offres">
+          <span class="lbl">Pour les entreprises</span>
+          <a href="../../consultance/" class="mega-anim">
+            <span class="i">01</span>
+            <span class="t">Consultance</span>
+            <span class="d">Cadrer avant de construire : architecture et priorités, en amont du code.</span>
+          </a>
+          <a href="../../agents-metier/" class="mega-anim">
+            <span class="i">02</span>
+            <span class="t">Agents métier</span>
+            <span class="d">Des agents IA livrés en API, branchés sur vos outils métier.</span>
+          </a>
+          <div class="mega-palier mega-anim">
+            <span class="i">03</span>
+            <span class="t">Production sur mesure</span>
+            <span class="d">Ce qui n'existe pas encore, construit avec l'IA puis repris à la main.</span>
+            <div class="mega-sub">
+              <a href="../../sites-web-ia/">Sites web</a>
+              <a href="../../saas-sur-mesure/">Logiciel sur mesure</a>
+              <a href="../../developpeur-wordpress/">WordPress</a>
+            </div>
+          </div>
+          <span class="lbl lbl-suite">Pour les agences</span>
+          <a href="../../sous-traitance/" class="mega-anim">
+            <span class="i" aria-hidden="true"></span>
+            <span class="t">Sous-traitance</span>
+            <span class="d">Renfort technique en marque blanche, sans contact avec le client final.</span>
+          </a>
+        </nav>
+        <div class="mega-apart">
+          <span class="lbl">Notre produit</span>
+          <a href="../../pilotage-donnees/" class="mega-anim">
+            <span class="t">Pilotage par les données</span>
+            <span class="d">Vos chiffres croisés avec le contexte extérieur, interrogeables en français.</span>
+          </a>
+        </div>
+        <nav class="mega-plus" aria-label="Pages complémentaires">
+          <span class="lbl">En savoir plus</span>
+          <a href="../../ia-maitrisee/" class="mega-anim"><span class="t">La méthode</span></a>
+          <a href="../" class="mega-anim" aria-current="page"><span class="t">Articles</span></a>
+          <a href="../../a-propos/" class="mega-anim"><span class="t">Parcours</span></a>
+          <a href="../../questions-a-poser/" class="mega-anim"><span class="t">Les questions à poser</span></a>
+          <a href="../../contact/" class="mega-anim"><span class="t">Parlons-en</span></a>
+        </nav>
+<div class="mega-foot">
+          <div>
+            <p class="lbl">Écrire</p>
+            <a href="mailto:contact@arnaudherr.be">contact@arnaudherr.be</a>
+          </div>
+          <div>
+            <p class="lbl">Appeler</p>
+            <a href="tel:+32477672928">+32 477 67 29 28</a>
+          </div>
+          <div>
+            <p class="lbl">Suivre</p>
+            <a href="https://www.linkedin.com/in/arnaud-herr/" rel="noopener">LinkedIn</a>
+          </div>
+          <div>
+            <p class="lbl">Basé en</p>
+            <span>Belgique</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero" aria-labelledby="h1" data-fond="v3">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../../">Accueil</a></li>
+          <li><a href="../">Articles</a></li>
+          <li><span aria-current="page">Sécuriser son site avant les fêtes</span></li>
+        </ol>
+      </nav>
+      <h1 id="h1" data-rv>Sécuriser son site avant les fêtes : la fenêtre à risque va du 23 au <em>26 décembre</em>.</h1>
+      <p class="date-art" data-rv>Par <a href="../../a-propos/">Arnaud Herr</a> · Publié le <time datetime="2026-12-14">14 décembre 2026</time></p>
+      <p class="lead" data-rv>À Noël, les équipes s'arrêtent, pas les attaquants ni les bots. Pourquoi
+      la fenêtre dure quatre jours et pas deux, et la checklist pour serveurs et sites WordPress, à faire
+      maintenant sans gêner les clients qui achètent en ce moment.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s1">
+    <div class="wrap">
+      <div class="article" data-rv>
+        <p class="cle bref"><b>En bref.</b> Pendant les fêtes, les sites restent en ligne mais plus personne ne les surveille. Avec le décalage horaire, la fenêtre à risque va du 23 au 26 décembre, puis du 30 décembre au 2 janvier. Tout se prépare avant le 20 : mises à jour, accès fermés, bots filtrés sans bloquer ceux du référencement, protection anti-DDoS en amont, sauvegardes restaurées pour de vrai et alertes qui arrivent à quelqu'un de joignable.</p>
+
+        <h2 id="s1">Pourquoi Noël attire les attaques</h2>
+        <p>Le 19 décembre 2025, Cloudflare a vu démarrer une campagne DDoS qu'il a baptisée
+        <a class="lnk" href="https://blog.cloudflare.com/fr-fr/ddos-threat-report-2025-q4/" rel="noopener">« The Night Before Christmas »</a> :
+        plus de 900 attaques hyper-volumétriques en quelques jours, menées par un botnet d'appareils
+        Android TV piratés. Elles visaient surtout des opérateurs télécoms et des entreprises IT, pas des
+        sites de PME. Mais le nom dit l'essentiel : <b>la période est choisie</b>.</p>
+        <p>La raison est simple. Pendant les fêtes, les sites restent en ligne, les ventes continuent,
+        souvent plus fort que le reste de l'année, mais les équipes qui les surveillent sont absentes.
+        Une alerte qui tombe le 25 à 3 h du matin attend le 27. Une attaque n'a pas besoin d'être
+        sophistiquée quand personne ne la voit.</p>
+
+        <h2 id="s2">Une fenêtre de quatre jours, pas de deux</h2>
+        <p>Noël ne commence pas au même moment partout. Le 24 décembre démarre d'abord dans le Pacifique,
+        aux Kiribati (UTC+14) : il est alors <b>11 h le 23 décembre à Bruxelles</b>. Le 25 se termine à
+        Hawaï (UTC−10) quand il est <b>11 h le 26 décembre</b> chez nous.</p>
+        <p>Les pays en avance sur nous entrent dans la période avant nous, ceux en retard en sortent
+        après. Pour un site belge qui vend à l'international, ou simplement qui est visible du monde
+        entier, la fenêtre à surveiller va donc <b>du 23 au 26 décembre</b>. Même logique pour le
+        Nouvel An, du 30 décembre au 2 janvier, avec en plus les entreprises qui ne rouvrent pas entre
+        les deux.</p>
+
+        <h2 id="s3">Une faille publiée s'exploite en quelques jours</h2>
+        <p>Le délai entre la publication d'une faille et son exploitation se raccourcit d'année en année.
+        En 2025, le délai médian avant une exploitation confirmée est tombé à environ cinq jours, et une
+        part importante des failles a été exploitée le jour même de sa publication, voire avant
+        (<a class="lnk" href="https://infosecurity-magazine.com/news/exploitation-accelerates-in-2025/" rel="noopener">Infosecurity Magazine</a>,
+        <a class="lnk" href="https://labs.cloudsecurityalliance.org/research/csa-whitepaper-collapsing-exploit-window-ai-speed-vulnerabil/" rel="noopener">Cloud Security Alliance</a>).
+        L'IA accélère l'écriture des exploits.</p>
+        <p class="cle">Une extension WordPress corrigée le 22 décembre et mise à jour le 2 janvier, c'est
+        <b>dix jours d'exposition</b> au moment où personne ne regarde.</p>
+
+        <h2 id="s4">La checklist, avant le 20 décembre</h2>
+        <p>Tout ce qui suit se fait à froid, pendant qu'on peut encore tester et corriger. Rien ne se
+        change le 23.</p>
+        <h3>1. Mettre à jour, puis retirer</h3>
+        <ul>
+          <li>Système du serveur, PHP, base de données, WordPress, thème et extensions à jour.</li>
+          <li>Les extensions désactivées ou inutilisées supprimées, pas seulement désactivées : un
+          fichier présent sur le serveur reste exploitable.</li>
+          <li>Les anciens comptes administrateurs supprimés : stagiaires, prestataires passés, comptes de test.</li>
+        </ul>
+        <h3>2. Fermer ce qui n'a pas à être ouvert</h3>
+        <ul>
+          <li>Seuls les ports web restent ouverts au public. La base de données n'écoute pas sur Internet.</li>
+          <li>Accès au serveur par clé SSH, sans connexion directe en root ni par mot de passe.</li>
+          <li>Administration WordPress protégée : double authentification, et si possible accès limité à
+          quelques adresses IP. XML-RPC coupé s'il ne sert à rien.</li>
+        </ul>
+        <h3>3. Filtrer les bots sans toucher au référencement</h3>
+        <p>Une grande partie du trafic d'un site ne vient pas d'humains. Les robots d'aspiration, souvent
+        de simples scripts Python, chargent le serveur sans rien apporter. Sur les serveurs que
+        j'administre pour mes clients, je les bloque directement dans la configuration du serveur
+        (Nginx ou Apache), à partir de leur signature : bibliothèques de script, aspirateurs connus,
+        rythme de requêtes anormal.</p>
+        <p>La règle qui compte : <b>laisser passer les robots dont le référencement a besoin</b>.
+        Googlebot et Bingbot pour Google et Bing, et les robots qui vont chercher une page pour répondre
+        à quelqu'un, comme OAI-SearchBot et ChatGPT-User pour ChatGPT, PerplexityBot ou Claude-SearchBot.
+        Les bloquer, c'est disparaître des résultats et des réponses des IA. Le fichier robots.txt ne
+        suffit pas : il est respecté par les robots sérieux et ignoré par les autres.</p>
+        <h3>4. Mettre une protection anti-DDoS en amont</h3>
+        <ul>
+          <li>Un service placé devant le serveur (Cloudflare ou équivalent) absorbe les attaques
+          volumétriques que le serveur seul ne peut pas encaisser.</li>
+          <li>Des limites de débit sur les pages sensibles : connexion, formulaires, recherche.</li>
+          <li>Pas de vérification systématique sur le panier et le paiement : un client bloqué par un
+          captcha le 23 décembre ne revient pas.</li>
+        </ul>
+        <h3>5. Restaurer une sauvegarde, pour de vrai</h3>
+        <ul>
+          <li>Une sauvegarde complète (fichiers et base) stockée hors du serveur.</li>
+          <li>Une restauration testée sur un autre environnement. Une sauvegarde jamais restaurée est une hypothèse.</li>
+          <li>Une dernière sauvegarde juste avant le gel des changements.</li>
+        </ul>
+        <h3>6. Des alertes qui arrivent à quelqu'un</h3>
+        <ul>
+          <li>Une surveillance de disponibilité qui prévient en cas de panne ou de lenteur.</li>
+          <li>Un nom et un numéro joignables du 23 au 26, et du 30 au 2. Une alerte envoyée dans une
+          boîte mail que personne ne lit ne sert à rien.</li>
+          <li>Une procédure d'une page : qui fait quoi si le site tombe, où sont les accès, comment
+          restaurer.</li>
+        </ul>
+
+        <h2 id="s5">Ne pas dégrader l'expérience des clients</h2>
+        <p>Décembre est le mois où beaucoup d'entreprises font une part importante de leur chiffre
+        d'affaires. Une sécurité qui ralentit le site ou bloque des acheteurs coûte plus qu'elle ne
+        protège. Après chaque réglage, on refait le parcours d'un client sur mobile : une page produit,
+        le panier, le paiement, le formulaire de contact. Et <b>plus aucun changement en production après
+        le 22</b> : le meilleur moment pour découvrir qu'une règle bloque le paiement, ce n'est pas le 24.</p>
+
+        <h2 id="s6">Administration de serveurs, pas audit de sécurité</h2>
+        <p>J'administre les serveurs et les sites WordPress de mes clients : mises à jour, configuration,
+        filtrage des bots, protection en amont, sauvegardes et alertes. C'est exactement cette checklist.
+        Je ne suis pas spécialiste en cybersécurité : je ne fais ni test d'intrusion ni analyse après
+        incident. Pour ça, je vous oriente vers un spécialiste.</p>
+        <p>Pour les agences et les développeurs qui ont des sites clients à sécuriser avant les fêtes et
+        pas le temps de tout faire, je peux m'en charger en
+        <a class="lnk" href="../../sous-traitance/">sous-traitance, en marque blanche</a>. Pour un site
+        WordPress en direct, voir la page <a class="lnk" href="../../developpeur-wordpress/">développeur
+        WordPress freelance</a>.</p>
+        <aside class="auteur" aria-label="L'auteur">
+          <p><b>Arnaud Herr</b> est consultant IA et développeur freelance à Bruxelles et en Wallonie.
+          Dix ans de développement web, du front-end à la direction technique. <a class="lnk" href="../../a-propos/">Son
+          parcours</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-soft" aria-labelledby="s-faq">
+    <div class="wrap">
+      <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Pourquoi les attaques augmentent-elles pendant les fêtes ?</summary>
+          <p>Parce que les sites restent en ligne alors que les équipes qui les surveillent sont absentes. Une attaque ou une panne détectée le 25 au soir n'est souvent traitée que le 27. Les attaquants choisissent ces périodes pour cette raison : en décembre 2025, Cloudflare a nommé une campagne DDoS de plus de 900 attaques « The Night Before Christmas ».</p>
+        </details>
+        <details>
+          <summary>Bloquer les bots nuit-il au référencement ?</summary>
+          <p>Pas si le filtrage est bien fait. On bloque les robots d'aspiration, comme les scripts Python et les aspirateurs connus, et on laisse passer Googlebot, Bingbot et les robots des moteurs de réponse IA comme OAI-SearchBot, ChatGPT-User, PerplexityBot ou Claude-SearchBot. Bloquer ces derniers ferait disparaître le site des résultats de recherche et des réponses des IA.</p>
+        </details>
+        <details>
+          <summary>Un petit site a-t-il besoin d'une protection anti-DDoS ?</summary>
+          <p>Un service placé devant le serveur, comme Cloudflare, coûte peu ou rien pour un petit site et absorbe des attaques qu'un serveur seul ne peut pas encaisser. Le réglage compte plus que l'outil : il ne doit pas imposer de vérification aux clients sur le panier ou le paiement.</p>
+        </details>
+        <details>
+          <summary>Que faire si le site tombe pendant les fêtes ?</summary>
+          <p>Suivre la procédure préparée avant : prévenir la personne de garde, vérifier si la panne vient du serveur, d'une mise à jour ou d'une attaque, puis restaurer la dernière sauvegarde si nécessaire. C'est pour ce moment-là qu'on teste la restauration avant le 20 décembre, et pas le 25.</p>
+        </details>
+      </div>
+      <div class="band" data-rv>
+        <div>
+          <h2>Des sites à sécuriser avant le 23 ?</h2>
+          <p>Mises à jour, bots, protection en amont, sauvegardes et alertes : on regarde ensemble ce qui
+          peut être fait avant les fêtes, en direct ou en marque blanche pour vos clients.</p>
+        </div>
+        <a href="../../contact/" class="btn btn-block">En parler</a>
+        <p class="apres-cta"><a class="lnk" href="../../sous-traitance/">Vous êtes une agence ? La sous-traitance en marque blanche</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="../../" class="foot-logo">Arnaud Herr<span>.</span></a>
+        <p>Agents IA branchés sur vos outils métier, sites web et logiciels sur mesure.
+        J'interviens en Wallonie et à Bruxelles.</p>
+        <div class="foot-contact">
+          <a href="mailto:contact@arnaudherr.be">contact@arnaudherr.be</a>
+          <a href="tel:+32477672928">+32 477 67 29 28</a>
+        </div>
+      </div>
+
+      <nav class="foot-cols" aria-label="Plan du site">
+        <div class="foot-col">
+          <p class="foot-lbl">Les prestations</p>
+          <a href="../../agents-metier/">Agents métier</a><br>
+          <a href="../../consultance/">Consultance</a><br>
+          <a href="../../pilotage-donnees/">Pilotage par les données</a><br>
+          <a href="../../sites-web-ia/">Sites web conçus avec l'IA</a><br>
+          <a href="../../saas-sur-mesure/">Logiciel sur mesure</a><br>
+          <a href="../../developpeur-wordpress/">Développeur WordPress</a><br>
+          <a href="../../consultant-geo/">Consultant GEO</a><br>
+          <a href="../../sous-traitance/">Sous-traitance pour agences</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-lbl">En savoir plus</p>
+          <a href="../../a-propos/">Parcours</a><br>
+          <a href="../../ia-maitrisee/">La méthode</a><br>
+          <a href="../">Articles</a><br>
+          <a href="../../questions-a-poser/">Les questions à poser</a><br>
+          <a href="../../contact/">Parlons-en</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-lbl">Zones d'intervention</p>
+          <a href="../../consultant-ia-bruxelles/">Bruxelles</a><br>
+          <a href="../../consultant-ia-brabant-wallon/">Brabant wallon</a><br>
+          <a href="../../consultant-ia-liege/">Liège</a><br>
+          <a href="../../consultant-ia-namur/">Namur</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot-end">
+      <p>Arnaud Herr, Belgique</p>
+      <p class="r">
+        <a href="../../mentions-legales/">Mentions légales</a>
+        <a href="https://www.linkedin.com/in/arnaud-herr/" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="../../assets/site.js?v=2026-11-07b" defer></script>
+
+</body>
+</html>
