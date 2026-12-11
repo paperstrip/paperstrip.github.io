@@ -9,7 +9,7 @@ consultance/          palier 1, cadrage et architecture avant de coder
 agents-metier/        palier 2, agents IA branchés sur les outils existants
 sites-web-ia/         palier 3, sites statiques et WordPress conçus avec l'IA
 saas-sur-mesure/      palier 3, applications métier et SaaS sur mesure
-sous-traitance/       renfort en marque blanche, pour les agences
+sous-traitance/       renfort aux couleurs de l'agence, pour les agences
 pilotage-donnees/     le produit : tableau de bord et croisement de données
 ia-maitrisee/         page pilier : sortir du générique, performance, SEO et GEO
 a-propos/             parcours, façon de travailler, ce qui est refusé
