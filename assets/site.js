@@ -17,7 +17,10 @@
       entries.forEach(function(e){
         if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    /* seuil à 0 : un bloc apparaît dès que son haut entre dans l'écran.
+       Un seuil en pourcentage ne se déclenche jamais sur un bloc plus haut
+       que l'écran (le corps d'un article sur mobile) : la page restait blanche. */
+    }, {threshold:0, rootMargin:'0px 0px -6% 0px'});
 
     /* le hero s'anime à l'arrivée, pas au scroll */
     document.querySelectorAll('.hero-content [data-rv]').forEach(function(el, i){
