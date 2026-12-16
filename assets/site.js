@@ -19,8 +19,10 @@
       });
     /* seuil à 0 : un bloc apparaît dès que son haut entre dans l'écran.
        Un seuil en pourcentage ne se déclenche jamais sur un bloc plus haut
-       que l'écran (le corps d'un article sur mobile) : la page restait blanche. */
-    }, {threshold:0, rootMargin:'0px 0px -6% 0px'});
+       que l'écran (le corps d'un article sur mobile) : la page restait blanche.
+       Pas de marge basse : le début de la suite doit apparaître dès qu'il
+       dépasse sous le hero, sans attendre qu'on fasse défiler. */
+    }, {threshold:0, rootMargin:'0px'});
 
     /* le hero s'anime à l'arrivée, pas au scroll */
     document.querySelectorAll('.hero-content [data-rv]').forEach(function(el, i){
