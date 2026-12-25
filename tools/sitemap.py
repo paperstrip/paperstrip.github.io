@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Regenere sitemap.xml a partir des dates git reelles.
+"""Regenere sitemap.xml a partir des dates git de modification du contenu.
 
 A lancer depuis la racine du depot, apres avoir commite les modifications de
 contenu : python3 tools/sitemap.py
@@ -10,7 +10,10 @@ aussi. Un lastmod inexact est pire que pas de lastmod du tout : les moteurs
 cessent de lui faire confiance, d'ou la lecture des dates dans git plutot
 qu'une valeur ecrite a la main.
 """
-import io, subprocess, datetime, sys
+import io, os, datetime, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dates import dates
 
 BASE = "https://arnaudherr.be/"
 
@@ -56,21 +59,18 @@ def now():
 
 
 def lastmod(path):
-    """Date du dernier commit touchant le fichier.
+    """Date de la derniere modification du CONTENU de la page.
 
-    Si le fichier a des modifications non commitees, c'est maintenant : le
-    contenu en ligne sera plus recent que le dernier commit.
+    Pas celle du dernier commit : un changement d'animation, de version du CSS
+    ou de pied de page touche toutes les pages a la fois, et les 33 URL
+    affichaient alors la meme date. Un lastmod qui bouge partout en meme temps
+    ne dit plus rien aux moteurs. tools/dates.py compare donc le <main>, le
+    titre et la description d'une revision a l'autre et ne retient que les
+    commits qui les ont change. Un fichier modifie sur le disque sans etre
+    commite est date de maintenant.
     """
     try:
-        dirty = subprocess.check_output(
-            ["git", "status", "--porcelain", "--", path],
-            stderr=subprocess.DEVNULL).decode().strip()
-        if dirty:
-            return now()
-        date = subprocess.check_output(
-            ["git", "log", "-1", "--format=%cI", "--", path],
-            stderr=subprocess.DEVNULL).decode().strip()
-        return date or now()
+        return dates(path, tete=True, travail=True)[1] or now()
     except Exception:
         return now()
 

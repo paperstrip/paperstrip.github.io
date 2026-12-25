@@ -22,7 +22,7 @@ const INK = '#17161C';
 const ACCENT = '#9B87E0';
 const CLAIR = '#FFFFFF';
 
-const HTML = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+const gabarit = (titre, gauche, droite, classe) => `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
   @font-face{font-family:'SG';font-weight:400 700;font-display:block;
     src:url(data:font/woff2;base64,${police}) format('woff2');}
   @font-face{font-family:'SGx';font-weight:400 700;font-display:block;
@@ -40,19 +40,45 @@ const HTML = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
   .trait{width:64px;height:3px;background:${ACCENT};margin-bottom:34px}
   h1{font-size:64px;font-weight:400;line-height:1.1;letter-spacing:-.025em;max-width:17ch}
   h1 em{color:#DAD1F2;font-style:normal}
+  h1.art{font-size:56px;max-width:22ch}
+  h1.art.long{font-size:48px;max-width:25ch}
   .bas{display:flex;justify-content:space-between;align-items:flex-end;
     font-size:23px;color:rgba(255,255,255,.66);letter-spacing:.005em}
 </style></head><body>
   <p class="marque">Arnaud Herr<i>.</i></p>
   <div>
     <div class="trait"></div>
-    <h1>Intégration IA en entreprise&nbsp;: on commence par <em>ce qui rapporte</em>.</h1>
+    <h1 class="${classe}">${titre}</h1>
   </div>
   <div class="bas">
-    <span>Agents IA &middot; Logiciels sur mesure &middot; Consultance</span>
-    <span>Bruxelles et Wallonie</span>
+    <span>${gauche}</span>
+    <span>${droite}</span>
   </div>
 </body></html>`;
+
+/* L'image generale du site, puis une image par article : le titre de
+   l'article a la place de l'accroche, pour que deux articles partages cote a
+   cote ne se confondent pas. Le titre est lu dans le <h1> de la page, qui
+   reste la seule source. Les pages en noindex n'ont pas d'image. */
+const cibles = [{
+  sortie: 'assets/og.jpg',
+  html: gabarit('Intégration IA en entreprise&nbsp;: on commence par <em>ce qui rapporte</em>.',
+    'Agents IA &middot; Logiciels sur mesure &middot; Consultance', 'Bruxelles et Wallonie', ''),
+}];
+const dossierArticles = path.join(RACINE, 'articles');
+for (const slug of fs.readdirSync(dossierArticles).sort()) {
+  const fichier = path.join(dossierArticles, slug, 'index.html');
+  if (!fs.existsSync(fichier)) continue;
+  const page = fs.readFileSync(fichier, 'utf8');
+  if (/<meta name="robots" content="noindex/.test(page)) continue;
+  const h1 = page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  if (!h1) continue;
+  const brut = h1[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+  cibles.push({
+    sortie: 'assets/og/' + slug + '.jpg',
+    html: gabarit(h1[1], 'Article &middot; Arnaud Herr', 'arnaudherr.be', brut.length > 62 ? 'art long' : 'art'),
+  });
+}
 
 (async () => {
   const b = await chromium.launch();
@@ -60,12 +86,14 @@ const HTML = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
      og:image:height sur chaque page. Un rendu en double densite obligerait
      a changer ces deux balises partout. */
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-  await p.setContent(HTML, { waitUntil: 'load' });
-  await p.evaluate(() => document.fonts.ready);
-  await p.waitForTimeout(300);
-  const sortie = path.join(RACINE, 'assets/og.jpg');
-  await p.screenshot({ path: sortie, type: 'jpeg', quality: 88 });
+  fs.mkdirSync(path.join(RACINE, 'assets/og'), { recursive: true });
+  for (const c of cibles) {
+    await p.setContent(c.html, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(300);
+    const sortie = path.join(RACINE, c.sortie);
+    await p.screenshot({ path: sortie, type: 'jpeg', quality: 88 });
+    console.log(c.sortie + ' regenere : ' + Math.round(fs.statSync(sortie).size / 1024) + ' Ko');
+  }
   await b.close();
-  const ko = Math.round(fs.statSync(sortie).size / 1024);
-  console.log('assets/og.jpg regenere : ' + ko + ' Ko');
 })();
