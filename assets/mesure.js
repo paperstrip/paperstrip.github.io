@@ -56,6 +56,24 @@
   if(document.readyState === 'complete') apresChargement();
   else window.addEventListener('load', apresChargement);
 
+  /* ---------- DEMANDE DE CONTACT ----------
+     Le formulaire poste vers Formspree, qui renvoie sur /contact/merci/.
+     L'envoi est note dans sessionStorage, et la page de remerciement envoie
+     l'evenement generate_lead une seule fois : ni une visite directe de la
+     page, ni un rechargement ne comptent comme une demande. A marquer comme
+     evenement cle dans Google Analytics pour qu'il soit suivi en conversion. */
+  var ENVOI = 'contact-envoye';
+  document.addEventListener('submit', function(e){
+    if(e.target && e.target.id === 'contactForm'){
+      try { sessionStorage.setItem(ENVOI, '1'); } catch(err){}
+    }
+  });
+  if(/^\/contact\/merci\/?$/.test(location.pathname)){
+    var envoye = null;
+    try { envoye = sessionStorage.getItem(ENVOI); sessionStorage.removeItem(ENVOI); } catch(err){}
+    if(envoye){ gtag('event', 'generate_lead', { form_id: 'contact' }); }
+  }
+
   /* ---------- BANDEAU ---------- */
   var bandeau = null;
 
