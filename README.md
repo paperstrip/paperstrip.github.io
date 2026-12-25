@@ -15,14 +15,21 @@ ia-maitrisee/         page pilier : sortir du générique, performance, SEO et G
 a-propos/             parcours, façon de travailler, ce qui est refusé
 contact/              contact
 consultant-ia-*/      pages locales : Bruxelles, Brabant wallon, Liège, Namur
+consultant-geo/       page métier : référencement dans les moteurs génératifs
+developpeur-wordpress/ page métier : WordPress, IA et MCP
+questions-a-poser/    grille de questions à poser à un prestataire IA
+articles/             sommaire et un dossier par article
+contact/merci/        confirmation d'envoi du formulaire (noindex)
 medecins-esthetiques/ page sectorielle, cible du QR code de la pub magazine
 en/aesthetic-clinics/ sa version anglaise (IMCAS Paris), reliée par hreflang
 mentions-legales/     éditeur, hébergement, données personnelles
 404.html              page d'erreur (autonome, styles en ligne)
 robots.txt            indexation + déclaration du sitemap
-sitemap.xml           généré, ne pas éditer à la main (11 URL)
+sitemap.xml           généré, ne pas éditer à la main
 llms.txt              résumé du site pour les moteurs génératifs
-tools/sitemap.py      régénère sitemap.xml depuis les dates git
+tools/sitemap.py      régénère sitemap.xml, daté par page selon son contenu
+tools/dates.py        date les articles : dateModified et date visible
+tools/verif.py        audit structurel, à lancer avant toute mise en ligne
 tools/faq-sync.py     recopie les questions visibles dans le balisage FAQPage
 tools/interdits.py    traque les formulations écartées, tous formats confondus
 tools/contraste.js    audit de contraste sur toutes les pages
@@ -31,12 +38,13 @@ tools/indexnow.py     signale les pages modifiees a IndexNow (Bing et autres)
 tools/theme.py        applique une palette enregistrée
 tools/images.js       recadre, réencode et traite les images sources
                       (--bichromie applique la palette, --dose 0-100 la nuance)
-tools/og.js           régénère l'image de partage assets/og.jpg
+tools/og.js           régénère assets/og.jpg et une image par article
 tools/variantes.js    déclinaisons 800 et 1200 px des images, pour srcset
 assets/site.css       styles partagés par toutes les pages
 assets/site.js        révélation au scroll, en-tête, méga-menu, accordéons
 assets/mesure.js      Google Tag Manager différé, consentement, bandeau
 assets/og.jpg         image de partage Open Graph (1200×630)
+assets/og/            une image de partage par article, au titre de l'article
 assets/logo.svg       logo « Arnaud Herr. » vectorisé, encre sur fond clair
 assets/logo-blanc.svg le même, blanc pour fond sombre ; PNG 3000 px transparents à côté
 assets/fonts/         Schibsted Grotesk (variable, woff2, latin + latin-ext)
@@ -66,9 +74,17 @@ Les **pages locales** (`consultant-ia-bruxelles/`, `-brabant-wallon/`,
 `-liege/`, `-namur/`) visent les recherches « consultant IA + zone ». Elles ne
 sont pas dans la barre ni dans le méga-menu, seulement dans la colonne « Zones
 d'intervention » du pied de page de chaque page. Chacune a un paragraphe et
-deux questions propres à sa zone ; les prix et le cadre sur les données sont
-communs. Elles sont produites à partir de la page consultance, dont elles
-gardent l'en-tête et le pied de page.
+trois questions propres à sa zone, et une section « Trois situations
+fréquentes » écrite pour elle seule ; les prix, le déroulement et le cadre sur
+les données sont communs. Elles gardent l'en-tête et le pied de page de la
+page consultance.
+
+**Ces pages ne doivent pas redevenir des copies.** Avec un seul paragraphe
+propre chacune, elles partageaient 80 % de leur texte, le profil que Google
+traite comme des pages satellites et n'indexe pas. Elles sont à environ 55 %.
+Toute phrase ajoutée à l'une doit parler de sa zone ; ce qui vaut pour les
+quatre va sur `consultance/`, pas ici. Une nouvelle zone demande sa propre
+section et ses propres questions, pas un rechercher-remplacer sur le nom.
 
 La navigation reflète cette distinction. Le méga-menu sépare deux audiences sous
 deux intertitres, « Pour les entreprises » et « Pour les agences », au lieu d'une
@@ -197,7 +213,7 @@ npx http-server . -p 8099 -s &
 node tools/contraste.js
 ```
 
-Le script parcourt les onze pages, composite les textes semi-transparents sur
+Le script parcourt toutes les pages listées en tête du fichier, composite les textes semi-transparents sur
 leur fond réel et signale tout rapport inférieur au niveau AA (4,5 pour le
 texte courant, 3 pour le texte large). Il sort en code d'erreur s'il trouve
 quelque chose, ce qui permet de le brancher sur une intégration continue.
@@ -284,10 +300,8 @@ python3 tools/faq-sync.py --verifie  signale sans écrire, sortie non nulle
 
 ## Mentions légales
 
-La page est complète pour la situation actuelle : personne physique, activité
-en cours de lancement. Il manquera le **numéro d'entreprise BCE** dès
-l'inscription. Un paragraphe l'annonce explicitement plutôt que de laisser un
-vide.
+La page porte l'éditeur, le numéro d'entreprise, le numéro de TVA, l'adresse,
+l'hébergement et le traitement des données personnelles.
 
 ## Mesure d'audience
 
@@ -333,7 +347,20 @@ qui répond à la question du titre en deux ou trois phrases autonomes, avec les
 chiffres. C'est le passage que les moteurs génératifs reprennent en priorité ;
 le même texte est recopié dans le champ `abstract` du nœud `Article`.
 
-La signature (« Par Arnaud Herr ») suit la date sous le titre, et un encadré
+Chaque article a sa propre image de partage, `assets/og/<dossier>.jpg`, qui
+porte son titre. `tools/og.js` les régénère toutes à partir du `<h1>` de chaque
+page ; les balises `og:image`, `twitter:image` et l'image du nœud `Article`
+pointent dessus. Pour un nouvel article, lancer le script puis remplacer
+`assets/og.jpg` par cette adresse dans la page.
+
+`tools/dates.py` tient `dateModified` et la mention « mis à jour le » : il ne
+retient que les commits qui ont changé le texte de l'article. La date de
+publication inscrite dans la page fait foi et n'est jamais réécrite, parce que
+l'historique git commence après la mise en ligne des premiers articles. Pour
+un nouvel article, écrire `datePublished` à la main, puis lancer le script
+après chaque modification de texte.
+
+La signature (« Par Arnaud Herr ») précède la date sous le titre, et un encadré
 `.auteur` clôt le corps de l'article. Les deux renvoient vers `a-propos/`, la
 page qui consolide l'entité. Un nouvel article doit reprendre les trois.
 
@@ -361,9 +388,13 @@ ni le renommer.**
 
 ## Sitemap
 
-`sitemap.xml` est généré par `tools/sitemap.py`, qui lit les dates de dernier
-commit de chaque page. À lancer après avoir commité une modification de
-contenu :
+`sitemap.xml` est généré par `tools/sitemap.py`. Le `lastmod` d'une page est
+la date du dernier commit qui a changé son **contenu** : le `<main>`, le titre
+ou la description. Un commit qui ne touche que la navigation, le pied de page,
+une animation ou le numéro de version du CSS ne compte pas. Sans cette règle,
+chaque retouche globale donnait la même date aux 33 URL, et un `lastmod` qui
+bouge partout en même temps n'apprend rien aux moteurs. À lancer après avoir
+commité une modification de contenu :
 
 ```
 python3 tools/sitemap.py
