@@ -325,6 +325,11 @@ avant l'affichage, et ferait doublon avec le script.
 - **Pas de `<noscript>`.** L'iframe GTM sans JavaScript contournerait le
   consentement et GA4 n'y fonctionne pas.
 
+- **Demandes de contact.** À l'envoi réussi du formulaire, la page
+  `contact/merci/` envoie l'événement `generate_lead` (une seule fois : ni une
+  visite directe ni un rechargement ne comptent). Pour qu'il soit suivi comme
+  conversion, le marquer « événement clé » dans Google Analytics.
+
 Dans GTM, les balises GA4 n'ont rien de particulier à faire : elles lisent
 l'état du consentement. Tout nouvel outil qui pose un cookie doit être
 mentionné dans les mentions légales.
