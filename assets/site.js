@@ -142,13 +142,36 @@
         marques.forEach(function(m, i){ t = debut + 1.1 * quand(.25 + .6 * i / Math.max(1, marques.length - 1)); un(m, 'lu', 0); });
         t = debut + 1.2;
       }
+      /* « Envoyer » se referme sur un avion en papier. Il part vers le message
+         du client, et le bouton se rouvre sur « Envoyé ». */
+      function envoi(bouton, reponse){
+        if(!bouton) return;
+        var avion = '<svg viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6l7.3 3.3 3.3 7.3z"/><path d="m21.5 2.5-11.4 10.4"/></svg>';
+        bouton.classList.add('b-envoi');
+        bouton.innerHTML = '<x-fond></x-fond><x-avant>' + bouton.textContent + '</x-avant><x-vol><x-pli>' + avion + '</x-pli></x-vol><x-apres><svg viewBox="0 0 24 24"><path pathLength="1" d="m5 12.5 4.6 4.7L19 7.5"/></svg><b>Envoyé</b></x-apres>';
+        var client = reponse.previousElementSibling, titre = reponse.querySelector('span'), recu = client && client.querySelector('span');
+        function change(el, texte, quand){
+          if(!el) return;
+          var avant = el.textContent;
+          actes.push([quand, function(){ el.textContent = texte; el.classList.add('vient'); }, function(){ el.textContent = avant; el.classList.remove('vient'); }]);
+        }
+        actes.push([t + .5, function(){
+          if(!client) return;
+          var b = bouton.getBoundingClientRect(), c = client.getBoundingClientRect();
+          bouton.style.setProperty('--vx', Math.round(c.right - 34 - b.left - b.width / 2) + 'px');
+          bouton.style.setProperty('--vy', Math.round(c.bottom - 30 - b.top - b.height / 2) + 'px');
+        }]);
+        un(bouton, 'clic', 0);
+        tous(bouton, 'x-fond,x-avant,x-vol,x-pli,x-apres,x-apres path,x-apres b').forEach(function(x){ un(x, 'e-' + (x.localName.replace('x-', '')), 0); });
+        change(titre, 'Réponse envoyée', t + 1.75); change(recu, 'Répondu à 8\u00a0h\u00a044', t + 1.8);
+        t += 2.7;
+      }
       function blocs(el){
         if(el.matches('.h-papier')){ un(el, 'papier', .9); lecture(el); }
         else if(el.matches('.h-range')) un(el, 'badge', .4);
         else if(el.matches('.s-mail--rep')){
           un(el, 'pose', .5); ecrit(el.querySelector('p')); t += .45;
-          var b = el.querySelector('i'); un(b, 'clic', .5);
-          if(b){ var avant = b.textContent; actes.push([t - .2, function(){ b.textContent = 'Envoyé'; }, function(){ b.textContent = avant; }]); }
+          envoi(el.querySelector('i'), el);
         }
         else if(el.matches('.s-prix')){
           /* l'ancien prix partout, puis le nouveau : une fois ici, tout seul là-bas */

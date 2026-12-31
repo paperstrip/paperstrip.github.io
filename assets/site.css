@@ -2214,3 +2214,27 @@
   @media(max-width:420px){.m-controle{grid-template-columns:104px minmax(0,1fr);gap:12px;font-size:14px}.m-controle li i{width:20px;height:20px}.k-tel{padding:10px 7px;font-size:11.5px}.k-tel b{font-size:12.5px}}
   /* le curseur et les feuilles arrivent de l'exterieur : rien ne depasse de la carte */
   .tuile,.etape-carte,.hero-visuel{overflow:clip}
+
+  /* bouton « Envoyer » : il se referme en rond, l'avion part chez le client,
+     la coche se trace, le bouton se rouvre sur « Envoyé » */
+  .s-mail .b-envoi{position:relative;display:grid;place-items:center;width:124px;height:42px;padding:0;background:none}
+  .b-envoi > *{grid-area:1/1}
+  .b-envoi x-fond{width:100%;height:100%;border-radius:100px;background:var(--lavender)}
+  .b-envoi x-avant,.b-envoi x-vol{opacity:0}
+  .b-envoi x-avant{padding-right:26px}
+  .b-envoi x-vol,.b-envoi x-pli{display:block;width:20px;height:20px}
+  .b-envoi x-apres b{font-weight:600}
+  .b-envoi x-apres{display:flex;align-items:center;gap:7px}
+  .b-envoi svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+  .b-envoi x-pli svg{stroke-width:1.9;fill:inherit}
+  .b-envoi x-apres path{stroke-dasharray:1}
+  .b-envoi [data-a^=e-]{--dur:2.4s;--e:linear}
+  [data-a=e-fond]{--n:e-fond}[data-a=e-avant]{--n:e-avant}[data-a=e-vol]{--n:e-vol}[data-a=e-pli]{--n:e-pli}[data-a=e-apres]{--n:e-apres}[data-a=e-path]{--n:e-path}[data-a=e-b]{--n:e-b}
+  @keyframes e-fond{0%,10%{clip-path:inset(0 0 round 100px);animation-timing-function:cubic-bezier(.65,0,.25,1)}26%,74%{clip-path:inset(0 41px round 100px);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}90%,100%{clip-path:inset(0 0 round 100px)}}
+  @keyframes e-avant{0%,8%{opacity:1;transform:none}18%,100%{opacity:0;transform:translateX(-12px)}}
+  @keyframes e-vol{0%,10%{opacity:1;transform:translateX(36px);animation-timing-function:cubic-bezier(.65,0,.25,1)}26%,36%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.6,1)}70%{opacity:1;transform:translateX(var(--vx,-120px))}75%,100%{opacity:0;transform:translateX(var(--vx,-120px)) scale(.5)}}
+  @keyframes e-pli{0%,26%{transform:none;color:var(--ink);fill:transparent;animation-timing-function:ease-out}36%{transform:translateY(5px) rotate(-60deg) scale(.86);color:var(--ink);fill:transparent;animation-timing-function:cubic-bezier(.2,.5,.4,1)}42%{color:var(--coral-t);fill:#fff}70%,100%{transform:translateY(var(--vy,-90px)) rotate(-112deg) scale(1.35);color:var(--coral-t);fill:#fff}}
+  @keyframes e-apres{0%,72%{transform:translateX(31px);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}90%,100%{transform:none}}
+  @keyframes e-path{0%,56%{stroke-dashoffset:1;opacity:0;animation-timing-function:cubic-bezier(.65,0,.25,1)}57%{stroke-dashoffset:1;opacity:1}72%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes e-b{0%,76%{opacity:0;transform:translateX(-8px)}90%,100%{opacity:1;transform:none}}
+  .s-mail span.vient{animation:a-mot .35s ease-out}
