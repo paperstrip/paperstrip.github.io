@@ -213,8 +213,8 @@
   }
   .site-header.is-stuck{top:0;padding-block:8px}
   .site-header.is-stuck::before{opacity:1}
-  /* menu ouvert : la bande passe en noir et masque les cartes qui defilent dessous */
-  body.menu-open .site-header::before{opacity:1;background:var(--ink);border-color:transparent;z-index:55;inset:-60px 0 -10px}
+  /* menu ouvert : la bande passe en violet nuit et masque les cartes qui defilent dessous (petits ecrans) */
+  body.menu-open .site-header::before{opacity:0;background:#3B3360;border-color:transparent;z-index:55;inset:-60px 0 -10px}
   .nav-in{
     /* le mega menu est un descendant de l'en-tête : la barre doit rester au-dessus */
     position:relative;z-index:60;
@@ -266,7 +266,8 @@
 
   .megamenu{
     position:fixed;inset:0;z-index:50;
-    background:var(--ink);
+    /* le degrade du site, en plus sombre dans le haut pour le logo */
+    background:radial-gradient(ellipse at 78% 18%,rgb(155 135 224 / .38),rgb(155 135 224 / 0) 58%),linear-gradient(105deg,#2F2950 0%,#3B3360 26%,#5B4D96 58%,#3F3669 100%);
     /* centré quand il y a la place, jamais rogné en haut quand il déborde :
        justify-content:center couperait le début du contenu défilant */
     display:flex;flex-direction:column;justify-content:flex-start;
@@ -288,31 +289,29 @@
      d'acces directs. Tout tient dans un ecran d'ordinateur. */
   .megamenu ul{list-style:none;margin:0;padding:0}
   .mm-offres{display:grid;gap:12px}
-  .mm-carte{display:flex;flex-direction:column;border-radius:var(--r);padding:22px 20px 10px;color:#fff}
-  .mm-agents{background:linear-gradient(125deg,#2F2950,#5B4D96 55%,#6E5DB0)}
-  .mm-conseil{background:var(--lavender);color:var(--ink)}
-  .mm-prod{background:var(--coral);color:var(--ink)}
-  .mm-t{margin:0;font-weight:500;font-size:clamp(22px,1.9vw,27px);line-height:1.12;letter-spacing:-.028em;color:inherit}
-  .mm-d{margin:8px 0 18px;max-width:34ch;font-size:16px;line-height:1.45;color:inherit}
+  .mm-carte{display:flex;flex-direction:column;border-radius:var(--r);padding:20px 18px 8px;color:var(--ink)}
+  .mm-agents{background:#fff}
+  .mm-conseil{background:var(--lavender)}
+  .mm-prod{background:var(--coral)}
+  .mm-t{margin:0 0 14px;font-weight:500;font-size:clamp(25px,2.3vw,33px);line-height:1.1;letter-spacing:-.03em;color:inherit}
   .mm-carte ul{margin-top:auto}
-  .mm-carte li{border-top:1px solid color-mix(in srgb,currentColor 26%,transparent)}
-  .mm-carte a{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:17px;color:inherit}
-  .mm-carte a::after{content:'';flex:none;width:7px;height:7px;margin-right:3px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
-  .mm-carte a:hover::after,.mm-carte a:focus-visible::after{transform:translateX(4px) rotate(45deg)}
+  .mm-carte li{border-top:1px solid rgb(23 22 28 / .2)}
+  .mm-carte a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding-block:9px;line-height:1.3;color:inherit;transition:opacity .25s var(--ease)}
+  .mm-carte b{display:block;font-weight:500;font-size:18px;letter-spacing:-.012em}
+  .mm-d{font-size:15.5px}
+  .mm-carte a::after,.mm-va::after{content:'';flex:none;width:7px;height:7px;margin-right:3px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
+  .mm-carte a:hover::after,.mm-carte a:focus-visible::after,.mm-agence:hover .mm-va::after,.mm-agence:focus-visible .mm-va::after{transform:translateX(4px) rotate(45deg)}
   /* page ouverte : un point a la place de la fleche, sans gras */
-  .mm-carte a[aria-current="page"]::after{width:8px;height:8px;margin-right:2px;border:0;border-radius:50%;background:currentColor;transform:none}
-  /* les agences : une bande claire, aussi visible que les trois offres */
-  .mm-agence{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:18px;border-radius:var(--r);background:#fff;color:var(--ink);font-size:17px;line-height:1.4}
+  .mm-carte a[aria-current="page"]::after,.mm-agence[aria-current="page"] .mm-va::after{width:8px;height:8px;margin-right:2px;border:0;border-radius:50%;background:currentColor;transform:none}
+  @media(hover:hover){.mm-carte ul:has(a:hover) a:not(:hover){opacity:.55}}
+  /* les agences : une bande a part entiere */
+  .mm-agence{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:18px;border-radius:var(--r);background:var(--ink);color:#fff;font-size:17px;line-height:1.4}
   .mm-agence b{display:block;font-weight:500;font-size:clamp(22px,1.9vw,27px);line-height:1.12;letter-spacing:-.028em;margin-bottom:6px}
   .mm-va{display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap}
-  .mm-va::after{content:'';flex:none;width:7px;height:7px;margin-right:3px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
-  .mm-agence:hover .mm-va::after,.mm-agence:focus-visible .mm-va::after{transform:translateX(4px) rotate(45deg)}
-  .mm-agence[aria-current="page"] .mm-va::after{width:8px;height:8px;margin-right:2px;border:0;border-radius:50%;background:currentColor;transform:none}
-  .mm-bas{display:grid;gap:24px;margin-top:28px;padding-inline:18px}
-  .mm-bas ul{display:flex;flex-wrap:wrap;gap:0 24px}
-  .mm-l{margin:0 0 6px;font-weight:500;font-size:16px;color:#fff}
-  .mm-bas a{display:inline-flex;align-items:center;min-height:36px;font-size:17px;color:var(--on-dark-80);transition:color .25s var(--ease)}
-  .mm-bas a:hover,.mm-bas a:focus-visible,.mm-bas a[aria-current="page"]{color:var(--lavender)}
+  .mm-bas{display:grid;gap:10px;margin-top:20px;padding-inline:18px}
+  .mm-bas ul{display:flex;flex-wrap:wrap;gap:0 26px}
+  .mm-bas a{display:inline-flex;align-items:center;min-height:40px;font-size:17px;color:#fff;text-decoration:underline transparent;text-underline-offset:5px;transition:text-decoration-color .25s var(--ease)}
+  .mm-bas a:hover,.mm-bas a:focus-visible,.mm-bas a[aria-current="page"]{text-decoration-color:currentColor}
 
   /* les cartes montent l'une apres l'autre, puis la rangee du bas */
   .mm-carte,.mm-agence,.mm-bas{opacity:0;transform:translate3d(0,26px,0)}
@@ -322,15 +321,10 @@
   .megamenu.is-open .mm-agence{transition-delay:.21s}
   .megamenu.is-open .mm-bas{transition-delay:.28s}
 
-  @media(max-width:899px){
-    .mm-d{display:none}
-    .mm-t{margin-bottom:12px}
-    .mm-carte{padding:18px 18px 6px}
-    .mm-carte a{min-height:46px}
-  }
+  @media(max-width:899px){body.menu-open .site-header::before{opacity:1}.megamenu{background:#3B3360}}
   @media(min-width:900px){
     .mm-offres{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .mm-carte{min-height:clamp(270px,38vh,380px);padding:28px 26px 14px}
+    .mm-carte{min-height:clamp(300px,42vh,400px);padding:26px 26px 12px}
     .mm-agence{flex-direction:row;align-items:center;justify-content:space-between;gap:32px;margin-top:16px;padding:22px 26px}
     .mm-bas{grid-template-columns:auto auto;justify-content:space-between;gap:32px;margin-top:clamp(20px,4vh,40px);padding-inline:26px}
   }
@@ -1167,7 +1161,7 @@
   .btn.btn-encre{background:var(--ink);color:var(--on-dark)}
   .h-menu{margin-top:auto}
   .h-menu a{display:flex;justify-content:space-between;align-items:center;padding-block:15px;border-top:1px solid var(--on-dark-40);color:var(--on-dark);text-decoration:none;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.015em;transition:padding .25s,color .25s}
-  .h-menu a::after,.h-liens a::after{content:'';flex:none;width:9px;height:9px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+  .h-menu a::after,.h-liens a::after{content:'';flex:none;width:9px;height:9px;margin-right:3px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
   .h-menu a:hover{padding-left:10px;color:var(--lavender)}
   .h-note{margin:28px 0 0;color:var(--ink-70)}
   .h-vitrine{background:var(--ink);color:var(--on-dark)}
