@@ -33,7 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31m">
+<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31n">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -81,7 +81,7 @@
   },
   {
    "@type": "Article",
-   "dateModified": "2026-12-31T08:31:42+00:00",
+   "dateModified": "2026-12-31T08:45:55+00:00",
    "datePublished": "2026-10-30T11:00:00+00:00",
    "@id": "https://arnaudherr.be/articles/automatiser-reponses-clients-ia/#article",
    "headline": "Automatiser les réponses clients avec l'IA, sans changer d'outil",
@@ -128,7 +128,7 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "L'IA envoie-t-elle les réponses aux clients toute seule ?",
+     "name": "L'IA envoie-t-elle les réponses aux clients toute seule ?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Non. Elle prépare une proposition de réponse avec le contexte du dossier, et le conseiller relit, corrige si besoin et envoie. Rien ne part sans validation humaine."
@@ -136,7 +136,7 @@
     },
     {
      "@type": "Question",
-     "name": "Faut-il changer de CRM ou d'outil de support ?",
+     "name": "Faut-il changer de CRM ou d'outil de support ?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Non. La logique est livrée en API et branchée sur l'outil existant par votre équipe ou votre intégrateur. Quand l'outil ne peut pas être modifié, une extension de navigateur ajoute la suggestion de réponse par-dessus l'interface habituelle."
@@ -144,15 +144,15 @@
     },
     {
      "@type": "Question",
-     "name": "Est-ce compatible avec Salesforce ?",
+     "name": "Est-ce compatible avec Salesforce ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Oui. Un système de ce type tourne sur Salesforce pour un volume d'environ 10 000 mails par mois : il va chercher le contexte du dossier et pré-rédige la réponse, que le conseiller valide."
+      "text": "Oui. Un système de ce type tourne sur Salesforce pour un volume d'environ 10 000 mails par mois : il va chercher le contexte du dossier et pré-rédige la réponse, que le conseiller valide."
      }
     },
     {
      "@type": "Question",
-     "name": "Que deviennent les données des clients ?",
+     "name": "Que deviennent les données des clients ?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Les données personnelles sont anonymisées avant traitement. Les modèles d'IA tournent sur des serveurs européens, chez des fournisseurs à rétention nulle qui ne conservent pas vos données et ne s'en servent pas pour l'entraînement, et chaque traitement est tracé, dans le cadre du RGPD et du règlement européen sur l'IA."
@@ -283,33 +283,30 @@
   <section aria-labelledby="s1">
     <div class="wrap">
       <div class="article" data-rv>
-        <p class="cle bref"><b>En bref.</b> Une IA branchée sur votre CRM va chercher le contexte du dossier et prépare un premier jet de réponse dans l'outil du conseiller, qui relit, corrige et envoie. Sur Salesforce, un système de ce type traite environ 10 000 mails par mois. Rien ne part sans validation humaine.</p>
+        <p class="cle bref"><b>En bref.</b> Une IA branchée sur votre CRM va chercher le contexte du dossier et prépare un premier jet de réponse dans l'outil du conseiller, qui relit, corrige et envoie. Sur Salesforce, un système de ce type traite environ 10&nbsp;000 mails par mois. Rien ne part sans validation humaine.</p>
 
-        <h2 id="s1">Le vrai coût&nbsp;: repartir de zéro à chaque mail</h2>
+        <h2 id="s1">Où passe le temps&nbsp;: retrouver le dossier, réécrire la réponse</h2>
         <p>Une équipe de première ligne passe une bonne partie de son temps à faire deux choses qui ne sont pas
-        répondre : <b>retrouver le contexte</b> (le dossier, la commande, les échanges précédents) et
+        répondre&nbsp;: <b>retrouver le contexte</b> (le dossier, la commande, les échanges précédents) et
         <b>réécrire</b> une réponse alors que le même cas s'est présenté des dizaines de fois.</p>
-        <p>C'est ce temps-là qu'une IA récupère. Pas en répondant à la place du conseiller, mais en lui
-        préparant un premier jet complet, sourcé, au moment où il ouvre la demande.</p>
+        <p>C'est ce temps que l'IA fait gagner. Quand le conseiller ouvre la demande, il trouve déjà un brouillon de réponse, avec les informations du dossier.</p>
 
         <h2 id="s2">Comment ça fonctionne</h2>
         <ol>
-          <li><b>La demande arrive</b> dans l'outil habituel : Salesforce, une messagerie, un outil de
+          <li><b>La demande arrive</b> dans l'outil habituel&nbsp;: Salesforce, une messagerie, un outil de
           support.</li>
           <li><b>Le système va chercher le contexte</b> : la fiche du client, l'historique du dossier, et les
           passages utiles de votre base de connaissance interne.</li>
           <li><b>Il pré-rédige la réponse</b> à partir de ce contexte.</li>
-          <li><b>Le conseiller relit, corrige et envoie.</b> Personne n'écrit sous la dictée d'un modèle, et
-          rien ne part sans validation humaine.</li>
+          <li><b>Le conseiller relit, corrige et envoie.</b> Rien ne part sans son accord.</li>
         </ol>
-        <p class="cle"><b>Un cas réel : un système de recherche branché sur Salesforce, pour un volume d'environ
-        10 000 mails par mois.</b> Il va chercher le contexte du dossier et pré-rédige la réponse ; le
+        <p class="cle"><b>Un cas réel&nbsp;: un système de recherche branché sur Salesforce, pour un volume d'environ
+        10&nbsp;000 mails par mois.</b> Il va chercher le contexte du dossier et pré-rédige la réponse&nbsp;; le
         conseiller garde la main sur ce qui part.</p>
 
-        <h2 id="s3">Dans l'outil existant, ou rien</h2>
-        <p>Une réponse assistée qui oblige à ouvrir un nouvel écran, copier, coller et revenir n'est pas
-        utilisée longtemps. L'intelligence doit arriver <b>là où le conseiller travaille déjà</b>.</p>
-        <p>Deux façons de le faire :</p>
+        <h2 id="s3">La réponse doit arriver dans l'outil déjà utilisé</h2>
+        <p>Une réponse assistée qui oblige à ouvrir un nouvel écran, copier, coller et revenir n'est pas utilisée longtemps. Le brouillon doit s'afficher dans le logiciel où le conseiller travaille.</p>
+        <p>Deux façons de le faire&nbsp;:</p>
         <ul>
           <li><b>Par l'API de la plateforme</b> : la logique est livrée en API, et c'est votre équipe ou
           l'intégrateur de votre CRM qui la branche, avec ses conventions et ses accès.</li>
@@ -319,14 +316,13 @@
         </ul>
         <p>Sur un autre projet, une extension de ce type a été installée chez un client pour un test. Elle n'a
         plus quitté le poste, et le client la déploie maintenant sur ceux de ses cinq autres employés.
-        L'adoption se joue là : aucune formation, aucun changement d'habitude.</p>
+        Personne n'a dû être formé&nbsp;: l'extension s'affiche dans l'écran qu'ils utilisaient déjà.</p>
 
         <h2 id="s4">Les données clients, sous contrôle</h2>
-        <p>Un mail client contient des noms, des adresses, parfois des informations sensibles. Le cadre est posé
-        avant la première ligne de code :</p>
+        <p>Un mail client contient des noms, des adresses, parfois des informations sensibles. Trois règles sont fixées avant de commencer&nbsp;:</p>
         <ul>
-          <li>les données personnelles sont <b>anonymisées avant traitement</b>, jamais après coup ;</li>
-          <li>les modèles d'IA tournent sur des <b>serveurs européens</b>, chez des fournisseurs à <b>rétention nulle</b> : vos données ne sont ni conservées ni utilisées pour l'entraînement ;</li>
+          <li>les données personnelles sont anonymisées avant d'être envoyées à l'IA&nbsp;;</li>
+          <li>les modèles d'IA tournent sur des <b>serveurs européens</b>, chez des fournisseurs à <b>rétention nulle</b> : vos données ne sont ni conservées ni utilisées pour l'entraînement&nbsp;;</li>
           <li>chaque proposition est <b>tracée</b> : ce qui est entré, ce qui est sorti, et quand.</li>
         </ul>
         <p>Le détail, AI Act compris, est dans l'article sur
@@ -349,25 +345,32 @@
 
   <section class="sec-soft" aria-labelledby="s-faq">
     <div class="wrap">
-      <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
+      <div class="bloc bloc--faq">
+        <div class="bloc-tete">
+          <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
+        </div>
+        <div class="bloc-corps">
       <div class="faq">
         <details>
-          <summary>L'IA envoie-t-elle les réponses aux clients toute seule ?</summary>
+          <summary>L'IA envoie-t-elle les réponses aux clients toute seule&nbsp;?</summary>
           <p>Non. Elle prépare une proposition de réponse avec le contexte du dossier, et le conseiller relit, corrige si besoin et envoie. Rien ne part sans validation humaine.</p>
         </details>
         <details>
-          <summary>Faut-il changer de CRM ou d'outil de support ?</summary>
+          <summary>Faut-il changer de CRM ou d'outil de support&nbsp;?</summary>
           <p>Non. La logique est livrée en API et branchée sur l'outil existant par votre équipe ou votre intégrateur. Quand l'outil ne peut pas être modifié, une extension de navigateur ajoute la suggestion de réponse par-dessus l'interface habituelle.</p>
         </details>
         <details>
-          <summary>Est-ce compatible avec Salesforce ?</summary>
-          <p>Oui. Un système de ce type tourne sur Salesforce pour un volume d'environ 10 000 mails par mois : il va chercher le contexte du dossier et pré-rédige la réponse, que le conseiller valide.</p>
+          <summary>Est-ce compatible avec Salesforce&nbsp;?</summary>
+          <p>Oui. Un système de ce type tourne sur Salesforce pour un volume d'environ 10&nbsp;000 mails par mois&nbsp;: il va chercher le contexte du dossier et pré-rédige la réponse, que le conseiller valide.</p>
         </details>
         <details>
-          <summary>Que deviennent les données des clients ?</summary>
+          <summary>Que deviennent les données des clients&nbsp;?</summary>
           <p>Les données personnelles sont anonymisées avant traitement. Les modèles d'IA tournent sur des serveurs européens, chez des fournisseurs à rétention nulle qui ne conservent pas vos données et ne s'en servent pas pour l'entraînement, et chaque traitement est tracé, dans le cadre du RGPD et du règlement européen sur l'IA.</p>
         </details>
       </div>
+        </div>
+      </div>
+
       <div class="band" data-fond="v5" data-rv>
         <div>
           <h2>Vos conseillers réécrivent les mêmes réponses&nbsp;?</h2>
@@ -375,9 +378,9 @@
         </div>
         <div class="cta-actions">
           <a href="../../contact/" class="btn btn-block">En parler</a>
-          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32&nbsp;477&nbsp;67&nbsp;29&nbsp;28</a>
         </div>
-        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
+        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt&nbsp;? Les questions à poser avant de signer</a></p>
       </div>
     </div>
   </section>
@@ -439,7 +442,7 @@
   </div>
 </footer>
 
-<script src="../../assets/site.js?v=2026-12-31a" defer></script>
+<script src="../../assets/site.js?v=2026-12-31c" defer></script>
 
 </body>
 </html>

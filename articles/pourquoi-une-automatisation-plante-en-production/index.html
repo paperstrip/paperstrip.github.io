@@ -33,7 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31m">
+<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31n">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -81,7 +81,7 @@
   },
   {
    "@type": "Article",
-   "dateModified": "2026-12-31T08:31:42+00:00",
+   "dateModified": "2026-12-31T08:45:55+00:00",
    "datePublished": "2026-09-06T15:12:55+00:00",
    "@id": "https://arnaudherr.be/articles/pourquoi-une-automatisation-plante-en-production/#article",
    "headline": "Pourquoi une automatisation IA plante en production",
@@ -124,34 +124,34 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Pourquoi une automatisation qui passe les tests échoue-t-elle en production ?",
+     "name": "Pourquoi une automatisation qui passe les tests échoue-t-elle en production ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Le plus souvent parce que le jeu de test est trop propre. Il contient des cas clairs, un sujet par document, des informations complètes. Les documents réels arrivent mal cadrés, incomplets, avec plusieurs personnes citées au même niveau et des intervenants qui n'ont rien à voir avec le dossier. Le mécanisme fonctionne, c'est la matière qui n'est pas celle qu'on avait prévue."
+      "text": "Le plus souvent parce que les documents de test sont trop simples : une personne par document et des informations complètes. Les documents réels arrivent mal cadrés, incomplets, avec plusieurs personnes citées au même niveau et des intervenants qui n'ont rien à voir avec le dossier. L'outil n'a jamais été testé sur ces cas-là."
      }
     },
     {
      "@type": "Question",
-     "name": "Que faire quand l'information n'est pas dans le document ?",
+     "name": "Que faire quand l'information n'est pas dans le document ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Aller la chercher là où elle existe. Dans le cas décrit ici, l'ERP du client savait de quel dossier il s'agissait et qui en était le demandeur : le traitement interroge son API et croise le document avec le dossier récupéré. Reformuler les instructions du modèle n'aurait rien donné, puisqu'aucune formulation ne fait apparaître une donnée absente."
+      "text": "Aller la chercher là où elle existe. Dans le cas décrit ici, l'ERP du client savait de quel dossier il s'agissait et qui en était le demandeur : le traitement interroge son API et croise le document avec le dossier récupéré. Donner de meilleures consignes à l'IA n'aurait pas suffi, puisque l'information n'était pas dans le document."
      }
     },
     {
      "@type": "Question",
-     "name": "Faut-il que l'automatisation traite absolument tous les cas ?",
+     "name": "Faut-il que l'automatisation traite absolument tous les cas ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non, et c'est même à éviter. Un système qui tranche systématiquement produit des erreurs silencieuses qu'on découvre des mois plus tard. Mieux vaut une catégorie pour les cas non identifiés, avec une notification à un humain. Le peu de travail manuel que ça laisse coûte bien moins cher que les erreurs qu'on ne voit pas passer."
+      "text": "Non. Si l'outil n'est pas sûr, il doit mettre le document de côté et prévenir quelqu'un. Traiter ces quelques cas à la main prend moins de temps que de réparer une erreur découverte des mois plus tard."
      }
     },
     {
      "@type": "Question",
-     "name": "Comment mesurer qu'une automatisation s'améliore ?",
+     "name": "Comment mesurer qu'une automatisation s'améliore ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "En journalisant chaque décision et sa vérification dans une base : ce qui a été proposé, ce qui a été retenu. On compare alors les taux de réussite et d'échec dans le temps, et on sait si une modification a servi. Sans ces journaux, l'amélioration reste une impression, et personne ne peut dire si le système va mieux ou moins bien."
+      "text": "En enregistrant chaque choix de l'outil et chaque correction faite par votre équipe. On compte ensuite les erreurs mois par mois, et on voit si une modification a servi."
      }
     }
    ]
@@ -270,9 +270,7 @@
       <p class="date-art" data-rv>Par <a href="../../a-propos/">Arnaud Herr</a> · Publié le <time datetime="2026-09-06">6 septembre 2026</time>, mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></p>
         </div>
         <div class="hero-cote">
-      <p class="lead" data-rv>Un analyseur de documents qui passait tous les tests, et qui s'est mis à
-      classer de travers dès qu'il a vu de vrais dossiers. Voici ce qui avait cassé, et pourquoi ce
-      n'était pas un problème de modèle.</p>
+      <p class="lead" data-rv>Un outil qui classe des documents avait réussi tous ses tests. Avec de vrais dossiers, il s'est trompé de personne. Voici pourquoi, et comment le problème a été réglé.</p>
         </div>
       </div>
     </div>
@@ -281,44 +279,34 @@
   <section aria-labelledby="s1">
     <div class="wrap">
       <div class="article" data-rv>
-        <p class="cle bref"><b>En bref.</b> Une automatisation plante souvent en production parce que son jeu de test était trop propre : les vrais documents contiennent des cas que le test ne prévoyait pas. La correction consiste à aller chercher l'information manquante dans le système qui la détient, l'ERP par exemple, et à laisser les cas ambigus à un humain.</p>
+        <p class="cle bref"><b>En bref.</b> Une automatisation plante souvent en production parce que son jeu de test était trop propre&nbsp;: les vrais documents contiennent des cas que le test ne prévoyait pas. La correction consiste à aller chercher l'information manquante dans le système qui la détient, l'ERP par exemple, et à laisser les cas ambigus à un humain.</p>
 
-        <h2 id="s1">Le jeu de test était une fiction</h2>
+        <h2 id="s1">Les documents de test étaient trop simples</h2>
         <p>L'automatisation devait <a class="lnk" href="../../agents-metier/">lire des documents
         entrants, les classer et en extraire les informations utiles</a>, à raison de cent à deux cents
-        par mois. Sur le jeu de test, elle avait un comportement irréprochable. En
-        conditions réelles, elle s'est mise à se tromper de personne.</p>
-        <p>La raison n'avait rien de technique. <b>Le jeu de test était pauvre par rapport à ce qui
+        par mois. Pendant les tests, elle ne se trompait pas. Avec les vrais documents, elle a commencé à confondre les personnes.</p>
+        <p>La cause était simple. <b>Le jeu de test était pauvre par rapport à ce qui
         arrive vraiment.</b> Des documents propres, un cas par document, une personne clairement
-        identifiable. La réalité a envoyé autre chose.</p>
+        identifiable. Les vrais dossiers étaient différents.</p>
         <ul>
           <li>Des documents où <b>deux personnes figurent au même niveau</b>, sans que rien n'indique
           laquelle est concernée</li>
           <li>Des <b>notaires</b> et des <b>responsables</b> mentionnés dans le document, aussi
           visibles que la personne dont il est réellement question</li>
         </ul>
-        <p>Un humain qui lit ces documents tranche sans y penser : il sait qu'un notaire n'est pas le
-        demandeur. Le modèle, lui, voit deux noms de même importance et en choisit un. Il ne se trompe
-        pas par incompétence, il tranche une question à laquelle le document ne répond pas.</p>
-        <p class="cle"><b>Un jeu de test propre ne teste rien.</b> Il valide que le mécanisme
-        fonctionne, pas qu'il survivra au désordre du réel. Et le désordre est la règle, pas
-        l'exception.</p>
+        <p>Un humain qui lit ces documents tranche sans y penser&nbsp;: il sait qu'un notaire n'est pas le
+        demandeur. Le modèle, lui, voit deux noms de même importance et en choisit un. La réponse n'est pas dans le document, donc il devine.</p>
+        <p class="cle"><b>Il faut tester avec de vrais documents.</b> Des exemples propres montrent que l'outil sait lire un document. Ils ne montrent pas ce qu'il fait d'un scan de travers ou d'un dossier avec quatre noms.</p>
 
-        <h2 id="s2">La mauvaise réponse&nbsp;: mieux demander au modèle</h2>
+        <h2 id="s2">Ce qui ne marche pas&nbsp;: mieux expliquer à l'IA</h2>
         <p>Le réflexe, à ce stade, est de retoucher les instructions. Expliquer ce qu'est un notaire,
-        détailler les cas, ajouter des exemples. Ça améliore les statistiques et ça ne règle rien,
-        parce que le problème n'est pas la formulation de la question.</p>
-        <p>L'information n'était pas dans le document. Aucune reformulation ne fait apparaître une
-        donnée absente. Demander à un modèle de deviner mieux, c'est lui demander d'inventer avec plus
-        d'assurance.</p>
+        détailler les cas, ajouter des exemples. Les résultats s'améliorent un peu, mais le problème reste.</p>
+        <p>L'information n'était pas dans le document. Même avec de meilleures consignes, l'IA ne peut pas la trouver. Elle continue à deviner.</p>
 
-        <h2 id="s3">La correction&nbsp;: aller chercher la vérité ailleurs</h2>
+        <h2 id="s3">La solution&nbsp;: aller chercher l'information dans l'ERP</h2>
         <p>Le client dispose d'un ERP qui sait, lui, de quel dossier il s'agit et qui en est le
-        demandeur. Cette information existait, elle n'était simplement pas dans le document
-        soumis à l'analyse.</p>
-        <p>Le traitement interroge donc l'API de l'ERP et récupère le dossier sous forme d'objet JSON.
-        À partir de là, le <a class="lnk" href="../../pilotage-donnees/">croisement de données</a> fait
-        ce que le document seul ne permettait pas :</p>
+        demandeur. L'information existait donc, mais pas dans le document.</p>
+        <p>Le traitement interroge donc l'API de l'ERP et récupère le dossier correspondant. Grâce à ce <a class="lnk" href="../../pilotage-donnees/">croisement de données</a>, il peut&nbsp;:</p>
         <ul>
           <li>identifier le <b>demandeur réel</b> parmi les personnes citées</li>
           <li>rattacher le document au <b>bon dossier client</b></li>
@@ -328,42 +316,27 @@
         </ul>
         <p>Le tout tourne dans un workflow n8n, qui orchestre la lecture, l'appel à l'ERP et le
         classement.</p>
-        <p class="cle">Le principe est général : <b>ne demandez jamais au modèle ce qu'il ne peut pas
-        savoir.</b> Quand une information manque, elle se récupère dans le système qui la détient. Un
-        modèle n'est pas là pour combler les trous, il est là pour traiter ce qu'on lui donne.</p>
+        <p class="cle">C'est valable partout&nbsp;: ne demandez<b> jamais au modèle ce qu'il ne peut pas
+        savoir.</b> Quand une information manque, elle se récupère dans le système qui la détient. Sinon, l'IA invente.</p>
 
-        <h2 id="s4">Ce qui reste ambigu ne doit pas être tranché</h2>
-        <p>Même avec le croisement, certains cas restent indécidables. Ils tombent dans une catégorie
-        <b>« unclassified »</b>, et quelqu'un est prévenu.</p>
-        <p>Ce n'est pas un aveu de faiblesse, c'est la fonctionnalité la plus importante du système.
-        Une automatisation qui classe tout, tout le temps, ne vous dit jamais qu'elle a eu un doute :
-        elle produit des erreurs silencieuses que vous découvrez des mois plus tard, quand un client
-        vous appelle. Celle qui lève la main sur trois pour cent des cas vous coûte trois pour cent de
-        travail manuel et vous épargne les quelques erreurs qui font mal.</p>
+        <h2 id="s4">En cas de doute, une personne décide</h2>
+        <p>Même avec le croisement, certains documents restent impossibles à classer automatiquement. Ils vont dans une catégorie «&nbsp;non classé&nbsp;», et quelqu'un est prévenu.</p>
+        <p>C'est la fonction la plus importante de l'outil. Une automatisation qui classe tout ne vous dit jamais quand elle hésite. Vous découvrez l'erreur des mois plus tard, quand un client appelle. Il vaut mieux traiter quelques documents à la main.</p>
 
         <h2 id="s5">Comment on sait qu'elle s'améliore</h2>
-        <p>Chaque vérification laisse une trace, stockée en base : ce qui a été proposé, ce qui a été
-        retenu. Ce qui permet de comparer les taux de réussite et d'échec dans le temps, et de voir si
-        une modification a servi ou pas.</p>
-        <p>Sans ces journaux, l'amélioration est une impression. Avec eux, c'est une mesure. Un
-        apprentissage automatique plus lourd est envisagé sur cette base, mais il n'aurait aucun sens
-        avant d'avoir accumulé assez de décisions vérifiées.</p>
+        <p>Chaque choix de l'outil est enregistré, avec la correction éventuelle. On peut donc compter les erreurs mois par mois, et voir si une modification a servi.</p>
+        <p>Sans cet historique, on peut seulement avoir l'impression que ça va mieux.</p>
 
         <h2 id="s6">Ce qu'il faut en retenir</h2>
-        <p>Une démonstration réussie ne prouve qu'une chose : que le mécanisme fonctionne sur les cas
-        que vous avez choisis. C'est utile et c'est très loin d'être suffisant.</p>
+        <p>Une démonstration montre que l'outil marche sur les exemples choisis. Avant de l'utiliser tous les jours, vérifiez quatre choses.</p>
         <ul>
-          <li><b>Testez sur vos vrais documents</b>, y compris les moches, les ambigus et ceux dont
-          personne ne veut s'occuper. Ce sont eux qui décident du résultat.</li>
+          <li><b>Testez sur vos vrais documents</b>, y compris les scans de travers, les dossiers incomplets et les cas compliqués.</li>
           <li><b>Cherchez ce que le document ne dit pas.</b> Si l'information manque, un autre de vos
           systèmes la détient probablement.</li>
-          <li><b>Exigez une catégorie pour le doute.</b> Une automatisation sans porte de sortie
-          produit des erreurs invisibles.</li>
-          <li><b>Demandez comment on saura que ça s'améliore.</b> Sans journal des décisions, personne
-          ne pourra vous le dire.</li>
+          <li><b>Demandez une catégorie «&nbsp;non classé&nbsp;».</b> Sinon, l'outil devine et vous ne le savez pas.</li>
+          <li><b>Demandez comment on saura que ça s'améliore.</b> Il faut un historique de ce que l'outil a fait et de ce qui a été corrigé.</li>
         </ul>
-        <p>Ces quatre exigences sont exactement ce qu'on passe en revue pendant le
-        <a class="lnk" href="../../consultance/">cadrage</a>, avant d'écrire la première ligne.</p>
+        <p>On passe ces quatre points en revue ensemble pendant le <a class="lnk" href="../../consultance/">cadrage</a>.</p>
         <aside class="auteur" aria-label="L'auteur">
           <p><b>Arnaud Herr</b> est consultant IA et développeur freelance à Bruxelles et en Wallonie.
           Dix ans de développement web, du front-end à la direction technique. <a class="lnk" href="../../a-propos/">Son
@@ -375,36 +348,42 @@
 
   <section class="sec-soft" aria-labelledby="s-faq">
     <div class="wrap">
-      <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
+      <div class="bloc bloc--faq">
+        <div class="bloc-tete">
+          <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
+        </div>
+        <div class="bloc-corps">
       <div class="faq">
         <details>
-          <summary>Pourquoi une automatisation qui passe les tests échoue-t-elle en production ?</summary>
-          <p>Le plus souvent parce que le jeu de test est trop propre. Il contient des cas clairs, un sujet par document, des informations complètes. Les documents réels arrivent mal cadrés, incomplets, avec plusieurs personnes citées au même niveau et des intervenants qui n'ont rien à voir avec le dossier. Le mécanisme fonctionne, c'est la matière qui n'est pas celle qu'on avait prévue.</p>
+          <summary>Pourquoi une automatisation qui passe les tests échoue-t-elle en production&nbsp;?</summary>
+          <p>Le plus souvent parce que les documents de test sont trop simples&nbsp;: une personne par document et des informations complètes. Les documents réels arrivent mal cadrés, incomplets, avec plusieurs personnes citées au même niveau et des intervenants qui n'ont rien à voir avec le dossier. L'outil n'a jamais été testé sur ces cas-là.</p>
         </details>
         <details>
-          <summary>Que faire quand l'information n'est pas dans le document ?</summary>
-          <p>Aller la chercher là où elle existe. Dans le cas décrit ici, l'ERP du client savait de quel dossier il s'agissait et qui en était le demandeur : le traitement interroge son API et croise le document avec le dossier récupéré. Reformuler les instructions du modèle n'aurait rien donné, puisqu'aucune formulation ne fait apparaître une donnée absente.</p>
+          <summary>Que faire quand l'information n'est pas dans le document&nbsp;?</summary>
+          <p>Aller la chercher là où elle existe. Dans le cas décrit ici, l'ERP du client savait de quel dossier il s'agissait et qui en était le demandeur&nbsp;: le traitement interroge son API et croise le document avec le dossier récupéré. Donner de meilleures consignes à l'IA n'aurait pas suffi, puisque l'information n'était pas dans le document.</p>
         </details>
         <details>
-          <summary>Faut-il que l'automatisation traite absolument tous les cas ?</summary>
-          <p>Non, et c'est même à éviter. Un système qui tranche systématiquement produit des erreurs silencieuses qu'on découvre des mois plus tard. Mieux vaut une catégorie pour les cas non identifiés, avec une notification à un humain. Le peu de travail manuel que ça laisse coûte bien moins cher que les erreurs qu'on ne voit pas passer.</p>
+          <summary>Faut-il que l'automatisation traite absolument tous les cas&nbsp;?</summary>
+          <p>Non. Si l'outil n'est pas sûr, il doit mettre le document de côté et prévenir quelqu'un. Traiter ces quelques cas à la main prend moins de temps que de réparer une erreur découverte des mois plus tard.</p>
         </details>
         <details>
-          <summary>Comment mesurer qu'une automatisation s'améliore ?</summary>
-          <p>En journalisant chaque décision et sa vérification dans une base : ce qui a été proposé, ce qui a été retenu. On compare alors les taux de réussite et d'échec dans le temps, et on sait si une modification a servi. Sans ces journaux, l'amélioration reste une impression, et personne ne peut dire si le système va mieux ou moins bien.</p>
+          <summary>Comment mesurer qu'une automatisation s'améliore&nbsp;?</summary>
+          <p>En enregistrant chaque choix de l'outil et chaque correction faite par votre équipe. On compte ensuite les erreurs mois par mois, et on voit si une modification a servi.</p>
         </details>
       </div>
+        </div>
+      </div>
+
       <div class="band" data-fond="v5" data-rv>
         <div>
-          <h2>Une automatisation qui marchait, et qui ne marche plus</h2>
-          <p>Décrivez-moi ce qu'elle rate et sur quels cas. Je vous dis si c'est le
-          jeu de test, une information manquante, ou autre chose.</p>
+          <h2>Votre automatisation se trompe&nbsp;?</h2>
+          <p>Décrivez-moi les erreurs et les cas où elles arrivent. Je vous dis d'où vient le problème et comment le corriger.</p>
         </div>
         <div class="cta-actions">
           <a href="../../contact/" class="btn btn-block">En parler</a>
-          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32&nbsp;477&nbsp;67&nbsp;29&nbsp;28</a>
         </div>
-        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
+        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt&nbsp;? Les questions à poser avant de signer</a></p>
       </div>
     </div>
   </section>
@@ -466,7 +445,7 @@
   </div>
 </footer>
 
-<script src="../../assets/site.js?v=2026-12-31a" defer></script>
+<script src="../../assets/site.js?v=2026-12-31c" defer></script>
 
 </body>
 </html>
