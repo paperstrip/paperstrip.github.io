@@ -48,6 +48,49 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  /* ---------- CHEMIN DES ÉTAPES ----------
+     Une ligne passe par les numéros. Sa partie pleine suit le défilement.
+     Mouvement réduit : la ligne est entière dès le départ. */
+  Array.prototype.forEach.call(document.querySelectorAll('.chemin'), function(ol){
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    var fond = document.createElementNS(ns, 'path'), plein = document.createElementNS(ns, 'path');
+    svg.setAttribute('class', 'chemin-trace'); svg.setAttribute('aria-hidden', 'true');
+    svg.appendChild(fond); svg.appendChild(plein); ol.insertBefore(svg, ol.firstChild);
+    var etapes = Array.prototype.slice.call(ol.querySelectorAll('.etape'));
+    var points = [], long = 0, attente = false;
+    function trace(){
+      var o = ol.getBoundingClientRect(), d = '';
+      points = etapes.map(function(e){
+        var r = e.querySelector('.etape-n').getBoundingClientRect();
+        return {x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2};
+      });
+      points.forEach(function(p, i){
+        if(!i){ d = 'M' + p.x + ' ' + p.y; return; }
+        var a = points[i - 1], m = (a.y + p.y) / 2;
+        d += 'C' + a.x + ' ' + m + ' ' + p.x + ' ' + m + ' ' + p.x + ' ' + p.y;
+      });
+      fond.setAttribute('d', d); plein.setAttribute('d', d);
+      long = plein.getTotalLength();
+      plein.style.strokeDasharray = long + ' ' + long;
+      avance();
+    }
+    function avance(){
+      attente = false;
+      if(!points.length) return;
+      var y = reduce ? Infinity : window.innerHeight * .62 - ol.getBoundingClientRect().top;
+      var bas = 0, haut = long, i, m;
+      if(y <= points[0].y) haut = 0;
+      else if(y < points[points.length - 1].y){
+        for(i = 0; i < 14; i++){ m = (bas + haut) / 2; if(plein.getPointAtLength(m).y < y) bas = m; else haut = m; }
+      }
+      plein.style.strokeDashoffset = long - haut;
+      etapes.forEach(function(e, n){ e.classList.toggle('est-passee', y >= points[n].y); });
+    }
+    trace();
+    window.addEventListener('scroll', function(){ if(!attente){ attente = true; requestAnimationFrame(avance); } }, {passive:true});
+    if('ResizeObserver' in window) new ResizeObserver(trace).observe(ol); else window.addEventListener('resize', trace);
+  });
+
   /* ---------- ACCORDÉONS ----------
      <details> bascule en display:none : l'ouverture est un à-coup. On garde
      l'élément natif (clavier, recherche dans la page, sans JS il fonctionne)
