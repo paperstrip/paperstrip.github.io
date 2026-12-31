@@ -1105,7 +1105,6 @@
   .ligne p,.tuile p,.point p{color:var(--ink-70);line-height:1.5}
   li.ligne h3,.point h3,.tuile h3{font-weight:500}
   .accueil .ligne .lnk,.accueil .niveau .lnk,.accueil .texte .lnk,.accueil .tuile .lnk,.accueil .point .lnk{color:var(--coral-t)}
-  .tuiles{gap:48px clamp(20px,2.4vw,36px);margin-top:clamp(32px,4vw,56px)}
   .tuile img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:20% 50%;border-radius:var(--r);margin-bottom:22px}
   .tuile-ex{font-size:15px;font-weight:600}
   .accueil .tuile-ex{color:var(--coral-t)}
@@ -1651,7 +1650,7 @@
 
     .accueil .tuile-ex{font-size:14px;margin-bottom:-2px}
     .tuile h3{font-size:22px}
-    .tuiles{gap:44px}
+
     .accueil .mani blockquote > p{font-size:28px;line-height:1.14}
     .accueil .mani footer{font-size:15px}
 
