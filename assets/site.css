@@ -1158,6 +1158,18 @@
   .page-hero h1 + .date-art{margin:16px 0 0}
   .page-hero .hero-cote > :last-child{margin-bottom:0}
   .page-hero .lead{margin-bottom:24px}
+  /* une grille finit toujours sur une rangee pleine : 4 blocs en 2 x 2,
+     5 en 3 + 2 larges, 8 en 4 x 2 */
+  @media(min-width:1001px){
+    .g3:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
+    .g3:has(> :nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}
+    .g3:has(> :nth-child(5):last-child),.rail:has(> .pcard--band:nth-child(6)){grid-template-columns:repeat(6,1fr)}
+    .g3:has(> :nth-child(5):last-child) > *,.rail:has(> .pcard--band:nth-child(6)) > *{grid-column:span 2}
+    .g3:has(> :nth-child(5):last-child) > :nth-child(n+4),.rail:has(> .pcard--band:nth-child(6)) > :nth-child(n+4){grid-column:span 3}
+    .rail:has(> .pcard--band:nth-child(6)) > .pcard--band{grid-column:1/-1}
+  }
+  .bloc-corps > .faq{margin-top:0}
+  .bloc--faq + .band{margin-top:clamp(56px,6.4vw,96px)}
   /* un exemple : la capture entiere, son texte a cote, en alternance */
   .exemple{display:grid;gap:22px;align-items:center;margin-top:clamp(44px,5.4vw,80px)}
   .intro + .exemple{margin-top:clamp(30px,4vw,52px)}
@@ -1267,7 +1279,7 @@
     .niveaux--offres .niveau,.card,.step,.post,.b,.pcard:not(.pcard--band){
       background:var(--soft);border:0;border-radius:var(--r);padding:22px 20px;
     }
-    .sec-soft .niveau,.sec-soft .card,.card.on-soft,.sec-soft .step,.sec-soft .post,
+    .sec-soft .niveau,.sec-soft .card,.sec-soft .step,.sec-soft .post,
     .sec-soft .b,.sec-soft .pcard:not(.pcard--band){background:var(--brand-page);border:0;border-radius:var(--r);padding:22px 20px}
 
     /* offres : toute la carte s'ouvre quand elle n'a qu'un lien */
