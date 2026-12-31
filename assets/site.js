@@ -99,19 +99,25 @@
     if(reduce) return;
     if(!window.matchMedia('(pointer:fine)').matches) return;
 
-    var cible = window.scrollY, courant = cible, actif = false;
+    var cible = window.scrollY, courant = cible, actif = false, avant = 0;
+    /* Plus la valeur est basse, plus la page colle à la molette. En
+       millisecondes et non en part par image : la vitesse est la même sur un
+       écran 60 Hz et 120 Hz. L'ancien réglage valait environ 130. */
+    var TRAINE = 50;
 
     function max(){
       return document.documentElement.scrollHeight - window.innerHeight;
     }
-    function boucle(){
+    function boucle(t){
+      var dt = avant ? Math.min(t - avant, 50) : 16;
+      avant = t;
       var reste = cible - courant;
-      if(Math.abs(reste) < 0.4){
+      if(Math.abs(reste) < 1){
         courant = cible;
         window.scrollTo({top:courant, behavior:'instant'});
         actif = false; return;
       }
-      courant += reste * 0.12;
+      courant += reste * (1 - Math.exp(-dt / TRAINE));
       /* 'instant' est indispensable : html porte scroll-behavior:smooth, et
          sans lui le navigateur relance sa propre animation à chaque image,
          par-dessus la nôtre. Les deux se battent et le défilement traîne. */
@@ -120,7 +126,7 @@
     }
     function pousse(delta){
       cible = Math.max(0, Math.min(max(), cible + delta));
-      if(!actif){ actif = true; requestAnimationFrame(boucle); }
+      if(!actif){ actif = true; avant = 0; requestAnimationFrame(boucle); }
     }
 
     window.addEventListener('wheel', function(e){

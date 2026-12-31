@@ -19,7 +19,7 @@
 <meta property="og:title" content="Prévision et optimisation des ventes pour PME">
 <meta property="og:description" content="Plateforme de pilotage : ventes croisées avec la météo, les fériés et les grèves, prévisions, et audiences prêtes pour vos newsletters et le retargeting.">
 <meta property="og:image" content="https://arnaudherr.be/assets/og.jpg">
-<meta property="og:image:alt" content="Arnaud Herr. Intégration IA en entreprise : on commence par ce qui rapporte. Agents IA, logiciels sur mesure et consultance, à Bruxelles et en Wallonie.">
+<meta property="og:image:alt" content="Arnaud Herr. Intégration IA en entreprise : on commence par ce qui vous coûte le plus de temps. Agents IA, logiciels sur mesure et consultance, à Bruxelles et en Wallonie.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,35 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-07b">
-<style>
-  /* ==================================================================
-     COULEURS DE LA PLATEFORME
-     Relevées sur l'interface : vert #CEF163, fond lavande très clair
-     #FBF9FE, cartes blanches, texte sur l'accent en #1A1B22.
-     L'accent étant clair, le texte posé dessus passe en sombre : c'est
-     le rôle de --brand-on-accent, blanc partout ailleurs sur le site.
-     L'encre, les fonds sombres et la typographie ne changent pas.
-     Vérifier après modification : node tools/contraste.js
-     ================================================================== */
-  :root{
-    --brand-accent:#CEF163;      /* accent : boutons, pastilles */
-    --brand-on-accent:#1A1B22;   /* texte posé sur l'accent */
-    --brand-second:#E4F5B4;      /* secondaire : fonds d'appui */
-    --brand-tint:#EFF3E4;        /* teinte claire : cartes */
-    --brand-tint-2:#FBF9FE;      /* teinte très claire : fonds de section */
-    --brand-page:#FBF9FE;        /* fond de page, le lavande de la plateforme */
-  }
-  /* Le vert est trop clair pour servir de couleur de texte sur fond clair :
-     il tomberait à 1,6 sur blanc. Les liens prennent la même teinte assombrie,
-     donc ils restent verts et restent lisibles. */
-  :root{--coral-t:#5B7703}
-
-  /* Page produit : l'en-tete garde l'encre unie. Le degrade violet du reste
-     du site jure avec le vert de la plateforme. */
-  .page-hero{background-color:var(--ink);background-image:none}
-  .page-hero h1 em{color:var(--coral)}
-</style>
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-31j">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -386,6 +358,13 @@
           </ul>
         </div>
       </div>
+      <figure class="capture" data-rv>
+        <picture>
+          <source media="(max-width:600px)" srcset="../assets/img/cocoon-ventes-mobile.webp" width="788" height="1474">
+          <img src="../assets/img/cocoon-activite.webp" srcset="../assets/img/cocoon-activite-800.webp 800w, ../assets/img/cocoon-activite-1200.webp 1200w, ../assets/img/cocoon-activite.webp 2000w" sizes="(max-width:1360px) 92vw, 1274px" width="2000" height="1250" loading="lazy" decoding="async" alt="Toute votre activité, un seul écran : les ventes dans Cocoon sur ordinateur, et l'objectif du mois sur téléphone.">
+        </picture>
+        <figcaption>Cocoon dans ses couleurs d'origine. Données de démonstration.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -455,6 +434,22 @@
           de chances d'acheter à nouveau.</p>
         </article>
       </div>
+      <div class="g2">
+        <figure class="capture capture--lettre" data-rv>
+          <picture>
+            <source media="(max-width:600px)" srcset="../assets/img/cocoon-newsletter-lampe-mobile.webp" width="728" height="642">
+            <img src="../assets/img/cocoon-newsletter-lampe.webp" srcset="../assets/img/cocoon-newsletter-lampe-800.webp 800w, ../assets/img/cocoon-newsletter-lampe-1200.webp 1200w, ../assets/img/cocoon-newsletter-lampe.webp 2000w" sizes="(max-width:900px) 92vw, 630px" width="2000" height="1250" loading="lazy" decoding="async" alt="De l'idée à la lettre : l'éditeur de newsletters de Cocoon, avec une newsletter de boutique de décoration.">
+          </picture>
+          <figcaption>Une newsletter préparée pour une boutique de décoration.</figcaption>
+        </figure>
+        <figure class="capture capture--lettre" data-rv>
+          <picture>
+            <source media="(max-width:600px)" srcset="../assets/img/cocoon-newsletter-chiot-mobile.webp" width="728" height="642">
+            <img src="../assets/img/cocoon-newsletter-chiot.webp" srcset="../assets/img/cocoon-newsletter-chiot-800.webp 800w, ../assets/img/cocoon-newsletter-chiot-1200.webp 1200w, ../assets/img/cocoon-newsletter-chiot.webp 2000w" sizes="(max-width:900px) 92vw, 630px" width="2000" height="1250" loading="lazy" decoding="async" alt="Une newsletter prête à relire : l'éditeur de newsletters de Cocoon, avec une newsletter d'animalerie.">
+          </picture>
+          <figcaption>Une autre, pour une animalerie. Enseignes de démonstration.</figcaption>
+        </figure>
+      </div>
       <p class="mention" data-rv>La gestion des ventes suit le même fil : un seul écran pour décider, puis agir,
       au lieu de trois outils qui ne se parlent pas.</p>
     </div>
@@ -467,6 +462,14 @@
       tourne, se met à jour et va chercher les données de contexte tous les jours. Ce que vous ne payez pas, c'est
       un moule. Un logiciel du marché vous impose ses champs, ses catégories et sa façon de compter. Ici la base
       existe déjà et c'est elle qui s'adapte à vous, avec les modules qui servent votre cas et pas un de plus.</p>
+
+      <figure class="capture" data-rv>
+        <picture>
+          <source media="(max-width:600px)" srcset="../assets/img/cocoon-themes-mobile.webp" width="892" height="585">
+          <img src="../assets/img/cocoon-themes.webp" srcset="../assets/img/cocoon-themes-800.webp 800w, ../assets/img/cocoon-themes-1200.webp 1200w, ../assets/img/cocoon-themes.webp 2000w" sizes="(max-width:1360px) 92vw, 1274px" width="2000" height="1250" loading="lazy" decoding="async" alt="Une plateforme, l'identité de chaque métier : Cocoon habillé en brun pour une animalerie et en violet pour une cave à vin.">
+        </picture>
+        <figcaption>Cocoon aux couleurs d'une animalerie. Données de démonstration.</figcaption>
+      </figure>
 
       <div class="g3">
         <article class="card" data-rv>
@@ -564,13 +567,16 @@
       <a class="lnk" href="https://www.wecocoon.com/">Wecocoon</a>, agence d'intelligence artificielle basée à
       Bruxelles. Le socle et les modules sont un travail commun, l'adaptation à votre métier passe par moi.</p>
 
-      <div class="band" data-rv>
+      <div class="band" data-fond="v5" data-rv>
         <div>
           <h2>Dites-moi ce que vous n'arrivez pas à savoir</h2>
           <p>Une question à laquelle personne ne sait répondre chez vous sans y passer une matinée. Un appel
           suffit pour dire quelles sources il faudrait et si le jeu en vaut la chandelle.</p>
         </div>
-        <a href="../contact/" class="btn btn-block">En parler</a>
+        <div class="cta-actions">
+          <a href="../contact/" class="btn btn-block">En parler</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+        </div>
         <p class="apres-cta"><a class="lnk" href="../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
       </div>
     </div>
@@ -634,7 +640,7 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=2026-12-16b" defer></script>
+<script src="../assets/site.js?v=2026-12-31a" defer></script>
 
 </body>
 </html>
