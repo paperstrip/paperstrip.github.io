@@ -266,6 +266,9 @@
         un(scene.querySelector('.demo-note'), 'pose', .3);
       }
       else Array.prototype.forEach.call(scene.children, blocs);
+      /* un cadre qui contient d'autres éléments animés est toujours affiché :
+         la carte n'est jamais vide, ni avant la scène ni entre deux passages */
+      tous(scene, '[data-a]').forEach(function(x){ if(!x.matches('.m-bulle') && x.querySelector('[data-a]')) x.setAttribute('data-fixe', ''); });
       return {actes: actes, fin: t, minuteurs: []};
     }
     var plans = new Map();
@@ -285,16 +288,16 @@
       void s.offsetWidth;
       s.classList.add('joue');
       p.actes.forEach(function(a){ dans(a[0], a[1]); });
-      dans(p.fin + 2.6, function(){ s.classList.add('sort'); });
-      dans(p.fin + 3, function(){ remet(s); lance(s); });
+      dans(p.fin + 7, function(){ s.classList.add('sort'); });
+      dans(p.fin + 7.35, function(){ remet(s); lance(s); });
     }
     var oeil = new IntersectionObserver(function(entrees){
       entrees.forEach(function(e){
         if(!e.isIntersecting) remet(e.target);
         else if(e.intersectionRatio >= .29) lance(e.target);
       });
-    }, {threshold:[0, .3], rootMargin:'0px 0px -18% 0px'});
-    tous(document, '.feuille-scene, .mini, .demo-cadre').forEach(function(s){ plans.set(s, prepare(s)); oeil.observe(s); });
+    }, {threshold:[0, .3], rootMargin:'0px 0px -8% 0px'});
+    tous(document, '.feuille-scene, .mini, .demo-cadre').forEach(function(s){ plans.set(s, prepare(s)); s.classList.add('suite'); oeil.observe(s); });
   })();
 
   /* ---------- CHEMIN DES ÉTAPES ----------

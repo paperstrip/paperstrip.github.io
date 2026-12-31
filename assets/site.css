@@ -1917,6 +1917,7 @@
   /* la boucle : ce qui a bouge s'efface, puis la scene repart du debut */
   .sort [data-a]:not([data-a=lu]){opacity:0;transition:opacity .35s}
   .raz [data-a]{animation:none}
+  .suite [data-fixe]{animation:none!important;opacity:1!important;transition:none!important}
   /* etape 1 : on ecrit, puis trois documents arrivent */
   .m-bulle--moi{position:relative}
   x-points{position:absolute;left:18px;top:50%;display:flex;gap:6px;margin-top:-4px;opacity:0}
