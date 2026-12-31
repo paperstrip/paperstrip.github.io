@@ -33,35 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-31h">
-<style>
-  /* ==================================================================
-     COULEURS DE LA PLATEFORME
-     Relevées sur l'interface : vert #CEF163, fond lavande très clair
-     #FBF9FE, cartes blanches, texte sur l'accent en #1A1B22.
-     L'accent étant clair, le texte posé dessus passe en sombre : c'est
-     le rôle de --brand-on-accent, blanc partout ailleurs sur le site.
-     L'encre, les fonds sombres et la typographie ne changent pas.
-     Vérifier après modification : node tools/contraste.js
-     ================================================================== */
-  :root{
-    --brand-accent:#CEF163;      /* accent : boutons, pastilles */
-    --brand-on-accent:#1A1B22;   /* texte posé sur l'accent */
-    --brand-second:#E4F5B4;      /* secondaire : fonds d'appui */
-    --brand-tint:#EFF3E4;        /* teinte claire : cartes */
-    --brand-tint-2:#FBF9FE;      /* teinte très claire : fonds de section */
-    --brand-page:#FBF9FE;        /* fond de page, le lavande de la plateforme */
-  }
-  /* Le vert est trop clair pour servir de couleur de texte sur fond clair :
-     il tomberait à 1,6 sur blanc. Les liens prennent la même teinte assombrie,
-     donc ils restent verts et restent lisibles. */
-  :root{--coral-t:#5B7703}
-
-  /* Page produit : l'en-tete garde l'encre unie. Le degrade violet du reste
-     du site jure avec le vert de la plateforme. */
-  .page-hero{background-color:var(--ink);background-image:none}
-  .page-hero h1 em{color:var(--coral)}
-</style>
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-31j">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -595,13 +567,16 @@
       <a class="lnk" href="https://www.wecocoon.com/">Wecocoon</a>, agence d'intelligence artificielle basée à
       Bruxelles. Le socle et les modules sont un travail commun, l'adaptation à votre métier passe par moi.</p>
 
-      <div class="band" data-rv>
+      <div class="band" data-fond="v5" data-rv>
         <div>
           <h2>Dites-moi ce que vous n'arrivez pas à savoir</h2>
           <p>Une question à laquelle personne ne sait répondre chez vous sans y passer une matinée. Un appel
           suffit pour dire quelles sources il faudrait et si le jeu en vaut la chandelle.</p>
         </div>
-        <a href="../contact/" class="btn btn-block">En parler</a>
+        <div class="cta-actions">
+          <a href="../contact/" class="btn btn-block">En parler</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+        </div>
         <p class="apres-cta"><a class="lnk" href="../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
       </div>
     </div>
@@ -665,7 +640,7 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=2026-12-16b" defer></script>
+<script src="../assets/site.js?v=2026-12-31a" defer></script>
 
 </body>
 </html>
