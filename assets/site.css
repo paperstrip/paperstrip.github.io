@@ -1216,7 +1216,7 @@
   .post p{font-size:16px}
   .post .go{margin-top:auto;padding-top:24px;font-size:15px}
   .post .go::after{content:' \2192'}
-  .post.post--une{grid-column:1/-1;background-color:var(--brand-hero-top);padding:clamp(26px,3.4vw,52px)}
+  .post.post--une{grid-column:1/-1;color:var(--on-dark);background-color:var(--brand-hero-top);padding:clamp(26px,3.4vw,52px)}
   .post--une h3{font-size:clamp(26px,2.7vw,40px);font-weight:400;line-height:1.12;letter-spacing:-.025em;color:var(--on-dark);max-width:20ch}
   .post--une p{color:var(--on-dark-88);font-size:17px;max-width:52ch}
   .post--une .go{color:var(--on-dark)}
