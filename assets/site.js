@@ -48,6 +48,20 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  /* article : le sommaire suit la lecture */
+  (function(){
+    var liens = Array.prototype.slice.call(document.querySelectorAll('.sommaire a'));
+    if(!liens.length || !('IntersectionObserver' in window)) return;
+    var titres = liens.map(function(a){ return document.getElementById(a.hash.slice(1)); });
+    function suit(){
+      var n = -1;
+      titres.forEach(function(t, i){ if(t && t.getBoundingClientRect().top < 180) n = i; });
+      liens.forEach(function(a, i){ if(i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    var vu = new IntersectionObserver(suit, {rootMargin:'0px 0px -75% 0px', threshold:[0, 1]});
+    titres.forEach(function(t){ if(t) vu.observe(t); });
+  })();
+
   /* ---------- IMAGE PLEIN ÉCRAN ----------
      L'image défile normalement. Une fois au centre de la fenêtre, elle se
      fige : un masque s'ouvre depuis son centre jusqu'aux bords de l'écran
@@ -58,8 +72,19 @@
   (function(){
     var bloc = document.querySelector('.plein');
     if(!bloc || reduce) return;
-    var hero = bloc.parentNode, cadre = bloc.querySelector('.plein-cadre'), image = bloc.querySelector('.plein-image'), fin = bloc.querySelector('.plein-fin'), mot = fin.querySelector('p'), entete = document.getElementById('siteHeader');
+    var hero = bloc.parentNode, cadre = bloc.querySelector('.plein-cadre'), image = bloc.querySelector('.plein-image'), fin = bloc.querySelector('.plein-fin'), mots = [], entete = document.getElementById('siteHeader');
     var sommet = 0, course = 0, ouverture = 1, zoom = 1, vue = 0, echelle = 1, carte = 0, largeur = 0, attente = false;
+    (function coupe(n){
+      Array.prototype.slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType !== 3) return coupe(c);
+        var f = document.createDocumentFragment();
+        c.textContent.split(/( )/).forEach(function(t){
+          if(!t.trim()) return f.appendChild(document.createTextNode(t));
+          var x = document.createElement('x-mot'); x.textContent = t; mots.push(x); f.appendChild(x);
+        });
+        n.replaceChild(f, c);
+      });
+    })(fin.querySelector('p'));
     function px(nom, v){ hero.style.setProperty(nom, v + 'px'); }
     function mesure(){
       var l = document.documentElement.clientWidth, h = window.innerHeight;
@@ -68,7 +93,7 @@
       var actif = window.innerWidth > 600;
       bloc.classList.toggle('anime', actif);
       if(!actif){
-        hero.removeAttribute('style'); cadre.removeAttribute('style'); image.removeAttribute('style'); fin.removeAttribute('style'); mot.removeAttribute('style'); entete.classList.remove('est-rangee');
+        hero.removeAttribute('style'); cadre.removeAttribute('style'); image.removeAttribute('style'); fin.removeAttribute('style'); entete.classList.remove('est-rangee');
         return;
       }
       /* la fenêtre du masque au départ : la largeur du texte, au centre */
@@ -90,11 +115,17 @@
       p = p * p * (3 - 2 * p);
       cadre.style.clipPath = p === 1 ? 'none' : 'inset(' + (vue - carte) / 2 * (1 - p) + 'px ' + largeur * (1 - echelle) / 2 * (1 - p) + 'px round ' + 14 * (1 - p) + 'px)';
       image.style.transform = 'scale(' + (1 + (zoom - 1) * (1 - p)) + ')';
-      /* image entière : elle se floute, la phrase monte et reste le temps d'être lue */
-      var f = Math.min(1, Math.max(0, (y - ouverture * 1.12) / (vue * .34))), m = Math.min(1, Math.max(0, (f - .35) / .65));
-      f = f * f * (3 - 2 * f); m = 1 - Math.pow(1 - m, 3);
-      fin.style.opacity = f; fin.style.visibility = f ? 'visible' : 'hidden';
-      mot.style.opacity = m; mot.style.transform = 'translate3d(0,' + 40 * (1 - m) + 'px,0)';
+      /* image entière : elle se floute, la phrase arrive mot par mot et reste le temps d'être lue */
+      var f = Math.min(1, Math.max(0, (y - ouverture * 1.12) / (vue * .34))), m = Math.max(0, (y - ouverture * 1.45) / (vue * .34));
+      f = f * f * (3 - 2 * f);
+      /* vrai flou au début, puis la copie déjà floue prend le relais */
+      image.style.filter = f > 0 && f < 1 ? 'blur(' + (18 * Math.min(1, f * 1.8)).toFixed(1) + 'px)' : '';
+      if(p === 1) image.style.transform = 'scale(' + (1 + .05 * f) + ')';
+      fin.style.opacity = Math.max(0, (f - .25) / .75); fin.style.visibility = f ? 'visible' : 'hidden';
+      mots.forEach(function(x, n){
+        var k = Math.min(1, Math.max(0, m * 1.9 - n / mots.length * .9)); k = 1 - Math.pow(1 - k, 3);
+        x.style.opacity = k; x.style.transform = 'translate3d(0,' + 26 * (1 - k) + 'px,0)';
+      });
       entete.classList.toggle('est-rangee', y > course * .05 && y < course + vue * .65);
     }
     function refait(){ largeur = 0; mesure(); }

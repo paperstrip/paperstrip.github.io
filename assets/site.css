@@ -1045,8 +1045,8 @@
 
   /* ================= PAGES INTERNES, ALIGNEES SUR L'ACCUEIL =================
      Memes titres, memes filets, meme bloc de fin. */
-  .page-hero h1{font-size:clamp(32px,3.9vw,56px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-  .page-hero h1:has(+ .date-art){font-size:clamp(30px,3.3vw,48px)}
+  .page-hero h1{font-size:clamp(32px,3.4vw,50px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+  .page-hero h1:has(+ .date-art){font-size:clamp(30px,3vw,44px)}
   .page-hero .lead{font-size:18px}
   /* en-tete des pages : titre, texte et bouton l un sous l autre */
   .page-hero .hero-titre{flex:999 1 520px}
@@ -1482,6 +1482,8 @@
   .sujet{margin-top:36px;color:var(--ink-70)}
   .exemple-texte .lbl-cas{color:var(--coral-t);font-size:15px;font-weight:600}
   .exemple-texte .lnk{color:var(--coral-t)}
+  .exemple-liste{list-style:none;margin:20px 0 0;padding:0}.exemple-liste li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line-2);line-height:1.4}.exemple-liste b{font-weight:600}.exemple-liste + p{margin-top:16px}
+  main:not(.accueil) .sec-soft .feuille{background:#fff}
   .exemple-texte .fait{font-size:15px;color:var(--ink-45)}
 
   /* ================= TELEPHONE =================
@@ -1741,7 +1743,7 @@
   /* =============== ECHELLE DE TEXTE ===============
      titre de section, chapeau, titre de carte, texte : quatre niveaux nets,
      tous en encre. Le gris ne sert plus qu'aux legendes. */
-  .h-titre,main .sec-head,main:not(.accueil) > section:not(.page-hero) .sec-head{font-weight:500;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.03em;max-width:30ch;text-wrap:balance}
+  .h-titre,main .sec-head,main:not(.accueil) > section:not(.page-hero) .sec-head{font-weight:500;font-size:clamp(27px,2.6vw,38px);line-height:1.12;letter-spacing:-.03em;max-width:30ch;text-wrap:balance}
   main:not(.accueil) .intro .lead,main:not(.accueil) .bloc-tete .lead,.h-vitrine-tete p{font-size:clamp(18px,1.55vw,22px);line-height:1.42;color:inherit;max-width:58ch;margin-top:clamp(16px,1.6vw,24px)}
   .feuille h3,.tuile h3,.etape-carte h3,.h-duo .h-oeuvre h3,main:not(.accueil) .feuille h3{font-weight:500;font-size:clamp(22px,1.9vw,27px);line-height:1.12;letter-spacing:-.028em}
   .feuille-texte > p,.tuile > p,.etape-carte > p,.h-duo .h-oeuvre p{font-size:clamp(17px,1.25vw,19px);line-height:1.45;color:inherit}
@@ -1765,9 +1767,10 @@
      applique a la grande image ferait saccader le defilement) */
   .plein-fin{display:none}
   .plein.anime .plein-fin{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;will-change:opacity}
-  .plein-fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-  .plein-fin::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgb(47 41 80 / .9),rgb(91 77 150 / .8) 60%,rgb(59 51 96 / .9))}
-  .plein-fin p{position:relative;z-index:1;margin:0;padding-inline:var(--m);max-width:25ch;text-align:center;text-wrap:balance;font-weight:500;font-size:clamp(32px,3.7vw,56px);line-height:1.1;letter-spacing:-.032em;color:#fff}
+  .plein-fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.14}
+  .plein-fin p{position:relative;margin:0;padding-inline:var(--m);text-align:center;font-weight:500;font-size:clamp(30px,3.4vw,50px);line-height:1.16;letter-spacing:-.03em;color:#fff}
+  .plein-fin em{display:block;font-style:normal;color:var(--lavender)}
+  .plein-fin x-mot{display:inline-block;will-change:transform,opacity}
   .site-header,#siteHeader{transition:translate .35s var(--ease)}
   #siteHeader.est-rangee:not(:focus-within){translate:0 -110%}
   @media(max-width:600px){
@@ -1824,7 +1827,7 @@
 
   .h-liens b{font-weight:500;font-size:clamp(21px,2vw,29px);letter-spacing:-.03em;line-height:1.1}
   .h-liens span{font-size:18px;color:inherit}
-  .accueil .cta-in h2,.band h2,main .band .sec-head{font-weight:500;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.03em;max-width:20ch}
+  .accueil .cta-in h2,.band h2,main .band .sec-head{font-weight:500;font-size:clamp(27px,2.6vw,38px);line-height:1.12;letter-spacing:-.03em;max-width:20ch}
   .accueil .cta-in p{font-size:19px;color:#fff}
 
   @media(max-width:900px){
@@ -1879,7 +1882,7 @@
   /* la phrase part du haut, la signature tient le bas : plus de vide a gauche */
   .signe{align-items:stretch;min-height:clamp(540px,48vw,780px)}
   .signe blockquote{display:flex;flex-direction:column;justify-content:space-between;gap:56px;width:62%}
-  .signe blockquote > p{font-size:clamp(28px,3.2vw,48px);line-height:1.12;letter-spacing:-.03em;max-width:19ch}
+  .signe blockquote > p{font-size:clamp(27px,2.7vw,40px);line-height:1.16;letter-spacing:-.028em;max-width:21ch}
   .signe footer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px);margin:0;width:min(100%,660px);font-size:17px;line-height:1.42}
   .signe footer p{margin:0;padding-top:16px;border-top:1px solid rgb(255 255 255 / .38);color:#fff}
   .signe footer b{display:block;margin:0 0 4px;font-size:19px}
@@ -2051,6 +2054,36 @@
   .se-jours span{position:absolute;top:5px;left:0;right:0;text-align:center;font-size:13px;font-weight:600}.se-jours i{border-radius:6px;transform-origin:50% 100%}
   .se-jours .t1{height:22px;background:#9B87E0}.se-jours .t2{height:40px;background:#2F2950}
   .se-leg{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:12px;font-size:14px}.se-leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:#9B87E0}.se-leg .t2::before{background:#2F2950}
+  .m-renomme{display:grid}.m-renomme .rn-tete{font-size:14px;font-weight:600;padding:0 0 10px;border:0}.m-renomme p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #E3E1EA}.m-renomme p:last-child{padding-bottom:0}
+  .m-renomme span{display:grid;min-width:0}.m-renomme span > *{grid-area:1/1;font-weight:500;text-decoration:none}.m-renomme s{opacity:0}.m-renomme em{font-style:normal;font-size:13px;font-weight:600;background:var(--lavender);border-radius:100px;padding:3px 10px;white-space:nowrap}.m-renomme .doute{background:var(--ink);color:#fff}
+  .feuille-scene:has(.m-garde){display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vw,56px)}.m-garde{display:grid;gap:12px;width:min(100%,430px);font-size:17px}.m-garde .m-bulle{font-size:17px;padding:14px 18px}.m-garde .m-docs li{padding:14px 18px;color:#17161C}
+  @media(min-width:901px){.checks--trois.checks--rangs{grid-template-columns:repeat(3,minmax(0,1fr))}}.pile + .checks{margin-top:clamp(28px,3vw,44px)}
+  /* article : sommaire a gauche, aligne sur la page ; texte a droite */
+  .sommaire{display:none}
+  @media(min-width:1024px){
+    .article-cadre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,800px);gap:clamp(48px,7vw,130px);align-items:start}
+    .article-cadre > .article{max-width:none;margin:0}
+    .sommaire{display:block;position:sticky;top:120px}
+    .sommaire p{margin:0 0 12px;font-size:16px;font-weight:600}
+    .sommaire ol{list-style:none;margin:0;padding:0}
+    .sommaire a{display:block;padding:11px 0;border-top:1px solid var(--line-2);font-size:16px;line-height:1.35;color:var(--ink-70);text-decoration:none;transition:color .2s}
+    .sommaire a:hover,.sommaire a[aria-current]{color:var(--coral-t)}
+  }
+  .checks--trois.checks--rangs{border:0}.checks--trois.checks--rangs li{border:0;border-top:1px solid var(--line);padding:22px 0 26px}
+  @media(min-width:901px){.checks--trois.checks--rangs{column-gap:clamp(28px,3.4vw,56px)}}
+  .etapes-vie{list-style:none;margin:clamp(30px,4vw,56px) 0 0;padding:0;border-bottom:1px solid var(--line)}
+  .etapes-vie li{display:grid;gap:8px clamp(32px,5vw,96px);padding:clamp(20px,2.2vw,32px) 0;border-top:1px solid var(--line)}
+  .etapes-vie h3{margin:0;font-weight:500;font-size:clamp(21px,1.8vw,26px);line-height:1.2;letter-spacing:-.02em}
+  .etapes-vie p{margin:0;font-size:clamp(17px,1.25vw,19px);line-height:1.5;color:var(--ink-70);max-width:62ch}
+  @media(min-width:901px){.etapes-vie li{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+  /* parcours : le portrait fondu dans l'en-tete */
+  .page-hero:has(.hero-photo){position:relative;overflow:hidden}
+  .hero-photo{position:absolute;inset:0 0 0 auto;width:min(52%,820px);mix-blend-mode:screen;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%);mask-image:linear-gradient(90deg,transparent,#000 36%)}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.14) brightness(1.18) sepia(.75) hue-rotate(212deg) saturate(1.4)}
+  @media(max-width:900px){.hero-photo{position:relative;inset:auto;width:auto;aspect-ratio:1.1;margin:24px calc(var(--m) * -1) calc(var(--m) * -1);-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}}
+  .hero-article{align-self:center;display:grid;gap:14px;padding:clamp(22px,2.4vw,34px);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none}
+  .hero-article small{font-size:15px;font-weight:600;color:var(--coral-t)}.hero-article b{font-weight:500;font-size:clamp(21px,1.8vw,26px);line-height:1.2;letter-spacing:-.02em}.hero-article span{justify-self:start;border-bottom:1px solid currentColor;font-size:16px}
+  @media(min-width:901px){.hero-article{grid-column:2;grid-row:1/3}}@media(max-width:900px){.hero-article{margin-top:28px}}
   .m-releve p{display:grid;grid-template-columns:1fr 92px 46px;align-items:center;justify-items:center;padding:9px 0;border-top:1px solid #E3E1EA}.m-releve .r-tete{border:0;font-size:13px;font-weight:600;padding-top:0}
   .m-releve p > :first-child{justify-self:start}.m-releve i{width:22px;height:22px;border-radius:50%;box-sizing:border-box}.m-releve .oui{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.4 3.4L17 9'/%3E%3C/svg%3E") #5B4D96}.m-releve .non{border:2px dashed #8B8799}
   .m-reponse{display:grid;gap:12px}.m-reponse b{font-size:18px}.m-reponse p{font-size:16px}
