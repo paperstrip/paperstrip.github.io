@@ -51,14 +51,15 @@
   /* ---------- IMAGE PLEIN ÉCRAN ----------
      L'image défile normalement. Une fois au centre de la fenêtre, elle se
      fige : un masque s'ouvre depuis son centre jusqu'aux bords de l'écran
-     pendant qu'elle dézoome sur place, puis la page continue. Sur
+     pendant qu'elle dézoome sur place. Elle se floute alors derrière une
+     phrase, puis la page continue. Sur
      téléphone, sans script ou en mouvement réduit, elle reste simplement
      en place. */
   (function(){
     var bloc = document.querySelector('.plein');
     if(!bloc || reduce) return;
-    var hero = bloc.parentNode, cadre = bloc.querySelector('.plein-cadre'), image = bloc.querySelector('.plein-image'), entete = document.getElementById('siteHeader');
-    var sommet = 0, course = 0, zoom = 1, vue = 0, echelle = 1, carte = 0, largeur = 0, attente = false;
+    var hero = bloc.parentNode, cadre = bloc.querySelector('.plein-cadre'), image = bloc.querySelector('.plein-image'), fin = bloc.querySelector('.plein-fin'), mot = fin.querySelector('p'), entete = document.getElementById('siteHeader');
+    var sommet = 0, course = 0, ouverture = 1, zoom = 1, vue = 0, echelle = 1, carte = 0, largeur = 0, attente = false;
     function px(nom, v){ hero.style.setProperty(nom, v + 'px'); }
     function mesure(){
       var l = document.documentElement.clientWidth, h = window.innerHeight;
@@ -67,11 +68,11 @@
       var actif = window.innerWidth > 600;
       bloc.classList.toggle('anime', actif);
       if(!actif){
-        hero.removeAttribute('style'); cadre.removeAttribute('style'); image.removeAttribute('style'); entete.classList.remove('est-rangee');
+        hero.removeAttribute('style'); cadre.removeAttribute('style'); image.removeAttribute('style'); fin.removeAttribute('style'); mot.removeAttribute('style'); entete.classList.remove('est-rangee');
         return;
       }
       /* la fenêtre du masque au départ : la largeur du texte, au centre */
-      course = Math.round(h * .85);
+      ouverture = Math.round(h * .68); course = Math.round(h * 1.6);
       echelle = document.querySelector('.hero-tete').offsetWidth / l;
       zoom = Math.max(1.06, echelle * .955 / .672);
       carte = Math.min(l * echelle / 2.37, h * .9);
@@ -85,11 +86,15 @@
       attente = false;
       if(!bloc.classList.contains('anime')) return;
       var y = window.scrollY - sommet;
-      /* l'image reste un instant en plein écran avant de repartir */
-      var p = Math.min(1, Math.max(0, y / (course * .8)));
+      var p = Math.min(1, Math.max(0, y / ouverture));
       p = p * p * (3 - 2 * p);
       cadre.style.clipPath = p === 1 ? 'none' : 'inset(' + (vue - carte) / 2 * (1 - p) + 'px ' + largeur * (1 - echelle) / 2 * (1 - p) + 'px round ' + 14 * (1 - p) + 'px)';
       image.style.transform = 'scale(' + (1 + (zoom - 1) * (1 - p)) + ')';
+      /* image entière : elle se floute, la phrase monte et reste le temps d'être lue */
+      var f = Math.min(1, Math.max(0, (y - ouverture * 1.12) / (vue * .34))), m = Math.min(1, Math.max(0, (f - .35) / .65));
+      f = f * f * (3 - 2 * f); m = 1 - Math.pow(1 - m, 3);
+      fin.style.opacity = f; fin.style.visibility = f ? 'visible' : 'hidden';
+      mot.style.opacity = m; mot.style.transform = 'translate3d(0,' + 40 * (1 - m) + 'px,0)';
       entete.classList.toggle('est-rangee', y > course * .05 && y < course + vue * .65);
     }
     function refait(){ largeur = 0; mesure(); }
@@ -268,7 +273,10 @@
       else Array.prototype.forEach.call(scene.children, blocs);
       /* un cadre qui contient d'autres éléments animés est toujours affiché :
          la carte n'est jamais vide, ni avant la scène ni entre deux passages */
-      tous(scene, '[data-a]').forEach(function(x){ if(!x.matches('.m-bulle') && x.querySelector('[data-a]')) x.setAttribute('data-fixe', ''); });
+      var poses = tous(scene, '[data-a=pose],[data-a=papier]').filter(function(x){ return !x.matches('.m-bulle--moi'); });
+      var cadres = poses.filter(function(x){ return x.querySelector('[data-a]'); });
+      /* pas de cadre : le premier élément de l'histoire en tient lieu */
+      (cadres.length ? cadres : poses.length ? poses.slice(0, 1) : tous(scene, '.m-temps p')).forEach(function(x){ x.setAttribute('data-fixe', ''); });
       return {actes: actes, fin: t, minuteurs: []};
     }
     var plans = new Map();
@@ -297,7 +305,7 @@
         else if(e.intersectionRatio >= .29) lance(e.target);
       });
     }, {threshold:[0, .3], rootMargin:'0px 0px -8% 0px'});
-    tous(document, '.feuille-scene, .mini, .demo-cadre').forEach(function(s){ plans.set(s, prepare(s)); s.classList.add('suite'); oeil.observe(s); });
+    tous(document, '.feuille-scene, .mini, .demo-cadre').forEach(function(s){ plans.set(s, prepare(s)); s.classList.add('avec-cadre'); oeil.observe(s); });
   })();
 
   /* ---------- CHEMIN DES ÉTAPES ----------
