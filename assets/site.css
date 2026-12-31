@@ -500,6 +500,12 @@
   .duo .shot-4x5{aspect-ratio:1/1}
   @media(max-width:900px){.duo{grid-template-columns:1fr}}
 
+  /* captures d'écran de logiciels : image entière, jamais recadrée */
+  .capture{margin:clamp(30px,4vw,44px) 0 0}
+  .g2 > .capture{margin:0}
+  .capture img{display:block;width:100%;height:auto;border-radius:var(--r)}
+  .capture figcaption{margin-top:12px;font-size:var(--t-sm);color:var(--ink-70)}
+
   .shot{border-radius:var(--r);overflow:hidden;background:var(--ink)}
   .shot img{width:100%;height:100%;object-fit:cover}
   .shot-4x5{aspect-ratio:4/5}
