@@ -489,116 +489,136 @@
     <span>Données de démonstration</span></p>
   </div>
 
-  <section id="constat" aria-labelledby="constat-title">
+  <section id="constat" class="h-constat" aria-labelledby="constat-title">
     <div class="wrap">
-      <div class="constantes">
-        <h2 class="sec-head" id="constat-title" data-rv>Votre équipe perd du temps à&nbsp;:</h2>
-        <div class="texte texte--fort" data-rv>
-          <ul class="maux">
-            <li>Classer des documents un par un</li>
-            <li>Réécrire toujours les mêmes réponses</li>
-            <li>Encoder les mêmes prix dans deux logiciels</li>
+      <h2 class="h-titre" id="constat-title" data-rv>Ce que votre équipe ne devrait plus faire à la main</h2>
+      <div class="h-rangs">
+        <article data-rv>
+          <h3>Classer des documents un par un</h3>
+          <p>L'agent les ouvre, les renomme et les range dans le bon dossier. Chez un client, il en traite entre 100 et 200 par mois. <a class="lnk" href="articles/pourquoi-une-automatisation-plante-en-production/">Les erreurs du début, et leur correction</a></p>
+        </article>
+        <article data-rv>
+          <h3>Réécrire toujours les mêmes réponses</h3>
+          <p>La réponse est déjà rédigée quand le conseiller ouvre le mail. Il relit, corrige et envoie. Chez un client, cela concerne environ 10&nbsp;000 mails par mois.</p>
+        </article>
+        <article data-rv>
+          <h3>Encoder les mêmes prix dans deux logiciels</h3>
+          <p>Le prix est encodé une seule fois. Il part tout seul dans la boutique en ligne et dans le logiciel de gestion.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="paliers" class="h-offres" aria-labelledby="paliers-title">
+    <div class="wrap">
+      <h2 class="h-titre" id="paliers-title" data-rv>Trois façons de travailler ensemble</h2>
+      <div class="h-grille">
+        <article class="h-tuile h-agents" data-fond="v2" data-rv>
+          <div class="h-texte">
+            <h3>Agents métier</h3>
+            <p>L'agent IA lit vos mails et vos documents, puis fait le travail dans votre ERP, votre CRM ou votre boutique en ligne.</p>
+            <p><a class="btn" href="agents-metier/">Voir les agents métier</a></p>
+          </div>
+          <div class="h-scene" role="img" aria-label="Exemple fictif : une facture reçue par mail, lue puis rangée dans le dossier du fournisseur.">
+            <div class="h-papier" aria-hidden="true">
+              <p class="h-papier-tete"><b>Imprimerie Exemple</b><span>Facture</span></p>
+              <p><mark>2026-118</mark><br><mark>12 novembre 2026</mark></p>
+              <p class="h-l"><span>Brochures, 500 pièces</span><span>1&nbsp;000,00&nbsp;€</span></p>
+              <p class="h-l"><span>TVA 21&nbsp;%</span><span>210,00&nbsp;€</span></p>
+              <p class="h-l"><b>Total</b><mark>1&nbsp;210,00&nbsp;€</mark></p>
+            </div>
+            <div class="h-range" aria-hidden="true">
+              <span>Rangé dans</span>
+              <b>Fournisseurs, Imprimerie Exemple</b>
+              <span>Encodé dans l'ERP, à valider</span>
+            </div>
+          </div>
+        </article>
+        <article class="h-tuile h-conseil" data-rv>
+          <div class="h-texte">
+            <h3>Consultance</h3>
+            <p>Vous ne savez pas par où commencer&nbsp;? On passe vos tâches en revue et on garde celles qui valent la peine.</p>
+          </div>
+          <ul class="h-tri">
+            <li>Classer les factures</li>
+            <li>Préparer les réponses aux mails</li>
+            <li><s>Refaire le planning</s> <span>dix minutes par semaine, on laisse</span></li>
           </ul>
-          <p>Une bonne partie de ce travail peut se faire automatiquement.</p>
+          <p><a class="btn btn-encre" href="consultance/">Voir la consultance</a></p>
+        </article>
+        <article class="h-tuile h-mesure" data-rv>
+          <div class="h-texte">
+            <h3>Production sur mesure</h3>
+            <p>Aucun logiciel ne fait ce qu'il vous faut&nbsp;? Je le développe.</p>
+          </div>
+          <ul class="h-menu">
+            <li><a href="saas-sur-mesure/">Logiciel métier</a></li>
+            <li><a href="sites-web-ia/">Site web</a></li>
+            <li><a href="developpeur-wordpress/">WordPress</a></li>
+            <li><a href="consultant-geo/">Référencement GEO</a></li>
+          </ul>
+        </article>
+      </div>
+      <p class="h-note" data-rv>Vous êtes une agence&nbsp;? Je développe pour vos clients, aux couleurs de votre agence&nbsp;: <a class="lnk" href="sous-traitance/">la sous-traitance</a>.</p>
+    </div>
+  </section>
+
+  <section id="preuve" class="h-vitrine" aria-labelledby="preuve-title">
+    <div class="wrap">
+      <div class="h-vitrine-tete">
+        <h2 class="h-titre" id="preuve-title" data-rv>À quoi ressemble un outil fait pour vous</h2>
+        <p data-rv>Deux exemples parmi d'autres, avec des données fictives.</p>
+      </div>
+      <article class="h-oeuvre" data-rv>
+        <a class="h-oeuvre-img" href="pilotage-donnees/" tabindex="-1" aria-hidden="true">
+          <picture>
+            <source media="(max-width:600px)" srcset="assets/img/cocoon-themes-mobile.webp">
+            <img src="assets/img/cocoon-themes.webp" srcset="assets/img/cocoon-themes-800.webp 800w, assets/img/cocoon-themes-1200.webp 1200w, assets/img/cocoon-themes.webp 2000w" sizes="(max-width:900px) 92vw, 960px" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+          </picture>
+        </a>
+        <div>
+          <h3>Une plateforme de pilotage</h3>
+          <p>Ventes, prévisions et newsletters au même endroit, aux couleurs de l'entreprise. Une personne valide avant chaque envoi.</p>
+          <p class="h-credit">Cocoon, développé en collaboration avec Wecocoon</p>
+          <p><a class="lnk" href="pilotage-donnees/">Le pilotage par les données</a></p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-soft" id="paliers" aria-labelledby="paliers-title">
-    <div class="wrap">
-      <div class="intro">
-        <h2 class="sec-head" id="paliers-title" data-rv>Trois façons de travailler ensemble</h2>
-        <p class="lead" data-rv>Vous pouvez commencer par n'importe laquelle.</p>
-      </div>
-      <div class="niveaux niveaux--offres">
-        <article class="niveau" data-rv>
-          <h3>Consultance</h3>
-          <p>Vous ne savez pas par où commencer&nbsp;? On passe vos tâches en revue et on choisit celles qui valent la peine d'être automatisées.</p>
-          <p class="niveau-liens"><a class="lnk" href="consultance/">Voir la consultance</a></p>
-        </article>
-        <article class="niveau" data-rv>
-          <h3>Agents métier</h3>
-          <p>L'agent IA lit vos mails ou vos documents et fait le travail dans votre ERP, votre CRM ou votre boutique en ligne.</p>
-          <p class="niveau-liens"><a class="lnk" href="agents-metier/">Voir les agents métier</a></p>
-        </article>
-        <article class="niveau" data-rv>
-          <h3>Production sur mesure</h3>
-          <p>Aucun logiciel ne fait ce qu'il vous faut&nbsp;? Je le développe&nbsp;: application métier, site web ou WordPress.</p>
-          <p class="niveau-liens"><a class="lnk" href="saas-sur-mesure/">Logiciel métier sur mesure</a>
-            <a class="lnk" href="sites-web-ia/">Sites web</a>
-            <a class="lnk" href="developpeur-wordpress/">Développeur WordPress</a>
-            <a class="lnk" href="consultant-geo/">Consultant GEO</a></p>
-        </article>
-      </div>
-      <p class="mention" data-rv>Vous êtes une agence&nbsp;? Je développe pour vos clients, aux couleurs de votre agence&nbsp;:
-      <a class="lnk" href="sous-traitance/">la sous-traitance</a>.</p>
-    </div>
-  </section>
-
-  <section id="preuve" aria-labelledby="preuve-title">
-    <div class="wrap">
-      <div class="intro">
-        <h2 class="sec-head" id="preuve-title" data-rv>Ce qui tourne déjà chez des clients</h2>
-        <p class="lead" data-rv>Je ne cite pas le nom des clients, mais les chiffres sont réels.</p>
-      </div>
-      <ul class="lignes lignes--court" tabindex="0" aria-label="Exemples en service, à faire défiler">
-        <li class="ligne" data-rv>
-          <p class="ligne-type">Agent métier</p>
-          <h3>Les documents reçus sont classés dans le bon dossier</h3>
-          <p>Entre 100 et 200 documents par mois. En cas de doute, une personne décide. <a class="lnk" href="articles/pourquoi-une-automatisation-plante-en-production/">Les erreurs du début, et leur correction</a></p>
-        </li>
-        <li class="ligne" data-rv>
-          <p class="ligne-type">Réponses client</p>
-          <h3>Les réponses aux mails sont préparées à l'avance</h3>
-          <p>Environ 10&nbsp;000 mails par mois. Le conseiller relit, corrige si besoin et envoie.</p>
-        </li>
-        <li class="ligne" data-rv>
-          <p class="ligne-type">Automatisation</p>
-          <h3>Un rapport de référencement écrit chaque mois</h3>
-          <p>L'IA coûte une vingtaine de centimes par rapport. <a class="lnk" href="articles/combien-coute-une-automatisation-ia/">Le détail du calcul</a></p>
-        </li>
-        <li class="ligne" data-rv>
-          <p class="ligne-type">Production</p>
-          <h3>Des pages WordPress rédigées et mises en page par l'IA</h3>
-          <p>Une quinzaine de pages. Elles arrivent en brouillon et une personne les relit avant de publier. <a class="lnk" href="articles/brancher-un-mcp-sur-wordpress/">Comment c'est branché</a></p>
-        </li>
-        <li class="ligne" data-rv>
-          <p class="ligne-type">Sites web</p>
-          <h3>Plus de cinquante sites en production</h3>
-          <p>L'un d'eux a été élu <a class="lnk" href="https://www.cssdesignawards.com/sites/panda-gin/39696/" rel="noopener" target="_blank">Website of the Day</a> par CSS Design Awards.</p>
-        </li>
+      </article>
+      <article class="h-oeuvre h-oeuvre--inv" data-rv>
+        <a class="h-oeuvre-img" href="saas-sur-mesure/" tabindex="-1" aria-hidden="true">
+          <picture>
+            <source media="(max-width:600px)" srcset="assets/img/cybercocoon-dome-mobile.webp">
+            <img src="assets/img/cybercocoon-carte.webp" srcset="assets/img/cybercocoon-carte-800.webp 800w, assets/img/cybercocoon-carte-1200.webp 1200w, assets/img/cybercocoon-carte.webp 2000w" sizes="(max-width:900px) 92vw, 960px" width="2000" height="1125" loading="lazy" decoding="async" alt="">
+          </picture>
+        </a>
+        <div>
+          <h3>Un logiciel métier</h3>
+          <p>Un outil construit pour un besoin précis&nbsp;: lire les journaux d'un serveur, bloquer les attaques et expliquer ce qui s'est passé.</p>
+          <p class="h-credit">CyberCocoon</p>
+          <p><a class="lnk" href="saas-sur-mesure/">Le logiciel sur mesure</a></p>
+        </div>
+      </article>
+      <ul class="h-aussi" data-rv>
+        <li><b>Plus de cinquante sites en production</b> L'un d'eux a été élu <a class="lnk" href="https://www.cssdesignawards.com/sites/panda-gin/39696/" rel="noopener" target="_blank">Website of the Day</a> par CSS Design Awards.</li>
+        <li><b>Un rapport de référencement écrit chaque mois</b> L'IA coûte une vingtaine de centimes par rapport. <a class="lnk" href="articles/combien-coute-une-automatisation-ia/">Le détail du calcul</a></li>
+        <li><b>Des pages WordPress rédigées par l'IA</b> Elles arrivent en brouillon et une personne les relit. <a class="lnk" href="articles/brancher-un-mcp-sur-wordpress/">Comment c'est branché</a></li>
       </ul>
     </div>
   </section>
 
-  <section class="sec-soft" aria-labelledby="exemples-title">
+  <section class="h-projet" aria-labelledby="change-title">
     <div class="wrap">
-      <div class="intro">
-        <h2 class="sec-head" id="exemples-title" data-rv>À quoi ressemble un outil sur mesure</h2>
-        <p class="lead" data-rv>Deux exemples parmi d'autres, avec des données fictives.</p>
-      </div>
-      <div class="g2 tuiles">
-        <article class="tuile" data-rv>
-          <picture>
-            <source media="(max-width:600px)" srcset="assets/img/cocoon-themes-mobile.webp">
-            <img src="assets/img/cocoon-themes.webp" srcset="assets/img/cocoon-themes-800.webp 800w, assets/img/cocoon-themes-1200.webp 1200w, assets/img/cocoon-themes.webp 2000w" sizes="(max-width:900px) 92vw, 640px" width="2000" height="1250" loading="lazy" decoding="async" alt="Cocoon habillé pour une animalerie, en tons bruns, devant la même plateforme aux couleurs d'une cave à vin">
-          </picture>
-          <p class="tuile-ex">Exemple&nbsp;: Cocoon, développé en collaboration avec Wecocoon</p>
-          <h3>Une plateforme de pilotage</h3>
-          <p>Ventes, prévisions et newsletters réunies au même endroit, aux couleurs de l'entreprise. Une personne valide avant chaque envoi.</p>
-          <p><a class="lnk" href="pilotage-donnees/">Le pilotage par les données</a></p>
-        </article>
-        <article class="tuile" data-rv>
-          <picture>
-            <source media="(max-width:600px)" srcset="assets/img/cybercocoon-dome-mobile.webp">
-            <img src="assets/img/cybercocoon-carte.webp" srcset="assets/img/cybercocoon-carte-800.webp 800w, assets/img/cybercocoon-carte-1200.webp 1200w, assets/img/cybercocoon-carte.webp 2000w" sizes="(max-width:900px) 92vw, 640px" width="2000" height="1125" loading="lazy" decoding="async" alt="CyberCocoon : un globe montre le serveur surveillé et les attaques arrêtées.">
-          </picture>
-          <p class="tuile-ex">Exemple&nbsp;: CyberCocoon</p>
-          <h3>Un logiciel métier</h3>
-          <p>Un outil construit pour un besoin précis&nbsp;: lire les journaux d'un serveur, bloquer les attaques et expliquer ce qui s'est passé.</p>
-          <p><a class="lnk" href="saas-sur-mesure/">Le logiciel sur mesure</a></p>
-        </article>
+      <div class="h-projet-in">
+        <h2 class="h-titre" id="change-title" data-rv>Comment se passe un projet</h2>
+        <div class="h-points">
+          <div data-rv><h3>Vous n'avez qu'un interlocuteur</h3>
+            <p>Je fais le devis, j'écris le code et je réponds quand il y a un problème.</p></div>
+          <div data-rv><h3>On commence par une seule tâche</h3>
+            <p>Un premier agent coûte à partir de 500&nbsp;€ HT. S'il vous est utile, on passe à la tâche suivante.</p></div>
+          <div data-rv><h3>On compare avant et après</h3>
+            <p>On note le temps que la tâche prend aujourd'hui, puis on compare une fois l'outil en service. <a class="lnk" href="consultance/">Les étapes d'un projet</a></p></div>
+          <div data-rv><h3>Vos données restent en Europe</h3>
+            <p>L'IA tourne sur des serveurs européens. Vos données ne sont pas conservées et n'entraînent aucun modèle. <a class="lnk" href="articles/ia-rgpd-ai-act-donnees-entreprise/">Le RGPD et l'AI Act en détail</a></p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -614,51 +634,15 @@
     </figure>
   </section>
 
-  <section aria-labelledby="change-title">
+  <section class="h-lire" aria-labelledby="lire-title">
     <div class="wrap">
-      <div class="constantes">
-        <h2 class="sec-head" id="change-title" data-rv>Comment se passe un projet</h2>
-        <div class="points">
-          <div class="point" data-rv>
-            <h3>Vous n'avez qu'un interlocuteur</h3>
-            <p>Je fais le devis, j'écris le code et je réponds quand il y a un problème.</p>
-          </div>
-          <div class="point" data-rv>
-            <h3>On commence par une seule tâche</h3>
-            <p>Un premier agent coûte à partir de 500&nbsp;€ HT. S'il vous est utile, on passe à la tâche suivante.</p>
-          </div>
-          <div class="point" data-rv>
-            <h3>On compare avant et après</h3>
-            <p>On note le temps que la tâche prend aujourd'hui, puis on compare une fois l'outil en service. <a class="lnk" href="consultance/">Les étapes d'un projet</a></p>
-          </div>
-          <div class="point" data-rv>
-            <h3>Vos données restent en Europe</h3>
-            <p>L'IA tourne sur des serveurs européens. Vos données ne sont pas conservées et n'entraînent aucun modèle. <a class="lnk" href="articles/ia-rgpd-ai-act-donnees-entreprise/">Le RGPD et l'AI Act en détail</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-soft" aria-labelledby="lire-title">
-    <div class="wrap">
-      <h2 class="sec-head" id="lire-title" data-rv>À lire avant de se lancer</h2>
-      <div class="niveaux niveaux--articles">
-        <article class="niveau" data-rv>
-          <h3><a href="articles/quelle-tache-automatiser-en-premier/">Quelle tâche automatiser en premier&nbsp;?</a></h3>
-          <p>Quatre critères pour choisir la première tâche à confier à un agent IA.</p>
-        </article>
-        <article class="niveau" data-rv>
-          <h3><a href="articles/combien-coute-une-automatisation-ia/">Combien coûte une automatisation IA&nbsp;?</a></h3>
-          <p>Les prix en Belgique, et un coût de fonctionnement mesuré.</p>
-        </article>
-        <article class="niveau" data-rv>
-          <h3><a href="articles/logiciel-metier-sur-mesure-ou-logiciel-du-marche/">Sur mesure ou logiciel du marché&nbsp;?</a></h3>
-          <p>Les trois signaux qui justifient un logiciel développé pour vous.</p>
-        </article>
-      </div>
-      <p class="mention" data-rv><a class="lnk" href="articles/">Tous les articles</a>, et
-      <a class="lnk" href="ia-maitrisee/">comment je vérifie ce que l'IA produit</a>.</p>
+      <h2 class="h-titre" id="lire-title" data-rv>À lire avant de se lancer</h2>
+      <ul class="h-liens">
+        <li data-rv><a href="articles/quelle-tache-automatiser-en-premier/"><b>Quelle tâche automatiser en premier&nbsp;?</b><span>Quatre critères pour choisir.</span></a></li>
+        <li data-rv><a href="articles/combien-coute-une-automatisation-ia/"><b>Combien coûte une automatisation IA&nbsp;?</b><span>Les prix en Belgique.</span></a></li>
+        <li data-rv><a href="articles/logiciel-metier-sur-mesure-ou-logiciel-du-marche/"><b>Sur mesure ou logiciel du marché&nbsp;?</b><span>Trois signaux pour trancher.</span></a></li>
+      </ul>
+      <p class="h-note" data-rv><a class="lnk" href="articles/">Tous les articles</a>, et <a class="lnk" href="ia-maitrisee/">comment je vérifie ce que l'IA produit</a>.</p>
     </div>
   </section>
 
