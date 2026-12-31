@@ -62,8 +62,8 @@ const gabarit = (titre, gauche, droite, classe) => `<!DOCTYPE html><html lang="f
    reste la seule source. Les pages en noindex n'ont pas d'image. */
 const cibles = [{
   sortie: 'assets/og.jpg',
-  html: gabarit('Intégration IA en entreprise&nbsp;: on commence par <em>ce qui rapporte</em>.',
-    'Agents IA &middot; Logiciels sur mesure &middot; Consultance', 'Bruxelles et Wallonie', ''),
+  html: gabarit('Intégration IA en entreprise&nbsp;: on commence par <em>ce qui vous coûte le plus de temps</em>.',
+    'Agents IA &middot; Logiciels sur mesure &middot; Consultance', 'Bruxelles et Wallonie', 'art'),
 }];
 const dossierArticles = path.join(RACINE, 'articles');
 for (const slug of fs.readdirSync(dossierArticles).sort()) {
