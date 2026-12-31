@@ -49,54 +49,47 @@
   onScroll();
 
   /* ---------- IMAGE PLEIN ÉCRAN ----------
-     L'écran du produit part de sa place sous le texte et grandit jusqu'à
-     remplir la fenêtre. La suite de la page passe ensuite par-dessus.
+     L'image défile normalement. Quand elle touche le bas du menu, elle se
+     fige et s'élargit jusqu'à toute la largeur, puis repart avec la page.
      Sans script ou en mouvement réduit, l'image reste simplement en place. */
   (function(){
     var bloc = document.querySelector('.plein');
     if(!bloc || reduce) return;
-    var cadre = bloc.querySelector('.plein-cadre'), img = bloc.querySelector('img');
-    var depart = 0, H = 0, cache = 0, echelle = 1, attente = false, largeur = 0;
+    var hero = bloc.parentNode, img = bloc.querySelector('img'), legende = bloc.querySelector('.plein-legende');
+    var entete = document.getElementById('siteHeader'), sommet = 0, barre = 0, course = 0, echelle = 1, haut = 0, largeur = 0, attente = false;
     bloc.classList.add('anime');
     function mesure(){
-      /* sur téléphone, la barre d'adresse change la hauteur sans changer la
-         largeur : on garde alors la première mesure pour éviter les sauts */
-      if(largeur === window.innerWidth && Math.abs(window.innerHeight - H) < 130 && H) return;
-      largeur = window.innerWidth; H = window.innerHeight;
-      document.documentElement.style.setProperty('--vh', H / 100 + 'px');
-      var m = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')) || 0;
-      var ref = document.querySelector('.hero-tete').getBoundingClientRect();
-      m = Math.max(ref.left, 12) || m;
-      echelle = (document.documentElement.clientWidth - 2 * m) / document.documentElement.clientWidth;
-      var barre = document.getElementById('siteHeader').offsetHeight;
-      cadre.style.setProperty('--barre', barre + 'px');
-      bloc.classList.remove('entiere');
-      cache = barre;
-      if(largeur > 600){
-        /* hauteur du titre contenu dans l'image, masqué au départ */
-        var W = document.documentElement.clientWidth, h = W * .625, reste = H - barre;
-        bloc.classList.toggle('entiere', h <= reste);
-        cache = barre + .345 * h + (h <= reste ? reste - h : 0);
-      }
-      depart = bloc.getBoundingClientRect().top + window.scrollY;
+      var l = document.documentElement.clientWidth;
+      /* la barre d'adresse du téléphone change la hauteur, pas la largeur */
+      if(l === largeur) return;
+      largeur = l;
+      course = Math.round(window.innerHeight * .45);
+      echelle = document.querySelector('.hero-tete').offsetWidth / l;
+      hero.style.setProperty('--l', l + 'px');
+      hero.style.setProperty('--course', course + 'px');
+      haut = img.offsetHeight;
+      hero.style.setProperty('--reste', Math.round(course + legende.offsetHeight + haut * (1 - echelle)) + 'px');
+      sommet = bloc.getBoundingClientRect().top + window.scrollY;
       place();
     }
     function place(){
       attente = false;
-      var p = Math.min(1, Math.max(0, window.scrollY / (depart + H * .22)));
+      /* le menu change de hauteur une fois la page défilée */
+      if(entete.offsetHeight !== barre){ barre = entete.offsetHeight; hero.style.setProperty('--barre', barre + 'px'); }
+      /* l'image a fini de s'élargir un peu avant de repartir */
+      var p = Math.min(1, Math.max(0, (window.scrollY - sommet + barre) / (course * .85)));
       p = p * p * (3 - 2 * p);
-      var s = echelle + (1 - echelle) * p, c = cache * (1 - p);
-      if(p === 1){ cadre.style.transform = 'none'; cadre.style.clipPath = 'none'; }
-      else {
-        cadre.style.transform = 'translateY(' + (-c * s) + 'px) scale(' + s + ')';
-        cadre.style.clipPath = 'inset(' + c + 'px 0 0 0 round ' + 22 * (1 - p) + 'px)';
-      }
-      cadre.style.setProperty('--fin', Math.max(0, (p - .85) / .15));
+      var s = echelle + (1 - echelle) * p;
+      img.style.transform = p === 1 ? 'none' : 'scale(' + s + ')';
+      img.style.borderRadius = 14 * (1 - p) / s + 'px';
+      legende.style.transform = 'translateY(' + -haut * (1 - s) + 'px)';
     }
+    function refait(){ largeur = 0; mesure(); }
     mesure();
     window.addEventListener('scroll', function(){ if(!attente){ attente = true; requestAnimationFrame(place); } }, {passive:true});
     window.addEventListener('resize', mesure);
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ H = 0; mesure(); });
+    window.addEventListener('load', refait);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(refait);
   })();
 
   /* ---------- CHEMIN DES ÉTAPES ----------

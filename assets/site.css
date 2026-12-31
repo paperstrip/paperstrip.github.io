@@ -1852,20 +1852,19 @@
   .bloc .checks--rangs b,.checks--rangs li > b:first-child{font-weight:500;font-size:clamp(20px,1.5vw,23px);letter-spacing:-.02em;margin-bottom:8px}
   .accueil > section:is(.h-constat,.h-offres,.h-vitrine,.h-projet,.h-lire){padding-block:clamp(76px,9.5vw,152px)}
 
-  /* l'ecran du produit grandit jusqu'a remplir la fenetre, reste en place,
-     puis la suite de la page passe par-dessus */
-  .plein{position:relative;z-index:1;margin-top:clamp(36px,4.2vw,64px);padding-inline:var(--m)}
+  /* l'ecran du produit depasse du fond violet, comme une image normale.
+     Quand il touche le haut, il se fige, s'elargit a 100 %, puis repart. */
+  .plein{--reste:52px;position:relative;z-index:1;margin-top:clamp(36px,4.2vw,64px);padding-inline:var(--m)}
+  .plein-cadre{max-width:1506px;margin-inline:auto}
   .plein img{display:block;width:100%;height:auto;border-radius:var(--r)}
-  .plein-legende{margin:14px 0 0;font-size:15px;color:var(--ink-45);max-width:none}
-  .plein.anime{height:calc(240 * var(--vh,1svh));padding-inline:0;width:100vw;margin-left:calc(50% - 50vw)}
-  .plein.anime .plein-cadre{position:sticky;top:0;height:calc(100 * var(--vh,1svh));overflow:hidden;background:linear-gradient(90deg,#cfc8f4 0%,#cbc6f5 5%,#cac5f4 10%,#cec9f6 15%,#d3ccf5 20%,#d6d0f7 25%,#dad4f6 30%,#ddd9f5 35%,#e1dcf7 40%,#e4e1f4 45%,#e5e2f6 50%,#e5e2f6 55%,#e5e2f6 60%,#e5e2f6 65%,#e5e2f6 70%,#e5e2f6 75%,#e5e2f6 80%,#e5e2f6 85%,#e5e2f6 90%,#e5e2f6 95%,#e5e2f6 100%);transform-origin:50% 0;will-change:transform,clip-path}
-  .plein.anime img{position:absolute;inset:var(--barre,78px) 0 0;height:calc(100% - var(--barre,78px));object-fit:cover;object-position:50% 0;border-radius:0}
-  .plein.entiere img{object-fit:contain;object-position:50% 100%}
-  .plein.anime .plein-legende{position:absolute;left:var(--m);bottom:24px;margin:0;background:#fff;color:#17161C;border-radius:14px;padding:10px 16px;font-size:14px;margin-right:var(--m);opacity:var(--fin,0)}
+  .plein-legende{margin:0;height:52px;padding-top:14px;font-size:15px;line-height:1.3;color:var(--ink-45);max-width:none;box-sizing:border-box}
+  .accueil .hero--ecran .hero-fond{height:clamp(100% - var(--reste,52px) - .75 * var(--image-h),100svh - 2 * var(--retrait-fond,0px),100% - var(--reste,52px) - .2 * var(--image-h))}
   .accueil .hero--ecran:has(.anime){overflow:visible}
-  .accueil .hero--ecran:has(.anime) .hero-fond{height:calc(100% - 195 * var(--vh,1svh))}
-  .hero--ecran:has(.anime) + section{position:relative;z-index:2;margin-top:calc(-100 * var(--vh,1svh))}
-
+  .plein.anime{padding-inline:0;width:var(--l);margin-left:calc(50% - var(--l) / 2)}
+  .plein.anime::after{content:"";display:block;height:var(--course)}
+  .plein.anime .plein-cadre{position:sticky;top:var(--barre);max-width:none}
+  .plein.anime img{transform-origin:50% 0;will-change:transform}
+  .plein.anime .plein-legende{padding-inline:var(--m)}
   /* feuilles : titre, texte et preuve forment un seul groupe */
   .feuille-texte{justify-content:center}
   .feuille h3{margin-bottom:16px}
@@ -1968,8 +1967,8 @@
     main .rail.terr.terr{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
     main .rail.terr.terr > *{border-top:1px solid var(--line-2);padding:22px 0;margin:0}
   }
-  @media(min-width:601px){.plein.anime .plein-legende{bottom:auto;top:calc(var(--barre,78px) + 34px)}}
   @media(max-width:420px){
     .etape-carte{padding:22px 18px}
     .etape-carte .m-docs li,.etape-carte .m-liste li{padding:12px;font-size:14px;gap:8px;min-width:0}
   }
+  @media(max-width:600px){.plein-legende{height:74px;font-size:14px}}
