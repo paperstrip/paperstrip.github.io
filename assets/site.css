@@ -2020,9 +2020,13 @@
   .raz [data-a]{animation:none}
   /* etape 1 : on ecrit, puis trois documents arrivent */
   .m-bulle--moi{position:relative}
-  x-points{position:absolute;left:18px;top:50%;width:36px;height:8px;margin-top:-4px;opacity:0;background:radial-gradient(circle,currentColor 3px,transparent 3.6px) 0 50%/12px 8px}
-  [data-a=points]{--n:a-points;--dur:.65s;--e:ease-in-out}
-  @keyframes a-points{0%,100%{opacity:0}12%,50%,88%{opacity:1}30%,70%{opacity:.3}}
+  x-points{position:absolute;left:18px;top:50%;display:flex;gap:6px;margin-top:-4px;opacity:0}
+  x-points i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;animation:a-vague .95s ease-in-out var(--t,0s) 2 paused}
+  x-points i + i{animation-delay:calc(var(--t,0s) + .15s)}x-points i + i + i{animation-delay:calc(var(--t,0s) + .3s)}
+  .joue x-points i{animation-play-state:running}.raz x-points i{animation:none}
+  [data-a=points]{--n:a-points;--dur:2.2s;--e:linear}
+  @keyframes a-points{0%,100%{opacity:0}6%,95%{opacity:1}}
+  @keyframes a-vague{0%,60%,100%{transform:none;opacity:.55}30%{transform:translateY(-7px);opacity:1}}
   .m-envoi{display:flex;padding:8px 0 4px 6px}
   .m-envoi i{width:52px;height:66px;border-radius:6px;background:repeating-linear-gradient(#C9C5D6 0 3px,transparent 3px 11px) 9px 12px/34px 44px no-repeat #fff;box-shadow:0 3px 12px rgb(23 22 28 / .18);rotate:-7deg}
   .m-envoi i + i{margin-left:-8px;rotate:3deg}.m-envoi i + i + i{rotate:9deg}

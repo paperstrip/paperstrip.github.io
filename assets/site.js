@@ -198,8 +198,10 @@
         else if(el.matches('.m-docs,.m-liste')){ serie(tous(el, 'li'), 'pose', .16); t += .1; serie(tous(el, 'em'), 'badge', .32); }
         else if(el.matches('.m-bulle--moi')){
           un(el, 'pose', .4);
-          var points = document.createElement('x-points'), frappe = t;
-          t += .65; ecrit(el); el.appendChild(points);
+          /* trois points qui font la vague, deux fois, avant la réponse */
+          var points = document.createElement('x-points'), frappe = t + .15;
+          points.innerHTML = '<i></i><i></i><i></i>';
+          t += 2.35; ecrit(el); el.appendChild(points);
           var apres = t; t = frappe; un(points, 'points', 0); t = apres;
         }
         else if(el.matches('.m-devis')){ un(el, 'pose', .45); tous(el, 'p').forEach(function(p){ un(p, 'pose', .2); un(p.querySelector('i'), 'large', .3); un(p.querySelector('path'), 'signe', 1.2); }); }
