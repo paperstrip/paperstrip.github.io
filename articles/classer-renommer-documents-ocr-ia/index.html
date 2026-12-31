@@ -33,7 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31m">
+<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31n">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -132,7 +132,7 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Peut-on renommer automatiquement des documents scannés ?",
+     "name": "Peut-on renommer automatiquement des documents scannés ?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Oui. L'OCR extrait le texte du document, même scanné, puis l'IA en tire les informations utiles (type de document, personnes, dates, références) pour le renommer selon la nomenclature de l'entreprise et le ranger dans le bon dossier."
@@ -140,23 +140,23 @@
     },
     {
      "@type": "Question",
-     "name": "Que se passe-t-il quand l'IA ne sait pas à quel dossier rattacher un document ?",
+     "name": "Que se passe-t-il quand l'IA ne sait pas à quel dossier rattacher un document ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Elle ne tranche pas. Le document tombe dans une catégorie « non classé » et quelqu'un est prévenu. Les erreurs silencieuses coûtent bien plus cher que quelques documents à classer à la main."
+      "text": "Elle met le document dans une catégorie « non classé » et prévient quelqu'un, qui le range à la main. Cela prend un peu de temps, mais évite de retrouver un document chez le mauvais client."
      }
     },
     {
      "@type": "Question",
-     "name": "Est-ce compatible avec le RGPD pour des documents de crédit ?",
+     "name": "Est-ce compatible avec le RGPD pour des documents de crédit ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Oui, avec un cadre strict : modèles d'IA sur serveurs européens, fournisseurs à rétention nulle, aucune utilisation des documents pour l'entraînement, et traçabilité de chaque traitement. Classer des documents n'est pas évaluer la solvabilité : ce n'est pas un usage à haut risque au sens de l'AI Act."
+      "text": "Oui, avec un cadre strict : modèles d'IA sur serveurs européens, fournisseurs à rétention nulle, aucune utilisation des documents pour l'entraînement, et traçabilité de chaque traitement. Classer des documents n'est pas évaluer la solvabilité : ce n'est pas un usage à haut risque au sens de l'AI Act."
      }
     },
     {
      "@type": "Question",
-     "name": "Faut-il changer d'outil de gestion ?",
+     "name": "Faut-il changer d'outil de gestion ?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Non. L'agent se branche sur l'outil existant par son API, pour récupérer les dossiers en cours et y déposer les documents. C'est ce croisement qui lui permet de trouver le bon dossier."
@@ -274,11 +274,11 @@
       </nav>
       <div class="hero-tete">
         <div class="hero-titre">
-      <h1 id="h1" data-rv>Classer et renommer automatiquement des documents&nbsp;: <em>le cas d'un courtier en crédit</em>.</h1>
+      <h1 id="h1" data-rv>Classer et renommer des documents avec l'IA&nbsp;: <em>le cas d'un courtier</em>.</h1>
       <p class="date-art" data-rv>Par <a href="../../a-propos/">Arnaud Herr</a> · Publié le <time datetime="2026-10-31">31 octobre 2026</time>, mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></p>
         </div>
         <div class="hero-cote">
-      <p class="lead" data-rv>Chaque document reçu doit être ouvert, identifié, renommé selon la nomenclature du cabinet et rangé dans le bon dossier. Chez un courtier en crédit, cent à deux cents documents par mois passent maintenant par un agent qui fait ce travail, et qui signale ce qu'il ne peut pas trancher.</p>
+      <p class="lead" data-rv>Chaque document reçu doit être ouvert, identifié, renommé selon la nomenclature du cabinet et rangé dans le bon dossier. Chez un courtier en crédit, cent à deux cents documents par mois passent maintenant par un agent qui fait ce travail, et qui prévient quelqu'un quand il a un doute.</p>
         </div>
       </div>
     </div>
@@ -290,19 +290,18 @@
         <p class="cle bref"><b>En bref.</b> Un agent lit chaque document par OCR, reconnaît son type, retrouve le bon dossier en croisant l'ERP, le renomme selon la nomenclature du cabinet et le classe. Chez un courtier en crédit, cela concerne 100 à 200 documents par mois. Les cas ambigus sont mis de côté pour un humain.</p>
 
         <h2 id="s1">Le travail invisible d'un dossier de crédit</h2>
-        <p>Un dossier de crédit se constitue de pièces qui arrivent au fil de l'eau, par mail ou par dépôt :
+        <p>Un dossier de crédit se constitue de pièces qui arrivent au fil de l'eau, par mail ou par dépôt&nbsp;:
         documents d'identité, revenus, pièces liées au bien, échanges avec le notaire. Chacune doit être
         ouverte, reconnue, renommée selon la convention du cabinet, puis rangée dans le dossier du bon
         client.</p>
-        <p>Rien de compliqué, mais un geste répété des dizaines de fois par semaine, et une erreur de
-        rangement coûte cher : une pièce introuvable au moment de déposer le dossier à la banque, ou pire,
+        <p>Ce n'est pas compliqué, mais cela revient des dizaines de fois par semaine, et une erreur de rangement coûte cher&nbsp;: une pièce introuvable au moment de déposer le dossier à la banque, ou pire,
         rangée chez un autre client.</p>
 
         <h2 id="s2">Comment l'agent traite un document</h2>
         <ol>
           <li><b>Lecture par OCR.</b> Le texte est extrait du document, y compris quand il s'agit d'un
           scan.</li>
-          <li><b>Reconnaissance.</b> L'IA identifie le type de document et les informations utiles : les
+          <li><b>Reconnaissance.</b> L'IA identifie le type de document et les informations utiles&nbsp;: les
           personnes citées, les dates, les références.</li>
           <li><b>Croisement avec l'ERP.</b> Le traitement interroge l'API de l'outil de gestion du courtier
           et récupère les dossiers en cours. C'est là que se décide à quel dossier appartient le document.</li>
@@ -313,41 +312,37 @@
         classement.</p>
 
         <h2 id="s3">Ce que le document ne dit pas</h2>
-        <p>Un document de crédit cite souvent plusieurs personnes au même niveau : les co-emprunteurs, le
+        <p>Un document de crédit cite souvent plusieurs personnes au même niveau&nbsp;: les co-emprunteurs, le
         notaire, parfois d'autres intervenants. Un humain sait sans y penser qu'un notaire n'est pas le
         demandeur. Un modèle, lui, voit des noms d'importance égale.</p>
         <p>La solution n'a pas été de mieux formuler la consigne, mais d'aller chercher l'information là où
-        elle existe : dans l'ERP. Le croisement permet d'identifier le demandeur réel, d'écarter les notaires
+        elle existe&nbsp;: dans l'ERP. Le croisement permet d'identifier le demandeur réel, d'écarter les notaires
         et les intervenants qui ne sont pas parties au dossier, et de lier entre elles les personnes qui
         doivent l'être, les conjoints notamment. L'histoire complète, avec ce qui avait cassé en production,
         est racontée dans <a class="lnk" href="../pourquoi-une-automatisation-plante-en-production/">cet
         article</a>.</p>
 
-        <h2 id="s4">Le doute, une fonctionnalité</h2>
-        <p class="cle"><b>Ce que l'agent ne peut pas trancher, il ne le tranche pas.</b> Les cas ambigus
-        tombent dans une catégorie « non classé », et quelqu'un est prévenu.</p>
-        <p>Une automatisation qui classe tout, tout le temps, produit des erreurs silencieuses qu'on découvre
-        des semaines plus tard. Celle qui lève la main sur une petite part des documents coûte un peu de
-        travail manuel, et évite les erreurs qui font mal. Chaque décision est en outre tracée en base : ce
-        qui a été proposé, ce qui a été retenu. On peut ainsi suivre les taux de réussite dans le temps.</p>
+        <h2 id="s4">En cas de doute, une personne décide</h2>
+        <p class="cle"><b></b>Quand l'agent hésite, il ne choisit pas au hasard. Il met le document dans une catégorie «&nbsp;non classé&nbsp;» et prévient quelqu'un.</p>
+        <p>Une automatisation qui classe tout, tout le temps, finit par se tromper sans que personne le sache, et on découvre l'erreur des semaines plus tard. Il vaut mieux classer quelques documents à la main. Chaque choix de l'agent est aussi enregistré, avec la correction éventuelle&nbsp;: on voit ainsi s'il se trompe de moins en moins.</p>
 
         <h2 id="s5">Données de crédit, RGPD et AI Act</h2>
         <p>Les documents d'un dossier de crédit contiennent des données personnelles et financières
         sensibles. Les modèles d'IA tournent sur des serveurs situés en Europe, chez des fournisseurs à
-        rétention nulle : les documents ne sont ni conservés ni utilisés pour entraîner un modèle, et chaque
+        rétention nulle&nbsp;: les documents ne sont ni conservés ni utilisés pour entraîner un modèle, et chaque
         traitement est tracé.</p>
         <p>Côté AI Act, la frontière est nette. Évaluer la solvabilité d'une personne fait partie des usages
-        à <b>haut risque</b>. Classer et renommer des documents n'en fait pas partie : l'agent ne décide rien
+        à <b>haut risque</b>. Classer et renommer des documents n'en fait pas partie&nbsp;: l'agent ne décide rien
         de l'octroi du crédit, il range des pièces. Ce classement se vérifie au cadrage, pour chaque projet.
         Le détail est dans <a class="lnk" href="../ia-rgpd-ai-act-donnees-entreprise/">l'article sur le RGPD
         et l'AI Act</a>.</p>
 
         <h2 id="s6">Pour quels métiers</h2>
-        <p>Le même mécanisme vaut pour tout cabinet qui reçoit des documents à rattacher à des dossiers :
+        <p>Le même mécanisme vaut pour tout cabinet qui reçoit des documents à rattacher à des dossiers&nbsp;:
         courtiers en crédit ou en assurance, fiduciaires et bureaux comptables, agences immobilières,
         services RH. Il se branche sur l'outil de gestion existant par son API, quel qu'il soit.</p>
-        <p>Un agent simple démarre à partir de 500 € HTVA. Un cas comme celui-ci, avec le croisement d'un ERP
-        et la gestion des cas ambigus, demande davantage : il est chiffré au cadrage. Les fourchettes sont
+        <p>Un agent simple démarre à partir de 500&nbsp;€ HTVA. Un cas comme celui-ci, avec le croisement d'un ERP
+        et la gestion des cas ambigus, demande davantage&nbsp;: il est chiffré au cadrage. Les fourchettes sont
         dans <a class="lnk" href="../combien-coute-une-automatisation-ia/">l'article sur le coût</a>, et les
         autres usages sur la page <a class="lnk" href="../../agents-metier/">agents IA</a>.</p>
         <aside class="auteur" aria-label="L'auteur">
@@ -364,19 +359,19 @@
       <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
       <div class="faq">
         <details>
-          <summary>Peut-on renommer automatiquement des documents scannés ?</summary>
+          <summary>Peut-on renommer automatiquement des documents scannés&nbsp;?</summary>
           <p>Oui. L'OCR extrait le texte du document, même scanné, puis l'IA en tire les informations utiles (type de document, personnes, dates, références) pour le renommer selon la nomenclature de l'entreprise et le ranger dans le bon dossier.</p>
         </details>
         <details>
-          <summary>Que se passe-t-il quand l'IA ne sait pas à quel dossier rattacher un document ?</summary>
-          <p>Elle ne tranche pas. Le document tombe dans une catégorie « non classé » et quelqu'un est prévenu. Les erreurs silencieuses coûtent bien plus cher que quelques documents à classer à la main.</p>
+          <summary>Que se passe-t-il quand l'IA ne sait pas à quel dossier rattacher un document&nbsp;?</summary>
+          <p>Elle met le document dans une catégorie «&nbsp;non classé&nbsp;» et prévient quelqu'un, qui le range à la main. Cela prend un peu de temps, mais évite de retrouver un document chez le mauvais client.</p>
         </details>
         <details>
-          <summary>Est-ce compatible avec le RGPD pour des documents de crédit ?</summary>
-          <p>Oui, avec un cadre strict : modèles d'IA sur serveurs européens, fournisseurs à rétention nulle, aucune utilisation des documents pour l'entraînement, et traçabilité de chaque traitement. Classer des documents n'est pas évaluer la solvabilité : ce n'est pas un usage à haut risque au sens de l'AI Act.</p>
+          <summary>Est-ce compatible avec le RGPD pour des documents de crédit&nbsp;?</summary>
+          <p>Oui, avec un cadre strict&nbsp;: modèles d'IA sur serveurs européens, fournisseurs à rétention nulle, aucune utilisation des documents pour l'entraînement, et traçabilité de chaque traitement. Classer des documents n'est pas évaluer la solvabilité&nbsp;: ce n'est pas un usage à haut risque au sens de l'AI Act.</p>
         </details>
         <details>
-          <summary>Faut-il changer d'outil de gestion ?</summary>
+          <summary>Faut-il changer d'outil de gestion&nbsp;?</summary>
           <p>Non. L'agent se branche sur l'outil existant par son API, pour récupérer les dossiers en cours et y déposer les documents. C'est ce croisement qui lui permet de trouver le bon dossier.</p>
         </details>
       </div>
@@ -387,9 +382,9 @@
         </div>
         <div class="cta-actions">
           <a href="../../contact/" class="btn btn-block">En parler</a>
-          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32&nbsp;477&nbsp;67&nbsp;29&nbsp;28</a>
         </div>
-        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
+        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt&nbsp;? Les questions à poser avant de signer</a></p>
       </div>
     </div>
   </section>

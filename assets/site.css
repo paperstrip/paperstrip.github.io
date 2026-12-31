@@ -205,7 +205,15 @@
     position:fixed;top:clamp(18px,2.6vw,30px);left:0;right:0;z-index:60;
     transition:top .35s var(--ease);
   }
-  .site-header.is-stuck{top:clamp(10px,1.6vw,16px)}
+  /* au defilement : une bande blanche sur toute la largeur. Le logo et les
+     boutons restent exactement a la meme place qu'en haut de page. */
+  .site-header::before{
+    content:'';position:absolute;inset:-60px 0 0;background:var(--brand-page);
+    border-bottom:1px solid var(--line);opacity:0;transition:opacity .25s var(--ease);
+  }
+  .site-header.is-stuck{top:0;padding-block:8px}
+  .site-header.is-stuck::before{opacity:1}
+  body.menu-open .site-header::before{opacity:0}
   .nav-in{
     /* le mega menu est un descendant de l'en-tête : la barre doit rester au-dessus */
     position:relative;z-index:60;
@@ -216,7 +224,6 @@
     transition:background .3s var(--ease),padding .3s var(--ease);
   }
   /* la barre n'apparaît qu'une fois le hero dépassé */
-  .site-header.is-stuck .nav-in{background:var(--brand-page);padding-left:20px}
   .site-header.is-stuck .logo{color:var(--ink)}
   .site-header.is-stuck .nav-links a{color:var(--ink-70)}
   .site-header.is-stuck .nav-links a:hover{color:var(--ink)}
@@ -1042,8 +1049,8 @@
   .hero .wrap,.page-hero .wrap{max-width:calc(1728px - 2 * var(--inset));padding-inline:calc(var(--m) - var(--inset))}
   /* sous 1024px l'en-tete n'est pas en retrait : rien a retrancher */
   @media(max-width:1023px){.hero .wrap,.page-hero .wrap{padding-inline:var(--m)}}
-  .site-header:not(.is-stuck) .nav-in{margin-inline:-13px -9px}
-  @media(max-width:400px){.site-header:not(.is-stuck) .nav-in{margin-inline:-17px -8px}}
+  .nav-in{margin-inline:-13px -9px}
+  @media(max-width:400px){.nav-in{margin-inline:-17px -8px}}
   .ligne .lnk{white-space:nowrap}
   .accueil .hero-content{padding-bottom:clamp(32px,4vw,56px)}
   .hero-bas{
@@ -1145,6 +1152,8 @@
   .page-hero .lead{font-size:18px}
   /* comme sur l'accueil : le titre a gauche, le texte et le bouton a droite */
   .page-hero .hero-titre{flex:999 1 520px}
+  .page-hero .hero-titre h1{max-width:19ch}
+  .page-hero .hero-titre h1:has(+ .date-art){max-width:22ch}
   .page-hero h1{margin-bottom:0}
   .page-hero h1 + .date-art{margin:16px 0 0}
   .page-hero .hero-cote > :last-child{margin-bottom:0}
@@ -1161,12 +1170,26 @@
     .exemple--inverse{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
     .exemple--inverse .capture{order:2}
   }
-  .intro{display:grid;gap:16px 64px}
-  .intro-texte .lead{max-width:60ch}
-  .intro + *{margin-top:clamp(30px,4vw,48px)}
+  /* deux facons d'ouvrir une section, selon ce qui suit :
+     .intro devant une grille pleine largeur : titre, puis texte dessous ;
+     .bloc devant une liste ou un texte : titre a gauche, contenu a droite */
+  .intro .sec-head{max-width:24ch}
+  .intro .lead{margin-top:18px;max-width:62ch}
+  .intro + *{margin-top:clamp(32px,4vw,52px)}
+  .suite{margin-top:clamp(28px,3.4vw,40px);max-width:62ch;color:var(--ink-70)}
+  .bloc-tete .lead{margin-top:18px;max-width:40ch}
+  .bloc-corps{margin-top:28px}
+  .bloc-corps > :first-child{margin-top:0}
+  .bloc-corps > .lead{color:var(--ink);max-width:58ch}
+  .checks--rangs{gap:0;border-top:1px solid var(--line-2)}
+  .checks--rangs li{padding:20px 0;border-bottom:1px solid var(--line-2)}
+  .checks--rangs li::before{content:none}
+  .checks--rangs li > b:first-child{display:block;margin-bottom:5px;font-size:clamp(18px,1.4vw,20px);font-weight:500;line-height:1.3;letter-spacing:-.01em}
   @media(min-width:901px){
-    .intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-    .intro-texte{padding-top:.35em}
+    .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px);align-items:start}
+    .bloc-tete{position:sticky;top:112px}
+    .bloc-corps{margin-top:0}
+    .checks--rangs li:first-child{padding-top:22px}
   }
   .b,.pcard:not(.pcard--band),.sec-soft .pcard:not(.pcard--band),.card,.card.on-soft,.step,.sec-soft .step,.post,.sec-soft .post{
     background:none;border:0;border-top:1px solid var(--line-2);border-radius:0;padding:22px 0 0;

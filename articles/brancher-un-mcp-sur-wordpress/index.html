@@ -33,7 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31m">
+<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31n">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -124,34 +124,34 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Qu'est-ce qu'un MCP, dans ce contexte ?",
+     "name": "Qu'est-ce qu'un MCP, dans ce contexte ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Un serveur qui expose des actions à un programme extérieur selon un contrat défini : ici créer, modifier ou supprimer une page. L'intérêt par rapport à une automatisation qui simulerait des clics dans l'administration, c'est qu'il ne dépend pas de l'interface. Il continue de fonctionner quand celle-ci change, et n'importe quel outil capable d'appeler le serveur peut s'en servir."
+      "text": "Un serveur qui donne à un programme extérieur, comme Claude, une liste d'actions autorisées : ici créer, modifier ou supprimer une page. Il ne passe pas par les écrans de WordPress, donc il continue de fonctionner quand ces écrans changent."
      }
     },
     {
      "@type": "Question",
-     "name": "Une page générée peut-elle casser le design du site ?",
+     "name": "Une page générée peut-elle casser le design du site ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non, et pas parce qu'on lui demande d'être sage. Le contenu est assemblé à partir des blocs qui composent déjà la charte du site : grille, couleurs, typographie. Le générateur n'a rien d'autre à sa disposition, donc il ne peut pas sortir de la direction artistique. C'est une contrainte matérielle, pas une consigne qu'il pourrait mal interpréter."
+      "text": "Non. La page est assemblée avec les blocs déjà présents sur le site, qui ont leurs couleurs, leurs polices et leur mise en page. L'IA n'a rien d'autre à sa disposition."
      }
     },
     {
      "@type": "Question",
-     "name": "Les pages sont-elles publiées automatiquement ?",
+     "name": "Les pages sont-elles publiées automatiquement ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non, jamais. Elles arrivent en brouillon et attendent une relecture humaine. Publier sans relire reviendrait à mettre en ligne du contenu qui ne tranche rien et ne se classe nulle part, c'est-à-dire exactement le défaut que ce travail cherche à éviter. Le traitement fait le travail ingrat, le jugement reste humain."
+      "text": "Non, jamais. Elles arrivent en brouillon. Quelqu'un les relit, les corrige si besoin et les publie."
      }
     },
     {
      "@type": "Question",
-     "name": "Faut-il un modèle d'IA pour s'en servir ?",
+     "name": "Faut-il un modèle d'IA pour s'en servir ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Pas nécessairement. Le serveur expose des actions, il ne présuppose rien de ce qui les appelle. Un workflow d'automatisation, une interface interne ou un formulaire feraient l'affaire. Un modèle de langage est simplement le client le plus commode quand il s'agit de rédiger, mais l'architecture ne l'impose pas."
+      "text": "Pas nécessairement. Un formulaire, un outil interne ou une automatisation sans IA peuvent aussi créer des pages par ce serveur. L'IA est surtout utile pour rédiger le texte."
      }
     }
    ]
@@ -271,7 +271,7 @@
         </div>
         <div class="hero-cote">
       <p class="lead" data-rv>Créer, modifier et retirer des pages sans passer par l'administration, en
-      restant dans la charte du site. Voici le principe, ce que ça débloque, et la limite qui ne sera pas franchie.</p>
+      restant dans la charte du site. Voici comment ça marche, à quoi ça sert, et pourquoi rien n'est publié sans relecture.</p>
         </div>
       </div>
     </div>
@@ -280,61 +280,35 @@
   <section aria-labelledby="s1">
     <div class="wrap">
       <div class="article" data-rv>
-        <p class="cle bref"><b>En bref.</b> Un serveur MCP permet de créer, modifier et retirer des pages WordPress sans ouvrir l'administration. Le contenu est assemblé à partir des seuls blocs de la charte du site, ce qui empêche de dénaturer le design. Tout arrive en brouillon : rien ne se publie sans relecture.</p>
+        <p class="cle bref"><b>En bref.</b> Un serveur MCP permet de créer, modifier et retirer des pages WordPress sans ouvrir l'administration. Le contenu est assemblé à partir des seuls blocs de la charte du site, donc le design ne bouge pas. Tout arrive en brouillon&nbsp;: rien ne se publie sans relecture.</p>
 
-        <h2 id="s1">Le back-office est une impasse</h2>
-        <p>Deux constats, et le second est plus embêtant que le premier.</p>
-        <p>Le premier, c'est que <b>presque personne ne va dans son back-office</b>. Les clients à qui on a
-        <a class="lnk" href="../../sites-web-ia/">livré un site</a> avec la promesse de
-        l'autonomie éditoriale n'y touchent pas. Les pages qu'on devait
-        ajouter attendent des mois, et le site se fige le jour de la livraison.</p>
-        <p>Le second, c'est que l'administration WordPress est pensée pour un humain avec une souris.
-        Automatiser à travers elle, c'est simuler des clics ou bricoler dans des écrans qui n'ont pas été
-        conçus pour ça. Tout ce qu'on construit ainsi casse à la première mise à jour.</p>
+        <h2 id="s1">Pourquoi éviter l'administration WordPress</h2>
+        <p>Pour deux raisons.</p>
+        <p>La première&nbsp;: presque personne ne l'ouvre. On <a class="lnk" href="../../sites-web-ia/">livre un site</a> en expliquant au client qu'il pourra ajouter ses pages lui-même, et il ne le fait pas. Les nouvelles pages attendent des mois.</p>
+        <p>La seconde&nbsp;: ces écrans sont faits pour quelqu'un qui clique avec une souris. Un programme qui imite ces clics risque de ne plus fonctionner dès qu'une mise à jour déplace un bouton.</p>
 
-        <h2 id="s2">Un contrat plutôt qu'un contournement</h2>
-        <p>La réponse a été de sortir complètement de l'interface. Un serveur MCP expose ce qu'on veut
-        pouvoir faire au site : créer une page, la modifier, la supprimer. Le contenu, lui, est assemblé
+        <h2 id="s2">Comment ça marche&nbsp;: des actions et des blocs</h2>
+        <p>Un serveur MCP donne à l'IA une liste d'actions autorisées sur le site&nbsp;: créer une page, la modifier, la supprimer. Elle n'a plus besoin de passer par les écrans de WordPress. Le contenu, lui, est assemblé
         par un page builder à partir de blocs qui appartiennent à la charte du site.</p>
-        <p>Ce détail décide de tout. Le générateur ne dispose que des blocs existants, donc <b>il ne peut
-        pas dénaturer le design</b>. Ce n'est pas une consigne qu'on lui donne et qu'il pourrait mal
-        suivre, c'est une contrainte matérielle : il n'a rien d'autre sous la main.</p>
-        <p class="cle">Une instruction se contourne, <b>une contrainte non</b>. C'est toute la différence
-        entre demander à un modèle de respecter votre charte et lui retirer les moyens d'y déroger.</p>
+        <p>L'IA ne dispose que de ces blocs. Elle choisit lesquels utiliser et écrit le texte, mais elle ne peut pas inventer une couleur, une police ou une mise en page.</p>
+        <p class="cle">C'est plus sûr que de lui demander de respecter votre charte&nbsp;: une consigne peut être mal suivie, un bloc qui n'existe pas ne peut pas être utilisé.</p>
 
-        <h2 id="s3">Ce que ça débloque</h2>
-        <p>À partir du moment où le site s'adresse par un contrat propre, tout ce qui sait parler ce
-        contrat peut l'alimenter. Concrètement, chez nous, un workflow de référencement repère une
-        thématique à traiter, produit la page correspondante dans la charte du client, avec ses
-        métadonnées et un contenu écrit dans son ton, puis la pousse en brouillon.</p>
-        <p>Le client ne voit jamais WordPress. Il relit un brouillon, il valide ou il refuse. Une
-        quinzaine de pages sont passées par ce chemin à ce jour.</p>
-        <p>Et comme c'est un contrat et non un bricolage, la source n'a aucune importance. Un modèle de
-        langage, un workflow d'automatisation, une interface interne, un fil de discussion sur une
-        messagerie : tout ce qui peut appeler le serveur peut produire une page. C'est le signe qu'une
-        architecture est correcte, elle accepte des branchements auxquels on n'avait pas pensé.</p>
+        <h2 id="s3">Un exemple d'utilisation</h2>
+        <p>Une automatisation de référencement repère un sujet à traiter. Elle rédige la page dans le ton du client, avec ses blocs, remplit le titre et la description pour Google, puis l'enregistre en brouillon.</p>
+        <p>Le client n'ouvre pas WordPress. Il relit le brouillon, puis l'accepte ou le refuse. Une quinzaine de pages ont été créées ainsi à ce jour.</p>
+        <p>La demande peut venir d'ailleurs&nbsp;: une conversation avec Claude, une automatisation, un outil interne ou une messagerie. Il suffit que l'outil puisse appeler le serveur.</p>
 
-        <h2 id="s4">La limite&nbsp;: brouillon, jamais publication</h2>
-        <p>Rien ne se publie tout seul, et ce n'est pas une précaution ajoutée après coup.</p>
-        <p>Un <a class="lnk" href="../../ia-maitrisee/">texte généré puis mis en ligne sans relecture se
-        reconnaît</a>. Il ne tranche rien, ne refuse
-        rien, ressemble à tout ce que produisent les concurrents avec les mêmes outils, et ne se classe
-        nulle part. Automatiser la publication reviendrait à industrialiser exactement ce qu'on passe
-        son temps à corriger chez les autres.</p>
-        <p>La bonne répartition est celle-ci : <b>le traitement fait le travail ingrat</b>, chercher le
-        sujet, respecter la structure, remplir les métadonnées, poser la page au bon format. <b>Le
-        jugement reste humain</b> : est-ce que ce texte dit quelque chose, est-ce qu'il est juste, est-ce
-        qu'on le signe.</p>
+        <h2 id="s4">Tout reste en brouillon jusqu'à la relecture</h2>
+        <p>Rien ne se publie tout seul.</p>
+        <p>Un texte écrit par l'IA et publié sans relecture <a class="lnk" href="../../ia-maitrisee/">se reconnaît</a> : il reste vague, il ressemble à celui des concurrents et il peut contenir des erreurs. Votre nom est en dessous, donc quelqu'un doit le lire avant.</p>
+        <p>L'IA cherche le sujet, rédige, met en page et remplit les champs pour Google. Vous vérifiez que le texte est juste et qu'il vous ressemble.</p>
 
         <h2 id="s5">Pourquoi ça intéresse une agence</h2>
-        <p>Le problème que ça règle n'est pas technique, il est économique. Pour une agence, ajouter trois
-        pages sur un site client est une tâche à faible marge que personne n'a envie de planifier, et qui
-        finit par être facturée à perte ou repoussée.</p>
-        <p>Quand la production passe par un contrat programmable et que le design est garanti par
-        construction, cette tâche cesse d'être un chantier. Elle devient une relecture.</p>
+        <p>Ajouter trois pages sur le site d'un client rapporte peu à une agence. Il faut quand même planifier, rédiger et mettre en page, donc la demande est souvent repoussée ou facturée à perte.</p>
+        <p>Avec ce système, les pages arrivent déjà rédigées et mises en page. Il reste à les relire.</p>
         <p>C'est ce qui rend l'outil utile en <a class="lnk" href="../../sous-traitance/">renfort
-        pour une agence</a> : la production avance sans mobiliser un chef de projet.</p>
-        <p>Ce serveur MCP pilote un page builder maison, utilisé sur les sites WordPress suivis au quotidien : voir la page <a class="lnk" href="../../developpeur-wordpress/">développeur WordPress freelance</a>.</p>
+        pour une agence</a> : les pages avancent sans occuper un chef de projet.</p>
+        <p>Ce serveur MCP pilote un page builder maison, utilisé sur les sites WordPress suivis au quotidien&nbsp;: voir la page <a class="lnk" href="../../developpeur-wordpress/">développeur WordPress freelance</a>.</p>
         <aside class="auteur" aria-label="L'auteur">
           <p><b>Arnaud Herr</b> est consultant IA et développeur freelance à Bruxelles et en Wallonie.
           Dix ans de développement web, du front-end à la direction technique. <a class="lnk" href="../../a-propos/">Son
@@ -349,33 +323,32 @@
       <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
       <div class="faq">
         <details>
-          <summary>Qu'est-ce qu'un MCP, dans ce contexte ?</summary>
-          <p>Un serveur qui expose des actions à un programme extérieur selon un contrat défini : ici créer, modifier ou supprimer une page. L'intérêt par rapport à une automatisation qui simulerait des clics dans l'administration, c'est qu'il ne dépend pas de l'interface. Il continue de fonctionner quand celle-ci change, et n'importe quel outil capable d'appeler le serveur peut s'en servir.</p>
+          <summary>Qu'est-ce qu'un MCP, dans ce contexte&nbsp;?</summary>
+          <p>Un serveur qui donne à un programme extérieur, comme Claude, une liste d'actions autorisées&nbsp;: ici créer, modifier ou supprimer une page. Il ne passe pas par les écrans de WordPress, donc il continue de fonctionner quand ces écrans changent.</p>
         </details>
         <details>
-          <summary>Une page générée peut-elle casser le design du site ?</summary>
-          <p>Non, et pas parce qu'on lui demande d'être sage. Le contenu est assemblé à partir des blocs qui composent déjà la charte du site : grille, couleurs, typographie. Le générateur n'a rien d'autre à sa disposition, donc il ne peut pas sortir de la direction artistique. C'est une contrainte matérielle, pas une consigne qu'il pourrait mal interpréter.</p>
+          <summary>Une page générée peut-elle casser le design du site&nbsp;?</summary>
+          <p>Non. La page est assemblée avec les blocs déjà présents sur le site, qui ont leurs couleurs, leurs polices et leur mise en page. L'IA n'a rien d'autre à sa disposition.</p>
         </details>
         <details>
-          <summary>Les pages sont-elles publiées automatiquement ?</summary>
-          <p>Non, jamais. Elles arrivent en brouillon et attendent une relecture humaine. Publier sans relire reviendrait à mettre en ligne du contenu qui ne tranche rien et ne se classe nulle part, c'est-à-dire exactement le défaut que ce travail cherche à éviter. Le traitement fait le travail ingrat, le jugement reste humain.</p>
+          <summary>Les pages sont-elles publiées automatiquement&nbsp;?</summary>
+          <p>Non, jamais. Elles arrivent en brouillon. Quelqu'un les relit, les corrige si besoin et les publie.</p>
         </details>
         <details>
-          <summary>Faut-il un modèle d'IA pour s'en servir ?</summary>
-          <p>Pas nécessairement. Le serveur expose des actions, il ne présuppose rien de ce qui les appelle. Un workflow d'automatisation, une interface interne ou un formulaire feraient l'affaire. Un modèle de langage est simplement le client le plus commode quand il s'agit de rédiger, mais l'architecture ne l'impose pas.</p>
+          <summary>Faut-il un modèle d'IA pour s'en servir&nbsp;?</summary>
+          <p>Pas nécessairement. Un formulaire, un outil interne ou une automatisation sans IA peuvent aussi créer des pages par ce serveur. L'IA est surtout utile pour rédiger le texte.</p>
         </details>
       </div>
       <div class="band" data-fond="v5" data-rv>
         <div>
-          <h2>Votre site est figé depuis sa mise en ligne</h2>
-          <p>Si les pages que vous vouliez ajouter attendent depuis des mois, le problème n'est
-          probablement pas votre motivation. On regarde ensemble ce qui bloque.</p>
+          <h2>Votre site n'a plus bougé depuis sa mise en ligne&nbsp;?</h2>
+          <p>Dites-moi quelles pages vous vouliez ajouter. On regarde ensemble comment les créer sans y passer vos soirées.</p>
         </div>
         <div class="cta-actions">
           <a href="../../contact/" class="btn btn-block">En parler</a>
-          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32&nbsp;477&nbsp;67&nbsp;29&nbsp;28</a>
         </div>
-        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
+        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt&nbsp;? Les questions à poser avant de signer</a></p>
       </div>
     </div>
   </section>

@@ -33,7 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31m">
+<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31n">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -128,7 +128,7 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Un agent IA peut-il remplir mon ERP à partir de documents ?",
+     "name": "Un agent IA peut-il remplir mon ERP à partir de documents ?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Oui, si l'ERP accepte qu'on y écrive, par une API ou un import. L'agent lit le document, retrouve le bon dossier, extrait les informations utiles et les encode. Ce qu'il ne peut pas trancher avec certitude est mis de côté pour un humain."
@@ -136,7 +136,7 @@
     },
     {
      "@type": "Question",
-     "name": "Faut-il un ERP particulier ?",
+     "name": "Faut-il un ERP particulier ?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Non. L'agent se branche sur n'importe quel outil qui expose une API, y compris un outil développé en interne. La logique est livrée en API, et votre intégrateur peut la brancher s'il gère déjà votre plateforme."
@@ -144,18 +144,18 @@
     },
     {
      "@type": "Question",
-     "name": "Que se passe-t-il quand un document est illisible ou ambigu ?",
+     "name": "Que se passe-t-il quand un document est illisible ou ambigu ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Il va dans une catégorie prévue pour le doute, par exemple « non classé », et une personne le traite. Un agent qui tranche à l'aveugle coûte plus cher qu'il ne rapporte."
+      "text": "Il va dans une catégorie prévue pour le doute, par exemple « non classé », et une personne le traite. Une donnée fausse dans l'ERP prend plus de temps à corriger qu'un document à encoder à la main."
      }
     },
     {
      "@type": "Question",
-     "name": "Combien coûte un agent d'extraction de documents ?",
+     "name": "Combien coûte un agent d'extraction de documents ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "À partir de 500 € HTVA pour un agent simple branché sur un outil existant. Le montant monte avec le nombre de types de documents et de systèmes à relier, et la consommation des modèles d'IA s'ajoute à l'usage."
+      "text": "À partir de 500 € HTVA pour un agent simple branché sur un outil existant. Le montant monte avec le nombre de types de documents et de systèmes à relier, et la consommation des modèles d'IA s'ajoute à l'usage."
      }
     }
    ]
@@ -285,41 +285,39 @@
       <div class="article" data-rv>
         <p class="cle bref"><b>En bref.</b> Un agent IA peut lire chaque document entrant, reconnaître son type, retrouver le bon dossier dans l'ERP, en extraire les informations utiles et les encoder directement, sans ressaisie. Les cas douteux sont mis de côté pour un humain. Chez un courtier en crédit, 100 à 200 documents par mois sont traités ainsi.</p>
 
-        <h2 id="s1">La ressaisie, un travail que personne ne voit</h2>
+        <h2 id="s1">Recopier un document dans l'ERP&nbsp;: où passe le temps</h2>
         <p>Ouvrir un document, chercher à quel dossier il appartient, recopier ce qu'il contient dans le bon écran,
         puis le renommer et le classer. Chaque étape prend peu de temps, mais elle revient pour chaque document, chaque
         jour, et chaque recopie est une occasion de se tromper.</p>
-        <p>C'est le type de tâche qui fait une bonne première automatisation : elle revient souvent, ses règles sont
+        <p>C'est le type de tâche qui fait une bonne première automatisation&nbsp;: elle revient souvent, ses règles sont
         connues, et les données dont elle a besoin sont déjà dans l'ERP. Voir
         <a class="lnk" href="../quelle-tache-automatiser-en-premier/">quelle tâche automatiser en premier</a>.</p>
 
-        <h2 id="s2">Les quatre étapes d'une extraction qui tient</h2>
+        <h2 id="s2">Les quatre étapes</h2>
         <h3>Lire le document</h3>
-        <p>L'OCR transforme un scan ou un PDF en texte exploitable. Le texte seul ne suffit pas encore : il faut
+        <p>L'OCR transforme un scan ou un PDF en texte exploitable. Le texte seul ne suffit pas encore&nbsp;: il faut
         savoir de quoi il s'agit.</p>
         <h3>Reconnaître son type</h3>
-        <p>Chaque type de document appelle des informations différentes et un traitement différent : l'agent
-        commence par savoir ce qu'il a sous les yeux.</p>
+        <p>On ne cherche pas les mêmes informations dans une facture et dans une carte d'identité. L'agent identifie donc d'abord le type de document.</p>
         <h3>Retrouver le bon dossier</h3>
-        <p>C'est l'étape qui décide de tout, et elle se fait en croisant le document avec l'ERP. Le nom qui figure sur
-        un document n'est pas toujours celui du client : un notaire ou un intervenant peut apparaître, et deux
-        co-emprunteurs partagent un même dossier. <b>La clé est dans vos données, pas dans le document.</b></p>
+        <p>C'est l'étape la plus délicate. L'agent compare le document avec les dossiers de l'ERP. Le nom qui figure sur
+        un document n'est pas toujours celui du client&nbsp;: un notaire ou un intervenant peut apparaître, et deux
+        co-emprunteurs partagent un même dossier. <b>C'est l'ERP qui permet de savoir qui est le client.</b></p>
         <h3>Extraire et encoder</h3>
         <p>Les informations utiles sont extraites puis écrites directement dans l'ERP, et le document est renommé
         selon votre nomenclature et rangé dans le bon dossier.</p>
 
         <h2 id="s3">Le cas d'un courtier en crédit</h2>
-        <p>Chez un courtier en crédit, 100 à 200 documents par mois suivent ce chemin : lus par OCR, reconnus,
+        <p>Chez un courtier en crédit, 100 à 200 documents par mois suivent ce chemin&nbsp;: lus par OCR, reconnus,
         croisés avec l'ERP pour retrouver le vrai demandeur, extraits vers l'ERP, renommés selon la nomenclature du
         cabinet et classés. Le tout tourne dans un workflow n8n. Les documents que l'agent ne peut pas trancher vont
-        dans une catégorie « non classé ». <a class="lnk" href="../classer-renommer-documents-ocr-ia/">Le classement
+        dans une catégorie «&nbsp;non classé&nbsp;». <a class="lnk" href="../classer-renommer-documents-ocr-ia/">Le classement
         et le renommage en détail</a>.</p>
 
-        <h2 id="s4">Ce qui la fait tenir en production</h2>
+        <h2 id="s4">Ce qu'il faut prévoir pour que ça marche au quotidien</h2>
         <ul>
-          <li><b>Une sortie pour le doute</b> : un document ambigu va vers un humain, jamais dans un dossier au hasard.</li>
-          <li><b>Des tests sur de vrais documents</b>, scans de travers et pièces incomplètes compris. Un jeu de test
-          trop propre ment : <a class="lnk" href="../pourquoi-une-automatisation-plante-en-production/">un cas réel</a>.</li>
+          <li><b></b>Une solution en cas de doute&nbsp;: un document ambigu va vers un humain, jamais dans un dossier au hasard.</li>
+          <li><b>Des tests sur de vrais documents</b>, scans de travers et pièces incomplètes compris. Des documents de test trop propres cachent les problèmes&nbsp;: <a class="lnk" href="../pourquoi-une-automatisation-plante-en-production/">un cas réel</a>.</li>
           <li><b>Une trace de chaque traitement</b> : ce qui est entré, ce qui a été écrit dans l'ERP, et quand.</li>
           <li><b>Des données qui restent en Europe</b> : modèles sur serveurs européens, sans conservation ni
           entraînement. Voir <a class="lnk" href="../ia-rgpd-ai-act-donnees-entreprise/">RGPD et AI Act</a>.</li>
@@ -327,8 +325,8 @@
 
         <h2 id="s5">Avec quel ERP&nbsp;?</h2>
         <p>N'importe lequel qui accepte qu'on y écrive, par une API ou un import, y compris un outil développé en
-        interne ou une <a class="lnk" href="../../saas-sur-mesure/">application métier sur mesure</a>. L'agent est livré en API : votre équipe ou votre intégrateur le branche. Un agent simple démarre à
-        500&nbsp;€ HTVA, la consommation des modèles d'IA s'ajoute à l'usage :
+        interne ou une <a class="lnk" href="../../saas-sur-mesure/">application métier sur mesure</a>. L'agent est livré en API&nbsp;: votre équipe ou votre intégrateur le branche. Un agent simple démarre à
+        500&nbsp;€ HTVA, la consommation des modèles d'IA s'ajoute à l'usage&nbsp;:
         <a class="lnk" href="../combien-coute-une-automatisation-ia/">le détail des prix</a>. L'offre complète est sur la page
         <a class="lnk" href="../../agents-metier/">agents IA pour PME</a>.</p>
         <aside class="auteur" aria-label="L'auteur">
@@ -345,20 +343,20 @@
       <h2 class="sec-head" id="s-faq" data-rv>Questions fréquentes</h2>
       <div class="faq">
         <details>
-          <summary>Un agent IA peut-il remplir mon ERP à partir de documents ?</summary>
+          <summary>Un agent IA peut-il remplir mon ERP à partir de documents&nbsp;?</summary>
           <p>Oui, si l'ERP accepte qu'on y écrive, par une API ou un import. L'agent lit le document, retrouve le bon dossier, extrait les informations utiles et les encode. Ce qu'il ne peut pas trancher avec certitude est mis de côté pour un humain.</p>
         </details>
         <details>
-          <summary>Faut-il un ERP particulier ?</summary>
+          <summary>Faut-il un ERP particulier&nbsp;?</summary>
           <p>Non. L'agent se branche sur n'importe quel outil qui expose une API, y compris un outil développé en interne. La logique est livrée en API, et votre intégrateur peut la brancher s'il gère déjà votre plateforme.</p>
         </details>
         <details>
-          <summary>Que se passe-t-il quand un document est illisible ou ambigu ?</summary>
-          <p>Il va dans une catégorie prévue pour le doute, par exemple « non classé », et une personne le traite. Un agent qui tranche à l'aveugle coûte plus cher qu'il ne rapporte.</p>
+          <summary>Que se passe-t-il quand un document est illisible ou ambigu&nbsp;?</summary>
+          <p>Il va dans une catégorie prévue pour le doute, par exemple «&nbsp;non classé&nbsp;», et une personne le traite. Une donnée fausse dans l'ERP prend plus de temps à corriger qu'un document à encoder à la main.</p>
         </details>
         <details>
-          <summary>Combien coûte un agent d'extraction de documents ?</summary>
-          <p>À partir de 500 € HTVA pour un agent simple branché sur un outil existant. Le montant monte avec le nombre de types de documents et de systèmes à relier, et la consommation des modèles d'IA s'ajoute à l'usage.</p>
+          <summary>Combien coûte un agent d'extraction de documents&nbsp;?</summary>
+          <p>À partir de 500&nbsp;€ HTVA pour un agent simple branché sur un outil existant. Le montant monte avec le nombre de types de documents et de systèmes à relier, et la consommation des modèles d'IA s'ajoute à l'usage.</p>
         </details>
       </div>
       <div class="band" data-fond="v5" data-rv>
@@ -368,9 +366,9 @@
         </div>
         <div class="cta-actions">
           <a href="../../contact/" class="btn btn-block">En parler</a>
-          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32&nbsp;477&nbsp;67&nbsp;29&nbsp;28</a>
         </div>
-        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt ? Les questions à poser avant de signer</a></p>
+        <p class="apres-cta"><a class="lnk" href="../../questions-a-poser/">Pas encore prêt&nbsp;? Les questions à poser avant de signer</a></p>
       </div>
     </div>
   </section>
