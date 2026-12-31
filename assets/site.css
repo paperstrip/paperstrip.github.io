@@ -1238,7 +1238,7 @@
   .h-tuile p{margin:0}
   .h-texte > p{max-width:38ch;font-size:18px;line-height:1.5}
   .h-texte > p + p{margin-top:28px}
-  .h-agents{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;align-items:center;color:var(--on-dark);padding-block:0;min-height:clamp(460px,40vw,600px)}
+  .h-agents{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;align-items:center;color:var(--on-dark);padding-block:0;min-height:clamp(570px,40vw,600px)}
   .h-agents h3{color:var(--on-dark)}
   .h-agents .h-texte > p{color:var(--on-dark-88)}
   .h-scene{position:relative;align-self:stretch}
@@ -1303,7 +1303,7 @@
     .h-scene{padding-bottom:28px}
     .h-papier{position:static;width:auto;max-width:460px;padding-bottom:44px}
     .h-range{position:relative;right:auto;bottom:auto;width:auto;max-width:360px;margin:-24px 0 0 auto}
-    .h-tuile{min-height:0}
+    .h-tuile,.h-agents{min-height:0}
     .h-liens a{grid-template-columns:minmax(0,1fr) auto}.h-liens span{grid-row:2}
   }
   @media(max-width:600px){.h-points > div{grid-template-columns:minmax(0,1fr)}.h-tri{margin-top:0}}
