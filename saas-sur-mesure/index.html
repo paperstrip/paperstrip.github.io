@@ -33,7 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-31l">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-31m">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -128,7 +128,7 @@
      "name": "Le « vibe coding », c'est sérieux pour un outil de production ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Pour construire, oui : la vitesse de production est réelle et il n'y a aucune raison de s'en priver. Pour livrer, non, pas seul. Un modèle produit du code plausible, ce qui n'est pas la même chose que du code juste. La valeur s'est déplacée de la frappe vers la spécification, la relecture et le test. C'est là que passe l'essentiel de mon temps."
+      "text": "Pour écrire du code vite, oui. Pour un outil dont votre entreprise dépend, pas sans vérification. Je passe donc l'essentiel de mon temps à définir ce que le logiciel doit faire, à relire le code et à le tester."
      }
     },
     {
@@ -136,7 +136,7 @@
      "name": "Quand un outil sur mesure a-t-il du sens face à un logiciel du marché ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Quand votre processus est votre avantage concurrentiel et qu'aucun produit du marché ne le suit sans contorsions. Quand vous payez des licences pour trois pour cent des fonctions. Ou quand l'outil existant impose une double saisie quotidienne. Si un logiciel standard fait le travail, je vous le dis : c'est moins cher pour vous et plus honnête pour moi."
+      "text": "Quand aucun logiciel ne suit votre façon de travailler, quand vous payez une licence pour n'utiliser que quelques fonctions, ou quand vous devez encoder les mêmes données deux fois. Si un logiciel du marché suffit, je vous le dis : ce sera moins cher."
      }
     },
     {
@@ -152,7 +152,7 @@
      "name": "Combien de temps avant une première version utilisable ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Quelques semaines pour un périmètre volontairement étroit, mis en production et jugé en conditions réelles. On n'élargit qu'ensuite, et seulement sur ce qui a fait ses preuves."
+      "text": "Quelques semaines, si on se limite à l'essentiel. Votre équipe l'utilise, puis on ajoute le reste."
      }
     },
     {
@@ -168,7 +168,7 @@
      "name": "Pouvez-vous développer un ERP sur mesure ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Rarement en entier, et c'est volontaire : un ERP complet se remplace mal et coûte cher à maintenir. Le plus souvent, l'ERP du marché reste en place et l'outil sur mesure couvre ce qu'il fait mal, en se branchant dessus. Si votre processus ne rentre vraiment dans aucun produit existant, ça se décide au cadrage, chiffres à l'appui."
+      "text": "Rarement en entier, parce qu'un ERP complet coûte cher à développer et à maintenir. Le plus souvent, vous gardez votre ERP et je développe à côté l'outil qui fait ce qu'il fait mal."
      }
     },
     {
@@ -296,43 +296,51 @@
           <li><span aria-current="page">Logiciel métier sur mesure</span></li>
         </ol>
       </nav>
-      <h1 id="h1" data-rv>Application et logiciel métier sur mesure&nbsp;: construits vite, <em>pas jetables</em> pour autant.</h1>
-      <p class="lead" data-rv>Une application ou un outil métier taillé sur votre processus, livré en semaines plutôt qu'en
-      trimestres, développé en Belgique pour les entreprises de Bruxelles et de Wallonie. La vitesse vient de l'IA. Le fait que ça tienne encore dans deux ans vient d'ailleurs.</p>
+      <div class="hero-tete">
+        <div class="hero-titre">
+      <h1 id="h1" data-rv>Application et logiciel métier sur mesure&nbsp;: fait pour votre <em>façon de travailler</em>.</h1>
+        </div>
+        <div class="hero-cote">
+      <p class="lead" data-rv>Votre équipe jongle entre un tableur et trois logiciels ? Je développe l'outil qui vous manque, connecté à ceux que vous avez déjà. Première version en quelques semaines, pour les entreprises de Bruxelles et de Wallonie.</p>
       <p data-rv>
         <a href="../contact/" class="btn btn-block">Décrire votre besoin</a>
       </p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section aria-labelledby="s1">
     <div class="wrap">
-      <h2 class="sec-head" id="s1" data-rv>Ce que l'IA accélère, et ce qu'elle ne fait pas à votre place</h2>
-      <p class="lead" data-rv>Le gain de vitesse est réel et je ne vais pas prétendre le contraire. Simplement, il porte
-      sur l'écriture du code, qui n'a jamais été la partie difficile du métier.</p>
-      <p data-rv>La partie difficile, ce sont les cas limites :
+      <div class="intro">
+        <h2 class="sec-head" id="s1" data-rv>L'IA écrit le code plus vite, mais il faut le vérifier</h2>
+        <div class="intro-texte">
+          <p class="lead" data-rv>Grâce à l'IA, un logiciel coûte moins cher à développer qu'avant. Mais le code qu'elle produit doit être relu, testé et corrigé.</p>
+      <p data-rv>Un exemple :
       <a class="lnk" href="../articles/pourquoi-une-automatisation-plante-en-production/">un cas réel
       où la démonstration marchait et la production non</a>.</p>
+        </div>
+      </div>
 
       <div class="versus">
         <div class="v-then" data-rv>
-          <h3>Ce qu'un modèle produit tout seul</h3>
+          <h3>Ce que l'IA fait mal toute seule</h3>
           <ul>
-            <li>Du code plausible, qui compile et qui démontre bien</li>
-            <li>Le chemin nominal : celui où l'utilisateur fait exactement ce qui était prévu</li>
-            <li>Un modèle de données calqué sur l'écran plutôt que sur le métier</li>
-            <li>Des dépendances ajoutées sans arbitrage, parfois abandonnées depuis des années</li>
-            <li>Une gestion d'erreur décorative : ça affiche un message, ça ne rattrape rien</li>
+            <li>Un programme qui marche pendant la démonstration, puis plante</li>
+            <li>Rien de prévu si l'utilisateur se trompe</li>
+            <li>Des données mal rangées, difficiles à faire évoluer</li>
+            <li>Des composants anciens que plus personne ne met à jour</li>
+            <li>Un message d'erreur, mais aucune solution</li>
           </ul>
         </div>
         <div class="v-now" data-rv>
-          <h3>Ce qui est ajouté par-dessus</h3>
+          <h3>Ce qui est ajouté</h3>
           <ul>
-            <li>Un périmètre coupé net, décidé avant d'écrire la première ligne</li>
-            <li>Les cas limites : la panne, le doublon, la reprise après incident</li>
-            <li>Un modèle de données qui survit au prochain changement d'écran</li>
-            <li>Des tests là où une erreur coûte de l'argent, pas partout par principe</li>
-            <li>Un hébergement décidé avec vous, sur mes serveurs en Belgique si besoin</li>
+            <li>Une liste claire de ce que fait la première version</li>
+            <li>Une solution pour les pannes, les doublons et les erreurs de saisie</li>
+            <li>Des données bien organisées, pour pouvoir ajouter des fonctions</li>
+            <li>Des tests, d'abord là où une erreur vous coûterait de l'argent</li>
+            <li>Un hébergement choisi avec vous, en Belgique si vous le souhaitez</li>
           </ul>
         </div>
       </div>
@@ -341,42 +349,39 @@
 
   <section class="sec-soft" aria-labelledby="s2">
     <div class="wrap">
-      <h2 class="sec-head" id="s2" data-rv>Applications et outils métier sur mesure&nbsp;: ce qui se construit</h2>
-      <p class="lead" data-rv>Rarement un produit à vendre. Le plus souvent l'outil qui manque entre deux logiciels
-      que vous avez déjà. Pour savoir si le sur mesure se justifie chez vous :
+      <div class="intro">
+        <h2 class="sec-head" id="s2" data-rv>Applications et outils métier sur mesure : quelques exemples</h2>
+        <div class="intro-texte">
+          <p class="lead" data-rv>Le plus souvent, il s'agit de l'outil qui manque entre deux logiciels que vous avez déjà. Pour savoir si vous en avez besoin :
       <a class="lnk" href="../articles/logiciel-metier-sur-mesure-ou-logiciel-du-marche/">sur mesure ou
       logiciel du marché, comment choisir</a>.</p>
+        </div>
+      </div>
 
       <div class="g3">
         <article class="card on-soft" data-rv>
           <h3>Portails clients et espaces pro</h3>
-          <p>Commandes, tarifs négociés, documents, suivi. Branchés sur votre gestion plutôt que sur un tableur
-          recopié chaque lundi matin.</p>
+          <p>Vos clients se connectent pour voir leurs tarifs, passer commande et retrouver leurs factures. Tout vient de votre logiciel de gestion.</p>
         </article>
         <article class="card on-soft" data-rv>
           <h3>Outils internes de traitement</h3>
-          <p>Une file de dossiers à qualifier, une validation à plusieurs mains, un export à produire tous les mois.
-          Ce qui vit aujourd'hui dans un tableur partagé que personne n'ose casser.</p>
+          <p>Des dossiers à traiter, à faire valider par plusieurs personnes ou à exporter chaque mois. Aujourd'hui, c'est souvent un tableur partagé que personne n'ose modifier.</p>
         </article>
         <article class="card on-soft" data-rv>
           <h3>Passerelles et synchronisations</h3>
-          <p>Entre boutique, gestion et logistique. Une architecture qui encaisse les pannes au lieu de les propager,
-          et qui sait rejouer ce qui a échoué.</p>
+          <p>Votre boutique, votre gestion et votre logistique s'échangent les données automatiquement. Après une panne, ce qui n'est pas passé est renvoyé.</p>
         </article>
         <article class="card on-soft" data-rv>
           <h3>Tableaux de bord opérationnels</h3>
-          <p>Les trois chiffres qui déclenchent une décision, à jour, au même endroit. Pas un mur de compteurs qu'on
-          cesse d'ouvrir après quinze jours.</p>
+          <p>Les quelques chiffres dont vous avez besoin pour décider, à jour, sur un seul écran.</p>
         </article>
         <article class="card on-soft" data-rv>
           <h3>Agents branchés sur vos données</h3>
-          <p>Le prolongement naturel de mon travail principal : une intelligence qui lit, qualifie et propose, avec un
-          humain qui tranche là où le jugement engage l'entreprise.</p>
+          <p>L'IA lit vos documents ou vos demandes et propose quoi en faire. Une personne valide les décisions importantes.</p>
         </article>
         <article class="card on-soft" data-rv>
-          <h3>Reprise d'un existant fragile</h3>
-          <p>Un outil interne construit vite, devenu critique, auquel votre équipe préfère ne plus toucher. Documenter, tester,
-          stabiliser. Souvent avant même d'envisager d'ajouter quoi que ce soit.</p>
+          <h3>Reprise d'un ancien outil</h3>
+          <p>Vous dépendez d'un vieil outil que personne n'ose plus modifier. Je le documente, je le teste et je corrige ce qui est fragile, avant d'ajouter quoi que ce soit.</p>
         </article>
       </div>
       <p class="mention" data-rv>Pour un logiciel ou un outil métier sur mesure près de chez vous :
@@ -389,45 +394,49 @@
 
   <section aria-labelledby="s-real">
     <div class="wrap">
-      <h2 class="sec-head" id="s-real" data-rv>À quoi ressemble un logiciel métier, en images</h2>
-      <p class="lead" data-rv>Deux exemples parmi d'autres : l'un pilote des ventes, l'autre surveille un serveur. Le principe est le même : l'IA lit,
-      explique et prépare, dans un cadre fixé à l'avance.</p>
+      <div class="intro">
+        <h2 class="sec-head" id="s-real" data-rv>Deux exemples de logiciels métier</h2>
+        <div class="intro-texte">
+          <p class="lead" data-rv>L'un sert à suivre des ventes, l'autre à surveiller un serveur. Les données affichées sont fictives.</p>
+        </div>
+      </div>
 
-      <figure class="capture" data-rv>
+      <article class="exemple" data-rv>
+        <figure class="capture">
         <picture>
           <source media="(max-width:600px)" srcset="../assets/img/cocoon-accueil-mobile.webp" width="532" height="966">
-          <img src="../assets/img/cocoon-accueil.webp" srcset="../assets/img/cocoon-accueil-800.webp 800w, ../assets/img/cocoon-accueil-1200.webp 1200w, ../assets/img/cocoon-accueil.webp 2000w" sizes="(max-width:1360px) 92vw, 1274px" width="2000" height="1250" loading="lazy" decoding="async" alt="Vos chiffres deviennent des actions : l'accueil de Cocoon sur ordinateur et sur téléphone, avec l'objectif du mois, les ventes et la newsletter à valider.">
+          <img src="../assets/img/cocoon-accueil.webp" srcset="../assets/img/cocoon-accueil-800.webp 800w, ../assets/img/cocoon-accueil-1200.webp 1200w, ../assets/img/cocoon-accueil.webp 2000w" sizes="(max-width:900px) 92vw, 760px" width="2000" height="1250" loading="lazy" decoding="async" alt="Vos chiffres deviennent des actions : l'accueil de Cocoon sur ordinateur et sur téléphone, avec l'objectif du mois, les ventes et la newsletter à valider.">
         </picture>
         <figcaption>L'accueil de Cocoon, avec des données de démonstration.</figcaption>
       </figure>
+        <div class="exemple-texte">
+          <span class="lbl-cas">Pilotage commercial</span>
+          <h3>Cocoon, pour suivre les ventes d'un commerce</h3>
+          <p>Ventes, prévisions, newsletters et publicités sur un seul écran, aux couleurs de l'entreprise.
+          L'assistant explique ce qui change et prépare les actions à mener. Une personne valide avant chaque envoi
+          ou dépense.</p>
+          <p class="fait">Plateforme développée en collaboration avec Wecocoon.</p>
+          <p><a class="lnk" href="../pilotage-donnees/">Voir le pilotage par les données</a></p>
+        </div>
+      </article>
 
-      <figure class="capture" data-rv>
+      <article class="exemple exemple--inverse" data-rv>
+        <figure class="capture">
         <picture>
           <source media="(max-width:600px)" srcset="../assets/img/cybercocoon-dome-mobile.webp" width="589" height="368">
-          <img src="../assets/img/cybercocoon-carte.webp" srcset="../assets/img/cybercocoon-carte-800.webp 800w, ../assets/img/cybercocoon-carte-1200.webp 1200w, ../assets/img/cybercocoon-carte.webp 2000w" sizes="(max-width:1360px) 92vw, 1274px" width="2000" height="1125" loading="lazy" decoding="async" alt="Chaque attaque a une origine : le globe de CyberCocoon relie le serveur aux pays d'où partent les attaques, avec le classement des pays.">
+          <img src="../assets/img/cybercocoon-carte.webp" srcset="../assets/img/cybercocoon-carte-800.webp 800w, ../assets/img/cybercocoon-carte-1200.webp 1200w, ../assets/img/cybercocoon-carte.webp 2000w" sizes="(max-width:900px) 92vw, 760px" width="2000" height="1125" loading="lazy" decoding="async" alt="Chaque attaque a une origine : le globe de CyberCocoon relie le serveur aux pays d'où partent les attaques, avec le classement des pays.">
         </picture>
         <figcaption>CyberCocoon, avec des données de démonstration.</figcaption>
       </figure>
-
-      <div class="g2 cas">
-        <article class="card" data-rv>
-          <span class="lbl-cas">Pilotage commercial</span>
-          <h3>Cocoon, le pilotage des commerces et de leurs équipes</h3>
-          <p>Ventes, prévisions, newsletters, publicités et référencement réunis dans un seul écran, aux couleurs de
-          chaque entreprise. L'assistant IA surveille les chiffres, explique ce qui change et prépare les actions à
-          mener. Une personne valide toujours avant un envoi ou une dépense.</p>
-          <p class="fait">Plateforme développée en collaboration avec Wecocoon.</p>
-          <p><a class="lnk" href="../pilotage-donnees/">Voir le pilotage par les données</a></p>
-        </article>
-        <article class="card" data-rv>
+        <div class="exemple-texte">
           <span class="lbl-cas">Hébergement web</span>
-          <h3>CyberCocoon, la surveillance d'un serveur d'hébergement</h3>
-          <p>L'application lit les journaux du serveur en continu, reconnaît les attaques et bloque les adresses en
-          cause. Chaque règle est testée, puis contrôlée sur les sites hébergés : si l'un d'eux se dégrade, elle est
-          retirée automatiquement. Un agent IA prend les cas ambigus. Ses actions sont limitées à une liste fermée, journalisées et
-          réversibles, et il rédige une note lisible sans être technicien.</p>
-        </article>
-      </div>
+          <h3>CyberCocoon, pour surveiller un serveur</h3>
+          <p>L'application lit les journaux du serveur, reconnaît les attaques et bloque les adresses en cause. Si un
+          blocage gêne l'un des sites hébergés, il est retiré automatiquement.</p>
+          <p>Un agent IA traite les cas douteux, avec une liste d'actions limitée. Tout est enregistré et peut être
+          annulé, et il explique ce qui s'est passé avec des mots simples.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -437,20 +446,18 @@
       <ol class="g3">
         <li class="card on-soft" data-rv>
           <p class="n" aria-hidden="true">1</p>
-          <h3>On coupe le périmètre</h3>
-          <p>Une séance de cadrage pour isoler ce qui fait mal, et surtout pour décider ensemble de tout ce qu'on ne fera
-          pas dans la première version. C'est la conversation qui économise le plus d'argent.</p>
+          <h3>On choisit par quoi commencer</h3>
+          <p>Vous m'expliquez ce qui vous prend du temps. On décide ensemble ce que fera la première version, et ce qui attendra.</p>
         </li>
         <li class="card on-soft" data-rv>
           <p class="n" aria-hidden="true">2</p>
           <h3>Une version utilisable, vite</h3>
-          <p>Quelques semaines, mise en production, utilisée pour de vrai par les gens concernés. On juge sur pièce
-          avant d'engager la suite.</p>
+          <p>Après quelques semaines, votre équipe l'utilise vraiment et vous dit ce qui va et ce qui ne va pas.</p>
         </li>
         <li class="card on-soft" data-rv>
           <p class="n" aria-hidden="true">3</p>
-          <h3>On durcit, puis on étend</h3>
-          <p>Ce qui sert se consolide et se documente. Ce qui ne sert pas disparaît.</p>
+          <h3>On améliore et on complète</h3>
+          <p>On corrige, on ajoute les fonctions utiles et on retire celles dont personne ne se sert.</p>
         </li>
       </ol>
     </div>
@@ -462,11 +469,11 @@
       <div class="faq">
         <details>
           <summary>Le « vibe coding », c'est sérieux pour un outil de production ?</summary>
-          <p>Pour construire, oui : la vitesse de production est réelle et il n'y a aucune raison de s'en priver. Pour livrer, non, pas seul. Un modèle produit du code plausible, ce qui n'est pas la même chose que du code juste. La valeur s'est déplacée de la frappe vers la spécification, la relecture et le test. C'est là que passe l'essentiel de mon temps.</p>
+          <p>Pour écrire du code vite, oui. Pour un outil dont votre entreprise dépend, pas sans vérification. Je passe donc l'essentiel de mon temps à définir ce que le logiciel doit faire, à relire le code et à le tester.</p>
         </details>
         <details>
           <summary>Quand un outil sur mesure a-t-il du sens face à un logiciel du marché ?</summary>
-          <p>Quand votre processus est votre avantage concurrentiel et qu'aucun produit du marché ne le suit sans contorsions. Quand vous payez des licences pour trois pour cent des fonctions. Ou quand l'outil existant impose une double saisie quotidienne. Si un logiciel standard fait le travail, je vous le dis : c'est moins cher pour vous et plus honnête pour moi.</p>
+          <p>Quand aucun logiciel ne suit votre façon de travailler, quand vous payez une licence pour n'utiliser que quelques fonctions, ou quand vous devez encoder les mêmes données deux fois. Si un logiciel du marché suffit, je vous le dis : ce sera moins cher.</p>
         </details>
         <details>
           <summary>Combien coûte un logiciel métier sur mesure ?</summary>
@@ -474,7 +481,7 @@
         </details>
         <details>
           <summary>Combien de temps avant une première version utilisable ?</summary>
-          <p>Quelques semaines pour un périmètre volontairement étroit, mis en production et jugé en conditions réelles. On n'élargit qu'ensuite, et seulement sur ce qui a fait ses preuves.</p>
+          <p>Quelques semaines, si on se limite à l'essentiel. Votre équipe l'utilise, puis on ajoute le reste.</p>
         </details>
         <details>
           <summary>Intervenez-vous à Liège, Namur ou Charleroi ?</summary>
@@ -482,7 +489,7 @@
         </details>
         <details>
           <summary>Pouvez-vous développer un ERP sur mesure ?</summary>
-          <p>Rarement en entier, et c'est volontaire : un ERP complet se remplace mal et coûte cher à maintenir. Le plus souvent, l'ERP du marché reste en place et l'outil sur mesure couvre ce qu'il fait mal, en se branchant dessus. Si votre processus ne rentre vraiment dans aucun produit existant, ça se décide au cadrage, chiffres à l'appui.</p>
+          <p>Rarement en entier, parce qu'un ERP complet coûte cher à développer et à maintenir. Le plus souvent, vous gardez votre ERP et je développe à côté l'outil qui fait ce qu'il fait mal.</p>
         </details>
         <details>
           <summary>Où tournent l'application et les données ?</summary>
@@ -495,9 +502,8 @@
       </div>
       <div class="band" data-fond="v5" data-rv>
         <div>
-          <h2>Décrivez le processus qui coince</h2>
-          <p>Dites-moi lequel : je vous dis si un logiciel sur mesure se justifie, ou si un produit du marché fait
-          l'affaire pour beaucoup moins cher.</p>
+          <h2>Quel outil vous manque&nbsp;?</h2>
+          <p>Expliquez-moi ce qui vous fait perdre du temps. Je vous dis s'il faut un logiciel sur mesure ou si un produit du marché suffit.</p>
         </div>
         <div class="cta-actions">
           <a href="../contact/" class="btn btn-block">Décrire votre cas</a>

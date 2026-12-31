@@ -39,7 +39,9 @@ function lum(c){const [r,g,b]=c.slice(0,3).map(v=>{v/=255;return v<=0.03928?v/12
     await p.goto(BASE+path,{waitUntil:'load'});
     await p.waitForTimeout(500);
     const {rows,accent}=await p.evaluate(()=>{
-      function fond(el){let e=el;while(e){const c=getComputedStyle(e).backgroundColor;
+      function fond(el){let e=el;while(e){
+        /* le violet de l'accueil est un panneau voisin du texte, pas son parent */
+        const c=getComputedStyle(e.querySelector(':scope > .hero-fond')||e).backgroundColor;
         const m=c.match(/[\d.]+/g); if(m&&(m.length<4||parseFloat(m[3])>0.5))return c; e=e.parentElement;}
         return 'rgb(255,255,255)';}
       /* Un element dans un conteneur fixe flotte au-dessus d'un fond qu'on ne
