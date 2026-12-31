@@ -1180,10 +1180,8 @@
   .accueil .mani--portrait{min-height:clamp(420px,38vw,600px)}
   .accueil .mani--portrait blockquote{max-width:58%;padding-right:0}
   .portrait{position:relative;isolation:isolate;overflow:hidden;max-width:420px;border-radius:var(--r);margin:28px 0 0;background-color:var(--ink)}
-  /* de face, la moitie du visage est dans l'ombre : on garde le fond sombre
-     de la photo et on n'ajoute que la teinte */
-  .portrait img{display:block;width:100%;height:auto;mix-blend-mode:normal;filter:grayscale(1) brightness(1.15) sepia(.7) hue-rotate(212deg) saturate(1.3)}
-  .portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,#3B3360,#1E1A33 70%);mix-blend-mode:screen;opacity:.6}
+  /* de face : noir et blanc simple, sans teinte ni fusion */
+  .portrait img{display:block;width:100%;height:auto;mix-blend-mode:normal;filter:grayscale(1) contrast(1.05) brightness(1.1)}
   @media(max-width:767px){
     .accueil .mani--portrait{display:block}
     .mani--portrait::after{background:linear-gradient(rgb(23 22 28 / .62) 45%,rgb(23 22 28 / .1) 90%)}
