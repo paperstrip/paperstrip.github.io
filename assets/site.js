@@ -51,25 +51,27 @@
   /* ---------- IMAGE PLEIN ÉCRAN ----------
      L'image défile normalement. Une fois au centre de la fenêtre, elle se
      fige et zoome depuis son centre jusqu'à remplir tout l'écran, puis la
-     page continue. Sans script ou en mouvement réduit,
-     elle reste simplement en place. */
+     page continue. Sur téléphone (l'image montre déjà un
+     téléphone), sans script ou en mouvement réduit, elle reste en place. */
   (function(){
     var bloc = document.querySelector('.plein');
     if(!bloc || reduce) return;
     var hero = bloc.parentNode, cadre = bloc.querySelector('.plein-cadre'), entete = document.getElementById('siteHeader');
-    var sommet = 0, course = 0, scene = 0, vue = 0, echelle = 1, carte = 0, etroit = false, largeur = 0, attente = false;
-    bloc.classList.add('anime');
+    var sommet = 0, course = 0, scene = 0, vue = 0, echelle = 1, carte = 0, largeur = 0, attente = false;
     function px(nom, v){ hero.style.setProperty(nom, v + 'px'); }
     function mesure(){
       var l = document.documentElement.clientWidth, h = window.innerHeight;
-      /* la barre d'adresse du téléphone change la hauteur, pas la largeur */
-      if(l === largeur && (l <= 600 || h === vue)) return;
-      largeur = l; vue = h; etroit = window.innerWidth <= 600;
-      /* sur téléphone, on prévoit la barre d'adresse repliée */
-      var plein = etroit ? Math.max(h, document.documentElement.clientHeight) + 60 : h;
-      var dessin = l * (etroit ? 966 / 532 : .625);
-      carte = l * (etroit ? 700 / 532 : 1 / 2.37);
-      scene = Math.round(Math.max(plein, dessin));
+      if(l === largeur && h === vue) return;
+      largeur = l; vue = h;
+      var actif = window.innerWidth > 600;
+      bloc.classList.toggle('anime', actif);
+      if(!actif){
+        hero.removeAttribute('style'); cadre.removeAttribute('style'); entete.classList.remove('est-rangee');
+        return;
+      }
+      var dessin = l * .625;
+      carte = l / 2.37;
+      scene = Math.round(Math.max(h, dessin));
       course = Math.round(h * .8);
       echelle = document.querySelector('.hero-tete').offsetWidth / l;
       /* la scène commence plus haut que l'image visible, qui y est centrée */
@@ -84,6 +86,7 @@
     }
     function place(){
       attente = false;
+      if(!bloc.classList.contains('anime')) return;
       var y = window.scrollY - sommet;
       /* l'image reste un instant en plein écran avant de repartir */
       var p = Math.min(1, Math.max(0, y / (course * .8)));
@@ -92,8 +95,8 @@
       var haut = Math.max(0, (vue - visible * s) / 2);
       if(p === 1){ cadre.style.transform = 'none'; cadre.style.clipPath = 'none'; }
       else {
-        cadre.style.transform = 'translateY(' + (haut - (etroit ? 0 : c * s)) + 'px) scale(' + s + ')';
-        cadre.style.clipPath = 'inset(' + (etroit ? '0 0 ' + c + 'px 0' : c + 'px 0 0 0') + ' round ' + 14 * (1 - p) / s + 'px)';
+        cadre.style.transform = 'translateY(' + (haut - c * s) + 'px) scale(' + s + ')';
+        cadre.style.clipPath = 'inset(' + c + 'px 0 0 0' + ' round ' + 14 * (1 - p) / s + 'px)';
       }
       cadre.style.setProperty('--fin', Math.max(0, (p - .72) / .28));
       entete.classList.toggle('est-rangee', y > course * .05 && y < course + scene - vue * .35);

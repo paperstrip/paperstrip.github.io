@@ -1870,8 +1870,6 @@
   #siteHeader.est-rangee:not(:focus-within){translate:0 -110%}
   @media(max-width:600px){
     .plein-image{aspect-ratio:532/700;object-position:50% 0}
-    .plein.anime .plein-image{height:100%}
-    .plein.anime :is(.plein-ciel,.plein-titre){display:none}
   }
   /* feuilles : titre, texte et preuve forment un seul groupe */
   .feuille-texte{justify-content:center}
