@@ -51,8 +51,8 @@
   /* ---------- IMAGE PLEIN ÉCRAN ----------
      L'image défile normalement. Une fois au centre de la fenêtre, elle se
      fige : un masque s'ouvre depuis son centre jusqu'aux bords de l'écran
-     pendant qu'elle dézoome sur place, puis la page continue. Sur téléphone, elle grandit avec le défilement jusqu'à
-     toucher les deux bords. Sans script ou en mouvement réduit, elle reste
+     pendant qu'elle dézoome sur place, puis la page continue. Sur
+     téléphone, sans script ou en mouvement réduit, elle reste simplement
      en place. */
   (function(){
     var bloc = document.querySelector('.plein');
@@ -68,9 +68,6 @@
       bloc.classList.toggle('anime', actif);
       if(!actif){
         hero.removeAttribute('style'); cadre.removeAttribute('style'); image.removeAttribute('style'); entete.classList.remove('est-rangee');
-        sommet = bloc.getBoundingClientRect().top + window.scrollY;
-        echelle = l / cadre.offsetWidth;
-        place();
         return;
       }
       /* la fenêtre du masque au départ : la largeur du texte, au centre */
@@ -86,13 +83,7 @@
     }
     function place(){
       attente = false;
-      if(!bloc.classList.contains('anime')){
-        var q = Math.min(1, Math.max(0, window.scrollY / Math.max(1, sommet - vue * .1)));
-        q = q * q * (3 - 2 * q);
-        cadre.style.transform = 'scale(' + (.8 + (echelle - .8) * q) + ')';
-        cadre.style.borderRadius = 22 * (1 - q) + 'px';
-        return;
-      }
+      if(!bloc.classList.contains('anime')) return;
       var y = window.scrollY - sommet;
       /* l'image reste un instant en plein écran avant de repartir */
       var p = Math.min(1, Math.max(0, y / (course * .8)));

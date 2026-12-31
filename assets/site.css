@@ -1864,8 +1864,6 @@
   #siteHeader.est-rangee:not(:focus-within){translate:0 -110%}
   @media(max-width:600px){
     .plein-image{aspect-ratio:532/700;object-position:50% 0;transform:none}
-    .plein{margin-top:64px}
-    .plein-cadre{transform-origin:50% 100%}
   }
   /* feuilles : titre, texte et preuve forment un seul groupe */
   .feuille-texte{justify-content:center}
