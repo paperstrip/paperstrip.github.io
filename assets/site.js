@@ -48,6 +48,57 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  /* ---------- IMAGE PLEIN ÉCRAN ----------
+     L'écran du produit part de sa place sous le texte et grandit jusqu'à
+     remplir la fenêtre. La suite de la page passe ensuite par-dessus.
+     Sans script ou en mouvement réduit, l'image reste simplement en place. */
+  (function(){
+    var bloc = document.querySelector('.plein');
+    if(!bloc || reduce) return;
+    var cadre = bloc.querySelector('.plein-cadre'), img = bloc.querySelector('img');
+    var depart = 0, H = 0, cache = 0, echelle = 1, attente = false, largeur = 0;
+    bloc.classList.add('anime');
+    function mesure(){
+      /* sur téléphone, la barre d'adresse change la hauteur sans changer la
+         largeur : on garde alors la première mesure pour éviter les sauts */
+      if(largeur === window.innerWidth && Math.abs(window.innerHeight - H) < 130 && H) return;
+      largeur = window.innerWidth; H = window.innerHeight;
+      document.documentElement.style.setProperty('--vh', H / 100 + 'px');
+      var m = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')) || 0;
+      var ref = document.querySelector('.hero-tete').getBoundingClientRect();
+      m = Math.max(ref.left, 12) || m;
+      echelle = (document.documentElement.clientWidth - 2 * m) / document.documentElement.clientWidth;
+      var barre = document.getElementById('siteHeader').offsetHeight;
+      cadre.style.setProperty('--barre', barre + 'px');
+      bloc.classList.remove('entiere');
+      cache = barre;
+      if(largeur > 600){
+        /* hauteur du titre contenu dans l'image, masqué au départ */
+        var W = document.documentElement.clientWidth, h = W * .625, reste = H - barre;
+        bloc.classList.toggle('entiere', h <= reste);
+        cache = barre + .345 * h + (h <= reste ? reste - h : 0);
+      }
+      depart = bloc.getBoundingClientRect().top + window.scrollY;
+      place();
+    }
+    function place(){
+      attente = false;
+      var p = Math.min(1, Math.max(0, window.scrollY / (depart + H * .22)));
+      p = p * p * (3 - 2 * p);
+      var s = echelle + (1 - echelle) * p, c = cache * (1 - p);
+      if(p === 1){ cadre.style.transform = 'none'; cadre.style.clipPath = 'none'; }
+      else {
+        cadre.style.transform = 'translateY(' + (-c * s) + 'px) scale(' + s + ')';
+        cadre.style.clipPath = 'inset(' + c + 'px 0 0 0 round ' + 22 * (1 - p) + 'px)';
+      }
+      cadre.style.setProperty('--fin', Math.max(0, (p - .85) / .15));
+    }
+    mesure();
+    window.addEventListener('scroll', function(){ if(!attente){ attente = true; requestAnimationFrame(place); } }, {passive:true});
+    window.addEventListener('resize', mesure);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ H = 0; mesure(); });
+  })();
+
   /* ---------- CHEMIN DES ÉTAPES ----------
      Une ligne passe par les numéros. Sa partie pleine suit le défilement.
      Mouvement réduit : la ligne est entière dès le départ. */
@@ -56,6 +107,7 @@
     var fond = document.createElementNS(ns, 'path'), plein = document.createElementNS(ns, 'path');
     svg.setAttribute('class', 'chemin-trace'); svg.setAttribute('aria-hidden', 'true');
     svg.appendChild(fond); svg.appendChild(plein); ol.insertBefore(svg, ol.firstChild);
+    if(!reduce) ol.classList.add('chemin--anime');
     var etapes = Array.prototype.slice.call(ol.querySelectorAll('.etape'));
     var points = [], long = 0, attente = false;
     function trace(){
@@ -84,7 +136,10 @@
         for(i = 0; i < 14; i++){ m = (bas + haut) / 2; if(plein.getPointAtLength(m).y < y) bas = m; else haut = m; }
       }
       plein.style.strokeDashoffset = long - haut;
-      etapes.forEach(function(e, n){ e.classList.toggle('est-passee', y >= points[n].y); });
+      etapes.forEach(function(e, n){
+        e.classList.toggle('est-passee', y >= points[n].y);
+        if(y + window.innerHeight * .24 >= points[n].y) e.classList.add('est-vue');
+      });
     }
     trace();
     window.addEventListener('scroll', function(){ if(!attente){ attente = true; requestAnimationFrame(avance); } }, {passive:true});
