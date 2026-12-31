@@ -1170,6 +1170,59 @@
   }
   .bloc-corps > .faq{margin-top:0}
   .bloc--faq + .band{margin-top:clamp(56px,6.4vw,96px)}
+  /* portrait : en mode ecran, le noir de la photo laisse passer le degrade.
+     La photo n'a donc aucun bord visible. */
+  .mani--portrait{isolation:isolate}
+  .mani--portrait img,.portrait img{mix-blend-mode:screen;opacity:1;filter:grayscale(1) contrast(1.14)}
+  .mani--portrait img{inset:0 clamp(0px,4vw,72px) 0 auto;width:auto;height:100%;aspect-ratio:1;z-index:1;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent)}
+  .mani--portrait::after{background:linear-gradient(90deg,rgb(23 22 28 / 0) 30%,rgb(23 22 28 / .5) 72%)}
+  .accueil .mani--portrait{min-height:clamp(420px,38vw,600px)}
+  .accueil .mani--portrait blockquote{max-width:58%;padding-right:0}
+  .portrait{position:relative;isolation:isolate;overflow:hidden;max-width:420px;border-radius:var(--r);margin:28px 0 0;background-color:var(--ink)}
+  .portrait::before{content:'';position:absolute;inset:0;background:rgb(23 22 28 / .4)}
+  .portrait img{position:relative;display:block;width:100%;height:auto}
+  @media(max-width:767px){
+    .accueil .mani--portrait{display:block}
+    .mani--portrait::after{background:linear-gradient(rgb(23 22 28 / .62) 45%,rgb(23 22 28 / .1) 90%)}
+    .mani--portrait img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.1;object-fit:cover;object-position:50% 40%;
+      -webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}
+    .accueil .mani--portrait blockquote{max-width:none;padding:8px 20px 36px}
+    .portrait{max-width:none;margin-top:20px}
+  }
+  /* l'agent au travail : un document recu, lu, range */
+  .demo{margin:clamp(32px,4vw,56px) 0 0}
+  .demo-cadre{background:var(--brand-page);color:var(--ink);border-radius:var(--r);overflow:hidden;font-size:15px;line-height:1.45}
+  .demo p,.demo ul,.demo dl,.demo dd{margin:0;padding:0;max-width:none;font-size:inherit;line-height:inherit;color:inherit}
+  .demo .demo-barre{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:14px 24px;background:var(--ink);color:var(--on-dark)}
+  .demo-barre span{color:var(--on-dark-80)}
+  .demo-barre b,.demo-col b,.demo dd{font-weight:600}
+  .demo-cols{display:grid;grid-template-columns:1fr 1.25fr 1.1fr}
+  .demo-col{padding:24px;min-width:0}
+  .demo-lu{background:var(--soft)}
+  .demo .demo-titre{font-weight:600;color:var(--coral-t);margin-bottom:14px}
+  .demo ul{list-style:none;display:grid;gap:8px}
+  .demo li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;margin:0}
+  .demo li::before{content:none}
+  .demo li b,.demo-nom b{overflow-wrap:anywhere}
+  .demo li.est-actif{background:var(--soft);border-color:var(--coral)}
+  .demo li span{flex:none;font-size:13px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--lavender);color:var(--ink)}
+  .demo li .a-relire{background:var(--ink);color:var(--on-dark)}
+  .demo .demo-note{margin-top:14px;color:var(--ink-70)}
+  .demo-page{background:var(--brand-page);border-radius:10px;padding:20px;display:grid;gap:12px}
+  .demo mark{background:var(--lavender);color:var(--ink);padding:2px 6px;border-radius:5px;font-weight:600;white-space:nowrap}
+  .demo .demo-ligne{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line-2)}
+  .demo .demo-nom{display:grid;gap:4px;margin-bottom:12px}
+  .demo-nom s{color:var(--ink-70)}
+  .demo dl > div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line-2)}
+  .demo dt{color:var(--ink-70)}
+  .demo dd{text-align:right}
+  .demo figcaption{margin-top:12px;font-size:14px;color:var(--on-dark-88)}
+  @media(max-width:900px){
+    .demo-cols{grid-template-columns:1fr}
+    .demo-col{padding:20px}
+    .demo-recus li:not(.est-actif),.demo-recus .demo-note{display:none}
+  }
   /* un exemple : la capture entiere, son texte a cote, en alternance */
   .exemple{display:grid;gap:22px;align-items:center;margin-top:clamp(44px,5.4vw,80px)}
   .intro + .exemple{margin-top:clamp(30px,4vw,52px)}
