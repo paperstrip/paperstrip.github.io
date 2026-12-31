@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="stylesheet" href="assets/site.css?v=2026-12-31k">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-31l">
 
 <script type="application/ld+json">
 {
@@ -464,7 +464,8 @@
 
 <main id="main" class="accueil">
 
-  <section class="hero hero--ecran" aria-labelledby="hero-title" data-fond="v1">
+  <section class="hero hero--ecran" aria-labelledby="hero-title">
+    <div class="hero-fond" data-fond="v1" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="wrap">
         <div class="hero-tete">
@@ -575,7 +576,8 @@
       <div class="g2 tuiles">
         <article class="tuile" data-rv>
           <picture>
-            <img src="assets/img/cocoon-activite.webp" srcset="assets/img/cocoon-activite-800.webp 800w, assets/img/cocoon-activite-1200.webp 1200w, assets/img/cocoon-activite.webp 2000w" sizes="(max-width:900px) 92vw, 640px" width="2000" height="1250" loading="lazy" decoding="async" alt="Cocoon : le chiffre d'affaires, les commandes et le panier moyen du mois, comparés à la période précédente.">
+            <source media="(max-width:600px)" srcset="assets/img/cocoon-themes-mobile.webp">
+            <img src="assets/img/cocoon-themes.webp" srcset="assets/img/cocoon-themes-800.webp 800w, assets/img/cocoon-themes-1200.webp 1200w, assets/img/cocoon-themes.webp 2000w" sizes="(max-width:900px) 92vw, 640px" width="2000" height="1250" loading="lazy" decoding="async" alt="Cocoon habillé pour une animalerie, en tons bruns, devant la même plateforme aux couleurs d'une cave à vin">
           </picture>
           <p class="tuile-ex">Exemple : Cocoon, développé en collaboration avec Wecocoon</p>
           <h3>Une plateforme de pilotage</h3>

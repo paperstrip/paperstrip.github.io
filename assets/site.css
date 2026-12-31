@@ -1040,6 +1040,8 @@
   }
   /* logo, titre et sections partagent le meme bord gauche et droit */
   .hero .wrap,.page-hero .wrap{max-width:calc(1728px - 2 * var(--inset));padding-inline:calc(var(--m) - var(--inset))}
+  /* sous 1024px l'en-tete n'est pas en retrait : rien a retrancher */
+  @media(max-width:1023px){.hero .wrap,.page-hero .wrap{padding-inline:var(--m)}}
   .site-header:not(.is-stuck) .nav-in{margin-inline:-13px -9px}
   @media(max-width:400px){.site-header:not(.is-stuck) .nav-in{margin-inline:-17px -8px}}
   .ligne .lnk{white-space:nowrap}
@@ -1051,14 +1053,27 @@
   .accueil .hero-line{flex:1 1 320px;max-width:58ch;margin:0;font-size:18px}
   .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
   /* hero avec un ecran de produit pose sur le bord bas du panneau */
-  .accueil .hero--ecran{display:block;min-height:0;padding-block:0}
+  /* Le violet s'arrete au bas de la fenetre et l'ecran deborde dessous. Deux
+     bornes, pour les fenetres tres basses ou tres hautes : le panneau couvre
+     toujours les textes et un quart de l'image, et l'image depasse toujours. */
+  .accueil .hero--ecran{
+    --image-h:calc(min(1506px,100vw - 2 * var(--m)) * .422);
+    display:block;min-height:0;padding-block:0;
+    background:none;overflow:visible;border-radius:0;
+  }
+  @media(max-width:600px){.accueil .hero--ecran{--image-h:calc((100vw - 2 * var(--m)) * 1.316)}}
+  .hero-fond{
+    position:absolute;inset:0 0 auto;border-radius:0;
+    height:clamp(100% - .75 * var(--image-h),100svh - 2 * var(--retrait-fond,0px),100% - .2 * var(--image-h));
+  }
+  @media(min-width:1024px){.hero-fond{border-radius:var(--r);--retrait-fond:var(--inset)}}
   .accueil .hero--ecran .hero-content{padding-top:clamp(120px,11.5vw,184px);padding-bottom:0}
   .hero-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 64px}
   .accueil .hero--ecran h1{flex:999 1 520px;margin-bottom:0}
   .hero-cote{flex:1 1 380px;max-width:480px}
   .accueil .hero--ecran .hero-line{margin-bottom:24px}
   .hero-ecran{display:block;margin-top:clamp(36px,4.2vw,64px)}
-  .hero-ecran img{width:100%;height:auto;border-radius:var(--r) var(--r) 0 0}
+  .hero-ecran img{width:100%;height:auto;border-radius:var(--r)}
   .hero-legende{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-top:14px;font-size:15px;color:var(--ink-45)}
   p.hero-legende{max-width:none}
   .accueil #constat{padding-top:clamp(48px,5.4vw,80px)}
