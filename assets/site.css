@@ -1852,18 +1852,27 @@
   .accueil > section:is(.h-constat,.h-offres,.h-vitrine,.h-projet,.h-lire){padding-block:clamp(76px,9.5vw,152px)}
 
   /* l'ecran du produit depasse du fond violet, comme une image normale.
-     Quand il touche le haut, il se fige, s'elargit a 100 %, puis repart. */
-  .plein{--reste:52px;position:relative;z-index:1;margin-top:clamp(36px,4.2vw,64px);padding-inline:var(--m)}
-  .plein-cadre{max-width:1506px;margin-inline:auto}
-  .plein img{display:block;width:100%;height:auto;border-radius:var(--r)}
-  .plein-legende{margin:0;height:52px;padding-top:14px;font-size:15px;line-height:1.3;color:var(--ink-45);max-width:none;box-sizing:border-box}
-  .accueil .hero--ecran .hero-fond{height:clamp(100% - var(--reste,52px) - .75 * var(--image-h),100svh - 2 * var(--retrait-fond,0px),100% - var(--reste,52px) - .2 * var(--image-h))}
+     Quand il touche le haut, il se fige et grandit jusqu'a remplir tout
+     l'ecran, en largeur et en hauteur, puis repart avec la page. */
+  .plein{position:relative;z-index:1;margin-top:clamp(36px,4.2vw,64px);padding-inline:var(--m)}
+  .plein-cadre{position:relative;max-width:1506px;margin-inline:auto;overflow:hidden;border-radius:var(--r)}
+  .plein-image{display:block;width:100%;height:auto;aspect-ratio:2.37;object-fit:cover;object-position:50% 100%}
+  .plein-ciel,.plein-titre{display:none}
+  .plein-legende{position:relative;z-index:1;margin:0;padding:16px var(--m) 20px;font-size:15px;line-height:1.3;color:var(--ink-45);background:var(--brand-page);max-width:none}
+  .accueil .hero--ecran .hero-fond{height:clamp(100% - var(--reste,56px) - .75 * var(--image-h),100svh - 2 * var(--retrait-fond,0px),100% - var(--reste,56px) - .2 * var(--image-h))}
   .accueil .hero--ecran:has(.anime){overflow:visible}
-  .plein.anime{padding-inline:0;width:var(--l);margin-left:calc(50% - var(--l) / 2)}
-  .plein.anime::after{content:"";display:block;height:var(--course)}
-  .plein.anime .plein-cadre{position:sticky;top:var(--barre);max-width:none}
-  .plein.anime img{transform-origin:50% 0;will-change:transform}
-  .plein.anime .plein-legende{padding-inline:var(--m)}
+  .plein.anime{padding-inline:0;width:var(--l);height:calc(var(--scene) + var(--course));margin-left:calc(50% - var(--l) / 2)}
+  .plein.anime .plein-cadre{position:sticky;top:0;height:var(--scene);max-width:none;border-radius:0;transform-origin:50% 0;will-change:transform,clip-path}
+  .plein.anime .plein-image{position:absolute;inset:auto 0 0;height:var(--dessin);aspect-ratio:auto}
+  .plein.anime .plein-ciel{display:block;position:absolute;inset:0 0 auto;height:var(--ciel);background:url(img/cocoon-plein-ciel.webp) 0 0/100% 100%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+  .plein.anime .plein-titre{display:block;position:absolute;left:50%;top:calc(var(--ciel) * .525);width:calc(55% * var(--agrandi));height:auto;transform:translate(-50%,-50%);opacity:var(--fin,0)}
+  .site-header,#siteHeader{transition:translate .35s var(--ease)}
+  #siteHeader.est-rangee:not(:focus-within){translate:0 -110%}
+  @media(max-width:600px){
+    .plein-image{aspect-ratio:532/700;object-position:50% 0}
+    .plein.anime .plein-image{height:100%}
+    .plein.anime :is(.plein-ciel,.plein-titre){display:none}
+  }
   /* feuilles : titre, texte et preuve forment un seul groupe */
   .feuille-texte{justify-content:center}
   .feuille h3{margin-bottom:16px}
@@ -1969,7 +1978,6 @@
     .etape-carte{padding:22px 18px}
     .etape-carte .m-docs li,.etape-carte .m-liste li{padding:12px;font-size:14px;gap:8px;min-width:0}
   }
-  @media(max-width:600px){.plein-legende{height:74px;font-size:14px}}
 
   /* la phrase part du haut, la signature tient le bas : plus de vide a gauche */
   .signe{align-items:stretch;min-height:clamp(540px,48vw,780px)}
@@ -1983,4 +1991,3 @@
     .signe blockquote{width:auto;gap:32px}
     .signe footer{grid-template-columns:minmax(0,1fr)}
   }
-  .plein-legende{background:var(--brand-page)}

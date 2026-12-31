@@ -49,40 +49,50 @@
   onScroll();
 
   /* ---------- IMAGE PLEIN ÉCRAN ----------
-     L'image défile normalement. Quand elle touche le bas du menu, elle se
-     fige et s'élargit jusqu'à toute la largeur, puis repart avec la page.
-     Sans script ou en mouvement réduit, l'image reste simplement en place. */
+     L'image défile normalement. Quand elle touche le haut de la fenêtre, elle
+     se fige, le menu se range et elle grandit jusqu'à remplir tout l'écran.
+     Elle repart ensuite avec la page. Sans script ou en mouvement réduit,
+     elle reste simplement en place. */
   (function(){
     var bloc = document.querySelector('.plein');
     if(!bloc || reduce) return;
-    var hero = bloc.parentNode, img = bloc.querySelector('img'), legende = bloc.querySelector('.plein-legende');
-    var entete = document.getElementById('siteHeader'), sommet = 0, barre = 0, course = 0, echelle = 1, haut = 0, largeur = 0, attente = false;
+    var hero = bloc.parentNode, cadre = bloc.querySelector('.plein-cadre'), entete = document.getElementById('siteHeader');
+    var sommet = 0, course = 0, scene = 0, vue = 0, echelle = 1, cache = 0, etroit = false, largeur = 0, attente = false;
     bloc.classList.add('anime');
+    function px(nom, v){ hero.style.setProperty(nom, v + 'px'); }
     function mesure(){
-      var l = document.documentElement.clientWidth;
+      var l = document.documentElement.clientWidth, h = window.innerHeight;
       /* la barre d'adresse du téléphone change la hauteur, pas la largeur */
-      if(l === largeur) return;
-      largeur = l;
-      course = Math.round(window.innerHeight * .45);
+      if(l === largeur && (l <= 600 || h === vue)) return;
+      largeur = l; vue = h; etroit = window.innerWidth <= 600;
+      /* sur téléphone, on prévoit la barre d'adresse repliée */
+      var plein = etroit ? Math.max(h, document.documentElement.clientHeight) + 60 : h;
+      var dessin = l * (etroit ? 966 / 532 : .625), carte = l * (etroit ? 700 / 532 : 1 / 2.37);
+      scene = Math.round(Math.max(plein, dessin));
+      course = Math.round(h * .8);
       echelle = document.querySelector('.hero-tete').offsetWidth / l;
-      hero.style.setProperty('--l', l + 'px');
-      hero.style.setProperty('--course', course + 'px');
-      haut = img.offsetHeight;
-      hero.style.setProperty('--reste', Math.round(course + legende.offsetHeight + haut * (1 - echelle)) + 'px');
+      cache = scene - carte;
+      var ciel = scene - dessin + dessin * .376;
+      px('--l', l); px('--course', course); px('--scene', scene); px('--dessin', dessin); px('--ciel', ciel);
+      hero.style.setProperty('--agrandi', Math.min(1.5, Math.max(1, ciel * .8 / (l * .19))));
+      px('--reste', Math.round(scene + course + bloc.nextElementSibling.offsetHeight - carte * echelle));
       sommet = bloc.getBoundingClientRect().top + window.scrollY;
       place();
     }
     function place(){
       attente = false;
-      /* le menu change de hauteur une fois la page défilée */
-      if(entete.offsetHeight !== barre){ barre = entete.offsetHeight; hero.style.setProperty('--barre', barre + 'px'); }
-      /* l'image a fini de s'élargir un peu avant de repartir */
-      var p = Math.min(1, Math.max(0, (window.scrollY - sommet + barre) / (course * .85)));
+      var y = window.scrollY - sommet;
+      /* l'image reste un instant en plein écran avant de repartir */
+      var p = Math.min(1, Math.max(0, y / (course * .8)));
       p = p * p * (3 - 2 * p);
-      var s = echelle + (1 - echelle) * p;
-      img.style.transform = p === 1 ? 'none' : 'scale(' + s + ')';
-      img.style.borderRadius = 14 * (1 - p) / s + 'px';
-      legende.style.transform = 'translateY(' + -haut * (1 - s) + 'px)';
+      var s = echelle + (1 - echelle) * p, c = cache * (1 - p);
+      if(p === 1){ cadre.style.transform = 'none'; cadre.style.clipPath = 'none'; }
+      else {
+        cadre.style.transform = 'translateY(' + (etroit ? 0 : -c * s) + 'px) scale(' + s + ')';
+        cadre.style.clipPath = 'inset(' + (etroit ? '0 0 ' + c + 'px 0' : c + 'px 0 0 0') + ' round ' + 14 * (1 - p) / s + 'px)';
+      }
+      cadre.style.setProperty('--fin', Math.max(0, (p - .72) / .28));
+      entete.classList.toggle('est-rangee', y > -entete.offsetHeight && y < course + scene - vue * .35);
     }
     function refait(){ largeur = 0; mesure(); }
     mesure();
