@@ -76,8 +76,8 @@ def main():
             probleme(p, "ancre imbriquee dans une autre ancre")
 
         # --- integrite du menu ---
-        for marque, attendu in (("mega-foot", 1), ("mega-nav", 1),
-                                ("mega-plus", 1), ("nav-links", 1)):
+        for marque, attendu in (("mm-offres", 1), ("mm-carte", 3),
+                                ("mm-bas", 1), ("nav-links", 1)):
             if s.count(marque) != attendu:
                 probleme(p, "%s apparait %d fois au lieu de %d"
                          % (marque, s.count(marque), attendu))

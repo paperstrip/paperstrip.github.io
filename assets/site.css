@@ -213,7 +213,8 @@
   }
   .site-header.is-stuck{top:0;padding-block:8px}
   .site-header.is-stuck::before{opacity:1}
-  body.menu-open .site-header::before{opacity:0}
+  /* menu ouvert : la bande passe en noir et masque les cartes qui defilent dessous */
+  body.menu-open .site-header::before{opacity:1;background:var(--ink);border-color:transparent;z-index:55;inset:-60px 0 -10px}
   .nav-in{
     /* le mega menu est un descendant de l'en-tête : la barre doit rester au-dessus */
     position:relative;z-index:60;
@@ -256,7 +257,7 @@
   /* ---------- MEGA MENU PLEIN ÉCRAN ---------- */
   body.menu-open{overflow:hidden}
   /* la barre s'efface : logo et croix flottent sur le voile */
-  body.menu-open .site-header .nav-in{background:transparent;padding-left:12px}
+  body.menu-open .site-header .nav-in{background:transparent}
   body.menu-open .site-header .logo{color:var(--on-dark)}
   body.menu-open .site-header .burger{background:transparent;border-color:var(--on-dark-40)}
   body.menu-open .nav-right .btn,
@@ -270,7 +271,7 @@
        justify-content:center couperait le début du contenu défilant */
     display:flex;flex-direction:column;justify-content:flex-start;
     overflow-y:auto;overscroll-behavior:contain;
-    padding-block:clamp(104px,24vw,148px) clamp(32px,6vw,56px);
+    padding-block:clamp(92px,8vw,116px) 32px;
     opacity:0;visibility:hidden;
     /* visibility est une propriété discrète : transitionnée, elle bascule à
        mi-course et le menu refuse le focus pendant 175ms. On la retarde donc
@@ -283,155 +284,51 @@
   }
   .megamenu > .wrap{margin-block:auto}
 
-  .mega-nav{display:grid;margin-top:clamp(18px,3vw,26px)}
-  /* Une rangée par palier. Un palier peut être une page unique (donc un lien)
-     ou un regroupement qui porte ses livrables (donc un bloc non cliquable) :
-     les deux partagent la même grille pour que la numérotation reste alignée. */
-  .mega-nav > a,.mega-nav > .mega-palier{
-    display:grid;grid-template-columns:auto 1fr;align-items:baseline;
-    gap:0 clamp(12px,2vw,20px);padding:clamp(15px,2.4vw,22px) 0;
-    border-top:1px solid var(--on-dark-12);
-  }
-  .mega-nav > *:last-child{border-bottom:1px solid var(--on-dark-12)}
+  /* Les trois offres reprennent les cartes de l'accueil, puis une rangee
+     d'acces directs. Tout tient dans un ecran d'ordinateur. */
+  .megamenu ul{list-style:none;margin:0;padding:0}
+  .mm-offres{display:grid;gap:12px}
+  .mm-carte{display:flex;flex-direction:column;border-radius:var(--r);padding:22px 20px 10px;color:#fff}
+  .mm-agents{background:linear-gradient(125deg,#2F2950,#5B4D96 55%,#6E5DB0)}
+  .mm-conseil{background:var(--lavender);color:var(--ink)}
+  .mm-prod{background:var(--coral);color:var(--ink)}
+  .mm-t{margin:0;font-weight:500;font-size:clamp(22px,1.9vw,27px);line-height:1.12;letter-spacing:-.028em;color:inherit}
+  .mm-d{margin:8px 0 18px;max-width:34ch;font-size:16px;line-height:1.45;color:inherit}
+  .mm-carte ul{margin-top:auto}
+  .mm-carte li{border-top:1px solid color-mix(in srgb,currentColor 26%,transparent)}
+  .mm-carte a{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:17px;color:inherit}
+  .mm-carte a::after{content:'';flex:none;width:7px;height:7px;margin-right:3px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
+  .mm-carte a:hover::after,.mm-carte a:focus-visible::after{transform:translateX(4px) rotate(45deg)}
+  .mm-carte a[aria-current="page"]{font-weight:600}
+  .mm-bas{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:32px}
+  .mm-bas > :last-child{grid-column:1 / -1}
+  .mm-l{margin:0 0 6px;font-weight:500;font-size:16px;color:#fff}
+  .mm-bas a{display:inline-flex;align-items:center;min-height:36px;font-size:17px;color:var(--on-dark-80);transition:color .25s var(--ease)}
+  .mm-bas a:hover,.mm-bas a:focus-visible,.mm-bas a[aria-current="page"]{color:var(--lavender)}
 
-  /* Deuxième niveau : les livrables d'un palier. Deux fois plus petits que le
-     titre du palier, décalés sous lui et amorcés d'un tiret. La subordination
-     doit se voir avant d'être lue. */
-  .mega-sub{
-    grid-column:2 / -1;display:flex;flex-wrap:wrap;
-    gap:4px clamp(18px,2.6vw,30px);margin-top:clamp(12px,1.6vw,17px);
-  }
-  .mega-sub a{
-    display:inline-flex;align-items:baseline;gap:10px;padding:3px 0;
-    /* 20 → 28 : il faut rester nettement sous le titre du palier (28 → 44) et
-       nettement au-dessus des pages d'appui (17 → 22), sinon les deux niveaux
-       se confondent. */
-    font-size:clamp(1.25rem,1rem + 1.05vw,1.75rem);
-    line-height:1.3;letter-spacing:-.012em;font-weight:600;color:var(--on-dark-80);
-    transition:color .25s var(--ease);
-  }
-  .mega-sub a::before{
-    content:'';flex:none;width:15px;height:1.5px;background:var(--on-dark-40);
-    transition:background-color .25s var(--ease);
-  }
-  .mega-sub a:hover,.mega-sub a:focus-visible,
-  .mega-sub a[aria-current="page"]{color:var(--coral)}
-  .mega-sub a:hover::before,.mega-sub a:focus-visible::before,
-  .mega-sub a[aria-current="page"]::before{background:var(--coral)}
+  /* les cartes montent l'une apres l'autre, puis la rangee du bas */
+  .mm-carte,.mm-bas{opacity:0;transform:translate3d(0,26px,0)}
+  .megamenu.is-open :is(.mm-carte,.mm-bas){opacity:1;transform:none;transition:opacity .4s var(--ease),transform .6s cubic-bezier(.2,.8,.2,1)}
+  .megamenu.is-open .mm-carte:nth-child(2){transition-delay:.07s}
+  .megamenu.is-open .mm-carte:nth-child(3){transition-delay:.14s}
+  .megamenu.is-open .mm-bas{transition-delay:.22s}
 
-  /* Le produit n'est pas une prestation : il sort de la liste numérotée et
-     porte sa propre couleur, celle de la plateforme. */
-  .mega-apart{margin-top:clamp(22px,3vw,32px)}
-  /* Intertitre commun aux trois niveaux du menu. C'est lui qui rend la
-     profondeur du site lisible : les offres, le produit, puis les pages
-     d'appui. Même graisse et même interlettrage que le pied du menu. */
-  .mega-nav > .lbl,.mega-apart .lbl,.mega-plus > .lbl{
-    display:block;font-size:var(--t-xs);font-weight:700;line-height:1;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-40);
-    margin-bottom:12px;
+  @media(max-width:899px){
+    .mm-d{display:none}
+    .mm-t{margin-bottom:12px}
+    .mm-carte{padding:18px 18px 6px}
+    .mm-carte a{min-height:46px}
   }
-  .mega-apart a{
-    display:block;padding:clamp(15px,2.4vw,22px) 0 0;
-    border-top:1px solid var(--on-dark-20);
-  }
-  .mega-apart .t{
-    display:flex;align-items:center;gap:11px;
-    font-size:clamp(1.5rem,1.05rem + 1.9vw,2.25rem);
-    line-height:1.16;letter-spacing:-.02em;font-weight:600;color:var(--on-dark);
-    transition:color .25s var(--ease);
-  }
-  .mega-apart .t::before{
-    content:'';flex:none;width:11px;height:11px;border-radius:var(--pill);
-    background:#CEF163;
-  }
-  .mega-apart .d{
-    display:block;margin-top:7px;max-width:46ch;
-    font-size:var(--t-sm);line-height:1.45;color:var(--on-dark-55);
-  }
-  .mega-apart a:hover .t{color:#CEF163}
-  .mega-nav .i{
-    font-size:var(--t-xs);font-weight:700;letter-spacing:.1em;
-    color:var(--on-dark-40);font-variant-numeric:tabular-nums;
-    /* Largeur figee a celle d'un numero : la ligne qui n'en porte pas garde
-       son titre aligne sur les autres. */
-    display:inline-block;min-width:1.45em;
-  }
-  .mega-nav .t{
-    font-size:clamp(1.75rem,1.19rem + 2.35vw,2.75rem);/* 28 → 44 */
-    line-height:1.16;letter-spacing:-.02em;font-weight:600;color:var(--on-dark);
-    transition:color .25s var(--ease);
-  }
-  .mega-nav .d{
-    grid-column:2;margin-top:7px;max-width:46ch;
-    font-size:var(--t-sm);line-height:1.45;color:var(--on-dark-55);
-  }
-  .mega-nav > a:hover .t,.mega-nav > a:focus-visible .t{color:var(--coral)}
-  .mega-nav > a[aria-current="page"] .i{color:var(--coral)}
-  .mega-nav > a[aria-current="page"] .t{color:var(--coral)}
-  /* Palier dont un livrable est la page courante : le numéro s'allume, le
-     titre non, sinon on ne saurait plus lequel des deux enfants est ouvert. */
-  .mega-palier:has(.mega-sub a[aria-current="page"]) .i{color:var(--coral)}
-
-  /* Second niveau : pages d'appui. Ni numérotées ni décrites, deux tiers
-     plus petites que les offres, posées en rangée. La hiérarchie se lit
-     avant même d'avoir lu les intitulés. */
-  .mega-plus{
-    display:flex;flex-wrap:wrap;align-items:baseline;
-    gap:2px clamp(22px,3.6vw,40px);
-    margin-top:clamp(24px,3.4vw,34px);
-    padding-top:clamp(15px,2.2vw,20px);
-    border-top:1px solid var(--on-dark-12);
-  }
-  .mega-plus > .lbl{flex-basis:100%;margin-bottom:13px}
-  /* Deuxieme intertitre dans la meme liste : change d'audience, pas de rang.
-     La sous-traitance garde donc la typographie des autres services. */
-  .mega-nav > .lbl-suite{margin-top:clamp(26px,3.6vw,36px)}
-  .mega-plus a{padding:5px 0}
-  .mega-plus .t{
-    font-size:clamp(1.0625rem,.92rem + .55vw,1.375rem);/* 17 → 22 */
-    line-height:1.3;letter-spacing:-.01em;font-weight:600;color:var(--on-dark-80);
-    transition:color .25s var(--ease);
-  }
-  .mega-plus a:hover .t,.mega-plus a:focus-visible .t{color:var(--coral)}
-  .mega-plus a[aria-current="page"] .t{color:var(--coral)}
-
-  .mega-foot{
-    display:flex;flex-wrap:wrap;gap:22px clamp(28px,5vw,56px);
-    margin-top:clamp(28px,5vw,44px);
-  }
-  .mega-foot .lbl{
-    font-size:var(--t-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--on-dark-40);margin-bottom:7px;
-  }
-  .mega-foot a,.mega-foot span{color:var(--on-dark-88);font-size:var(--t-body)}
-  .mega-foot a{border-bottom:1px solid var(--on-dark-20);padding-bottom:2px;transition:color .25s var(--ease),border-color .25s var(--ease)}
-  .mega-foot a:hover{color:var(--coral);border-color:var(--coral)}
-
-  /* entrée décalée, pilotée par la classe d'ouverture */
-  .mega-anim{opacity:0;transform:translate3d(0,14px,0);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-  .megamenu.is-open .mega-anim{opacity:1;transform:none}
-  .megamenu.is-open .mega-nav > a:nth-of-type(1){transition-delay:.06s}
-  .megamenu.is-open .mega-nav > a:nth-of-type(2){transition-delay:.12s}
-  .megamenu.is-open .mega-palier{transition-delay:.18s}
-  .megamenu.is-open .mega-sub a:nth-of-type(1){transition-delay:.23s}
-  .megamenu.is-open .mega-sub a:nth-of-type(2){transition-delay:.27s}
-  .megamenu.is-open .mega-nav > a:nth-of-type(3){transition-delay:.33s}
-  .megamenu.is-open .mega-apart a{transition-delay:.39s}
-  .megamenu.is-open .mega-plus a:nth-of-type(1){transition-delay:.45s}
-  .megamenu.is-open .mega-plus a:nth-of-type(2){transition-delay:.49s}
-  .megamenu.is-open .mega-plus a:nth-of-type(3){transition-delay:.53s}
-  .megamenu.is-open .mega-plus a:nth-of-type(4){transition-delay:.57s}
-  .megamenu.is-open .mega-foot{transition-delay:.63s}
-
   @media(min-width:900px){
-    .mega-nav > a,.mega-nav > .mega-palier{
-      grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:center;
-    }
-    .mega-nav .d{grid-column:3;margin-top:0;text-align:left}
+    .mm-offres{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .mm-carte{min-height:clamp(290px,44vh,400px);padding:28px 26px 14px}
+    .mm-bas{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,5vh,48px)}
+    .mm-bas > :last-child{grid-column:auto}
+    .mm-bas > *{padding-left:26px}
   }
   @media(max-width:960px){.nav-links{display:none}}
   @media(prefers-reduced-motion:reduce){
-    .megamenu,.mega-anim{transition:none}
+    .megamenu,.megamenu.is-open :is(.mm-carte,.mm-bas){transition:none}
   }
   @media(max-width:400px){
     .nav-in{padding:7px 7px 7px 16px}
@@ -1344,7 +1241,7 @@
   .accueil .h-offres{padding-top:clamp(72px,9vw,136px)}
   .h-grille{grid-template-columns:repeat(3,1fr)}
   .h-tuile,.h-tuile.h-agents{grid-column:auto;display:flex;align-items:stretch;padding:clamp(24px,2.4vw,38px);min-height:clamp(440px,36vw,540px)}
-  .h-tuile h3{font-size:clamp(28px,2.6vw,38px)}
+  .h-tuile h3{font-size:clamp(24px,2.1vw,31px)}
   .h-conseil .h-menu a{color:var(--ink);border-color:rgb(23 22 28 / .25)}
   .h-conseil .h-menu a:hover{color:var(--coral-t)}
   .h-menu a{font-size:clamp(18px,1.4vw,21px)}
@@ -1840,9 +1737,9 @@
   /* =============== ECHELLE DE TEXTE ===============
      titre de section, chapeau, titre de carte, texte : quatre niveaux nets,
      tous en encre. Le gris ne sert plus qu'aux legendes. */
-  .h-titre,main .sec-head,main:not(.accueil) > section:not(.page-hero) .sec-head{font-weight:500;font-size:clamp(33px,4.5vw,66px);line-height:1.03;letter-spacing:-.038em;max-width:30ch;text-wrap:balance}
+  .h-titre,main .sec-head,main:not(.accueil) > section:not(.page-hero) .sec-head{font-weight:500;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.03em;max-width:30ch;text-wrap:balance}
   main:not(.accueil) .intro .lead,main:not(.accueil) .bloc-tete .lead,.h-vitrine-tete p{font-size:clamp(18px,1.55vw,22px);line-height:1.42;color:inherit;max-width:58ch;margin-top:clamp(16px,1.6vw,24px)}
-  .feuille h3,.tuile h3,.etape-carte h3,.h-duo .h-oeuvre h3,main:not(.accueil) .feuille h3{font-weight:500;font-size:clamp(24px,2.1vw,31px);line-height:1.12;letter-spacing:-.028em}
+  .feuille h3,.tuile h3,.etape-carte h3,.h-duo .h-oeuvre h3,main:not(.accueil) .feuille h3{font-weight:500;font-size:clamp(22px,1.9vw,27px);line-height:1.12;letter-spacing:-.028em}
   .feuille-texte > p,.tuile > p,.etape-carte > p,.h-duo .h-oeuvre p{font-size:clamp(17px,1.25vw,19px);line-height:1.45;color:inherit}
   main:not(.accueil) :is(.g2,.g3,.bento,.rail) h3{font-weight:500;font-size:clamp(21px,1.65vw,25px);line-height:1.18;letter-spacing:-.022em}
   .bloc .checks--rangs b,.checks--rangs li > b:first-child{font-weight:500;font-size:clamp(20px,1.5vw,23px);letter-spacing:-.02em;margin-bottom:8px}
@@ -1901,7 +1798,7 @@
   .h-oeuvre-img--nuit{background:#050706}
   .h-duo .h-oeuvre > div{padding:28px clamp(12px,1.4vw,22px) 4px}
   .h-vitrine .h-credit{font-size:15px;color:var(--ink-45)}
-  .h-fait{margin:clamp(48px,6vw,96px) 0 0;font-weight:500;font-size:clamp(25px,3vw,44px);line-height:1.16;letter-spacing:-.03em;max-width:30ch;text-wrap:balance}
+  .h-fait{margin:clamp(48px,6vw,96px) 0 0;font-weight:500;font-size:clamp(23px,2.4vw,34px);line-height:1.16;letter-spacing:-.03em;max-width:30ch;text-wrap:balance}
   .h-vitrine .h-fait{color:var(--ink)}
 
   /* la signature : un seul panneau violet, le portrait fondu dedans */
@@ -1914,9 +1811,9 @@
   .signe-photo{position:absolute;inset:0 0 0 auto;width:min(58%,900px);isolation:auto;z-index:1;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
   .signe-photo img{mix-blend-mode:normal;object-position:50% 30%}
 
-  .h-liens b{font-weight:500;font-size:clamp(23px,2.7vw,40px);letter-spacing:-.03em;line-height:1.1}
+  .h-liens b{font-weight:500;font-size:clamp(21px,2vw,29px);letter-spacing:-.03em;line-height:1.1}
   .h-liens span{font-size:18px;color:inherit}
-  .accueil .cta-in h2,.band h2,main .band .sec-head{font-weight:500;font-size:clamp(34px,4.5vw,66px);line-height:1.03;letter-spacing:-.038em;max-width:20ch}
+  .accueil .cta-in h2,.band h2,main .band .sec-head{font-weight:500;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.03em;max-width:20ch}
   .accueil .cta-in p{font-size:19px;color:#fff}
 
   @media(max-width:900px){
@@ -1971,7 +1868,7 @@
   /* la phrase part du haut, la signature tient le bas : plus de vide a gauche */
   .signe{align-items:stretch;min-height:clamp(540px,48vw,780px)}
   .signe blockquote{display:flex;flex-direction:column;justify-content:space-between;gap:56px;width:62%}
-  .signe blockquote > p{font-size:clamp(38px,5.6vw,92px)}
+  .signe blockquote > p{font-size:clamp(28px,3.2vw,48px);line-height:1.12;letter-spacing:-.03em;max-width:19ch}
   .signe footer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px);margin:0;width:min(100%,660px);font-size:17px;line-height:1.42}
   .signe footer p{margin:0;padding-top:16px;border-top:1px solid rgb(255 255 255 / .38);color:#fff}
   .signe footer b{display:block;margin:0 0 4px;font-size:19px}

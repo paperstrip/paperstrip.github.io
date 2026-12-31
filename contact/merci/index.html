@@ -18,7 +18,7 @@
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="../../assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31n">
+<link rel="stylesheet" href="../../assets/site.css?v=2026-12-31o">
 <!-- Mesure d'audience : Google Tag Manager, différé et soumis au consentement.
      Tout se règle dans assets/mesure.js, commun à toutes les pages. -->
 <script src="/assets/mesure.js" defer></script>
@@ -46,65 +46,47 @@
     </div>
     <div class="megamenu" id="megaMenu" role="dialog" aria-modal="true" aria-label="Menu principal" aria-hidden="true">
       <div class="wrap">
-        <nav class="mega-nav" aria-label="Offres">
-          <span class="lbl">Pour les entreprises</span>
-          <a href="../../consultance/" class="mega-anim">
-            <span class="i">01</span>
-            <span class="t">Consultance</span>
-            <span class="d">Cadrer avant de construire : architecture et priorités, en amont du code.</span>
-          </a>
-          <a href="../../agents-metier/" class="mega-anim">
-            <span class="i">02</span>
-            <span class="t">Agents métier</span>
-            <span class="d">Des agents IA livrés en API, branchés sur vos outils métier.</span>
-          </a>
-          <div class="mega-palier mega-anim">
-            <span class="i">03</span>
-            <span class="t">Production sur mesure</span>
-            <span class="d">Ce qui n'existe pas encore, construit avec l'IA puis repris à la main.</span>
-            <div class="mega-sub">
-              <a href="../../sites-web-ia/">Sites web</a>
-              <a href="../../saas-sur-mesure/">Logiciel sur mesure</a>
-              <a href="../../developpeur-wordpress/">WordPress</a>
-            </div>
+        <nav class="mm-offres" aria-label="Offres">
+          <div class="mm-carte mm-agents">
+            <p class="mm-t">Agents métier</p>
+            <p class="mm-d">L'IA fait le travail répétitif dans les logiciels que vous avez déjà.</p>
+            <ul>
+              <li><a href="../../agents-metier/">Tous les agents</a></li>
+              <li><a href="../../pilotage-donnees/">Pilotage des ventes</a></li>
+              <li><a href="../../articles/agent-ia-odoo/">Agent pour Odoo</a></li>
+            </ul>
           </div>
-          <span class="lbl lbl-suite">Pour les agences</span>
-          <a href="../../sous-traitance/" class="mega-anim">
-            <span class="i" aria-hidden="true"></span>
-            <span class="t">Sous-traitance</span>
-            <span class="d">Renfort technique aux couleurs de votre agence, sans contact avec le client final.</span>
-          </a>
+          <div class="mm-carte mm-conseil">
+            <p class="mm-t">Consultance</p>
+            <p class="mm-d">Vous ne savez pas par où commencer&nbsp;? On trie vos tâches ensemble.</p>
+            <ul>
+              <li><a href="../../consultance/">La consultance</a></li>
+              <li><a href="../../questions-a-poser/">Les questions à poser</a></li>
+              <li><a href="../../consultant-geo/">Être cité par ChatGPT</a></li>
+            </ul>
+          </div>
+          <div class="mm-carte mm-prod">
+            <p class="mm-t">Production sur mesure</p>
+            <p class="mm-d">Aucun logiciel ne fait ce qu'il vous faut&nbsp;? Je le développe.</p>
+            <ul>
+              <li><a href="../../saas-sur-mesure/">Logiciel métier</a></li>
+              <li><a href="../../sites-web-ia/">Site web</a></li>
+              <li><a href="../../developpeur-wordpress/">WordPress</a></li>
+            </ul>
+          </div>
         </nav>
-        <div class="mega-apart">
-          <span class="lbl">Notre produit</span>
-          <a href="../../pilotage-donnees/" class="mega-anim">
-            <span class="t">Pilotage par les données</span>
-            <span class="d">Vos chiffres croisés avec le contexte extérieur, interrogeables en français.</span>
-          </a>
-        </div>
-        <nav class="mega-plus" aria-label="Pages complémentaires">
-          <span class="lbl">En savoir plus</span>
-          <a href="../../ia-maitrisee/" class="mega-anim"><span class="t">La méthode</span></a>
-          <a href="../../articles/" class="mega-anim"><span class="t">Articles</span></a>
-          <a href="../../a-propos/" class="mega-anim"><span class="t">Parcours</span></a>
-          <a href="../../contact/" class="mega-anim"><span class="t">Parlons-en</span></a>
-        </nav>
-<div class="mega-foot">
+        <div class="mm-bas">
+          <nav aria-label="Pour les agences">
+            <p class="mm-l">Vous êtes une agence&nbsp;?</p>
+            <ul><li><a href="../../sous-traitance/">La sous-traitance</a></li></ul>
+          </nav>
+          <nav aria-label="En savoir plus">
+            <p class="mm-l">Mieux me connaître</p>
+            <ul><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../ia-maitrisee/">La méthode</a></li><li><a href="../../articles/">Articles</a></li></ul>
+          </nav>
           <div>
-            <p class="lbl">Écrire</p>
-            <a href="mailto:contact@arnaudherr.be">contact@arnaudherr.be</a>
-          </div>
-          <div>
-            <p class="lbl">Appeler</p>
-            <a href="tel:+32477672928">+32 477 67 29 28</a>
-          </div>
-          <div>
-            <p class="lbl">Suivre</p>
-            <a href="https://www.linkedin.com/in/arnaud-herr/" rel="noopener">LinkedIn</a>
-          </div>
-          <div>
-            <p class="lbl">Basé en</p>
-            <span>Belgique</span>
+            <p class="mm-l">Me contacter</p>
+            <ul><li><a href="../../contact/">Parlons-en</a></li><li><a href="tel:+32477672928">+32 477 67 29 28</a></li><li><a href="mailto:contact@arnaudherr.be">contact@arnaudherr.be</a></li></ul>
           </div>
         </div>
       </div>
