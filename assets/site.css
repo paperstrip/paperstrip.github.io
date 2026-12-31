@@ -1852,8 +1852,8 @@
   .accueil > section:is(.h-constat,.h-offres,.h-vitrine,.h-projet,.h-lire){padding-block:clamp(76px,9.5vw,152px)}
 
   /* l'ecran du produit depasse du fond violet, comme une image normale.
-     Quand il touche le haut, il se fige et grandit jusqu'a remplir tout
-     l'ecran, en largeur et en hauteur, puis repart avec la page. */
+     Une fois au centre de la fenetre, il se fige et zoome depuis son centre
+     jusqu'a remplir tout l'ecran, puis la page continue. */
   .plein{position:relative;z-index:1;margin-top:clamp(36px,4.2vw,64px);padding-inline:var(--m)}
   .plein-cadre{position:relative;max-width:1506px;margin-inline:auto;overflow:hidden;border-radius:var(--r)}
   .plein-image{display:block;width:100%;height:auto;aspect-ratio:2.37;object-fit:cover;object-position:50% 100%}
@@ -1861,7 +1861,7 @@
   .plein-legende{position:relative;z-index:1;margin:0;padding:16px var(--m) 20px;font-size:15px;line-height:1.3;color:var(--ink-45);background:var(--brand-page);max-width:none}
   .accueil .hero--ecran .hero-fond{height:clamp(100% - var(--reste,56px) - .75 * var(--image-h),100svh - 2 * var(--retrait-fond,0px),100% - var(--reste,56px) - .2 * var(--image-h))}
   .accueil .hero--ecran:has(.anime){overflow:visible}
-  .plein.anime{padding-inline:0;width:var(--l);height:calc(var(--scene) + var(--course));margin-left:calc(50% - var(--l) / 2)}
+  .plein.anime{padding-inline:0;width:var(--l);height:calc(var(--scene) + var(--course));margin-left:calc(50% - var(--l) / 2);margin-top:calc(clamp(36px,4.2vw,64px) - var(--avant));pointer-events:none}
   .plein.anime .plein-cadre{position:sticky;top:0;height:var(--scene);max-width:none;border-radius:0;transform-origin:50% 0;will-change:transform,clip-path}
   .plein.anime .plein-image{position:absolute;inset:auto 0 0;height:var(--dessin);aspect-ratio:auto}
   .plein.anime .plein-ciel{display:block;position:absolute;inset:0 0 auto;height:var(--ciel);background:url(img/cocoon-plein-ciel.webp) 0 0/100% 100%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
@@ -1901,9 +1901,6 @@
   .etape{grid-template-columns:11fr 3fr 11fr}
   .etape-n,.sec-soft .etape-n{width:68px;height:68px;font-size:23px;box-shadow:0 0 0 0 rgb(155 135 224 / 0);transition:background .35s,color .35s,border-color .35s,box-shadow .5s}
   .etape.est-passee .etape-n{background:var(--ink);box-shadow:0 0 0 10px rgb(155 135 224 / .28)}
-  .chemin--anime .mini > *,.chemin--anime .mini li{transition:transform .6s var(--ease),opacity .5s}
-  .chemin--anime .etape:not(.est-vue) .mini > *{opacity:.0;transform:translateY(26px)}
-  .chemin--anime .mini > :nth-child(2){transition-delay:.12s}
 
   /* realisations : deux cadres de meme taille, images entieres */
   .h-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.4vw,22px)}
@@ -1991,3 +1988,40 @@
     .signe blockquote{width:auto;gap:32px}
     .signe footer{grid-template-columns:minmax(0,1fr)}
   }
+
+  /* =============== MISES EN SITUATION ===============
+     Chaque visuel joue son petit scenario une fois, quand il arrive a l'ecran.
+     Le script pose data-a (l'effet) et --t (le moment). Sans script ou en
+     mouvement reduit, l'etat final est affiche directement. */
+  [data-a]{animation:var(--n) var(--dur,.55s) var(--ease) var(--t,0s) backwards paused}
+  .joue [data-a]{animation-play-state:running}
+  [data-a=pose]{--n:a-pose}
+  [data-a=papier]{--n:a-papier;--dur:.8s}
+  [data-a=badge]{--n:a-badge;--dur:.45s}
+  [data-a=mot]{--n:a-mot;--dur:.2s}
+  [data-a=lu]{--n:a-lu;--dur:.5s}
+  [data-a=haut]{--n:a-haut;--dur:.7s;transform-origin:50% 100%}
+  [data-a=bas]{--n:a-bas;--dur:.4s;transform-origin:50% 0}
+  [data-a=large]{--n:a-large;--dur:.8s;transform-origin:0 50%}
+  [data-a=reduit]{--n:a-reduit;--dur:1.1s}
+  [data-a=trace]{--n:a-trace;--dur:.8s}
+  [data-a=clic]{--n:a-clic;--dur:.5s}
+  [data-a=scan]{--n:a-scan;--dur:1.9s}
+  @keyframes a-pose{from{opacity:0;transform:translateY(22px)}}
+  @keyframes a-papier{from{opacity:0;transform:translateY(90px) rotate(-4deg)}}
+  @keyframes a-badge{0%{opacity:0;transform:scale(.5)}65%{opacity:1;transform:scale(1.1)}}
+  @keyframes a-mot{from{opacity:0}}
+  @keyframes a-lu{from{background:linear-gradient(var(--lavender),var(--lavender)) 0 0/0 100% no-repeat}to{background:linear-gradient(var(--lavender),var(--lavender)) 0 0/100% 100% no-repeat}}
+  @keyframes a-haut{from{transform:scaleY(0)}}
+  @keyframes a-bas{from{transform:scaleY(0)}}
+  @keyframes a-large{from{transform:scaleX(0)}}
+  @keyframes a-reduit{from{width:100%}}
+  @keyframes a-trace{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes a-clic{40%{transform:scale(.86)}}
+  @keyframes a-scan{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+  .scan{position:absolute;z-index:2;left:0;right:0;height:3px;background:var(--coral);opacity:0;pointer-events:none}
+  .scan::before{content:"";position:absolute;inset:auto 0 100%;height:54px;background:linear-gradient(transparent,rgb(155 135 224 / .28))}
+  .feuille .h-papier,.demo-page{position:relative;inset:auto;overflow:hidden}
+  .feuille .h-range{z-index:2}
+  .change{justify-self:start;transition:background .3s,color .3s,box-shadow .3s;border-radius:4px}
+  .change.vient{background:var(--lavender);color:#17161C;box-shadow:0 0 0 3px var(--lavender)}

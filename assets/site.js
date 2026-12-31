@@ -49,15 +49,15 @@
   onScroll();
 
   /* ---------- IMAGE PLEIN ÉCRAN ----------
-     L'image défile normalement. Quand elle touche le haut de la fenêtre, elle
-     se fige, le menu se range et elle grandit jusqu'à remplir tout l'écran.
-     Elle repart ensuite avec la page. Sans script ou en mouvement réduit,
+     L'image défile normalement. Une fois au centre de la fenêtre, elle se
+     fige et zoome depuis son centre jusqu'à remplir tout l'écran, puis la
+     page continue. Sans script ou en mouvement réduit,
      elle reste simplement en place. */
   (function(){
     var bloc = document.querySelector('.plein');
     if(!bloc || reduce) return;
     var hero = bloc.parentNode, cadre = bloc.querySelector('.plein-cadre'), entete = document.getElementById('siteHeader');
-    var sommet = 0, course = 0, scene = 0, vue = 0, echelle = 1, cache = 0, etroit = false, largeur = 0, attente = false;
+    var sommet = 0, course = 0, scene = 0, vue = 0, echelle = 1, carte = 0, etroit = false, largeur = 0, attente = false;
     bloc.classList.add('anime');
     function px(nom, v){ hero.style.setProperty(nom, v + 'px'); }
     function mesure(){
@@ -67,15 +67,18 @@
       largeur = l; vue = h; etroit = window.innerWidth <= 600;
       /* sur téléphone, on prévoit la barre d'adresse repliée */
       var plein = etroit ? Math.max(h, document.documentElement.clientHeight) + 60 : h;
-      var dessin = l * (etroit ? 966 / 532 : .625), carte = l * (etroit ? 700 / 532 : 1 / 2.37);
+      var dessin = l * (etroit ? 966 / 532 : .625);
+      carte = l * (etroit ? 700 / 532 : 1 / 2.37);
       scene = Math.round(Math.max(plein, dessin));
       course = Math.round(h * .8);
       echelle = document.querySelector('.hero-tete').offsetWidth / l;
-      cache = scene - carte;
+      /* la scène commence plus haut que l'image visible, qui y est centrée */
+      var avant = Math.max(0, (h - carte * echelle) / 2);
+      px('--avant', avant);
       var ciel = scene - dessin + dessin * .376;
       px('--l', l); px('--course', course); px('--scene', scene); px('--dessin', dessin); px('--ciel', ciel);
       hero.style.setProperty('--agrandi', Math.min(1.5, Math.max(1, ciel * .8 / (l * .19))));
-      px('--reste', Math.round(scene + course + bloc.nextElementSibling.offsetHeight - carte * echelle));
+      px('--reste', Math.round(scene + course + bloc.nextElementSibling.offsetHeight - carte * echelle - avant));
       sommet = bloc.getBoundingClientRect().top + window.scrollY;
       place();
     }
@@ -85,14 +88,15 @@
       /* l'image reste un instant en plein écran avant de repartir */
       var p = Math.min(1, Math.max(0, y / (course * .8)));
       p = p * p * (3 - 2 * p);
-      var s = echelle + (1 - echelle) * p, c = cache * (1 - p);
+      var s = echelle + (1 - echelle) * p, visible = carte + (scene - carte) * p, c = scene - visible;
+      var haut = Math.max(0, (vue - visible * s) / 2);
       if(p === 1){ cadre.style.transform = 'none'; cadre.style.clipPath = 'none'; }
       else {
-        cadre.style.transform = 'translateY(' + (etroit ? 0 : -c * s) + 'px) scale(' + s + ')';
+        cadre.style.transform = 'translateY(' + (haut - (etroit ? 0 : c * s)) + 'px) scale(' + s + ')';
         cadre.style.clipPath = 'inset(' + (etroit ? '0 0 ' + c + 'px 0' : c + 'px 0 0 0') + ' round ' + 14 * (1 - p) / s + 'px)';
       }
       cadre.style.setProperty('--fin', Math.max(0, (p - .72) / .28));
-      entete.classList.toggle('est-rangee', y > -entete.offsetHeight && y < course + scene - vue * .35);
+      entete.classList.toggle('est-rangee', y > course * .05 && y < course + scene - vue * .35);
     }
     function refait(){ largeur = 0; mesure(); }
     mesure();
@@ -100,6 +104,88 @@
     window.addEventListener('resize', mesure);
     window.addEventListener('load', refait);
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(refait);
+  })();
+
+  /* ---------- MISES EN SITUATION ----------
+     Chaque visuel raconte ce que fait l'outil, dans l'ordre : le document
+     arrive, il est lu, il est rangé. Joué une fois, à l'arrivée à l'écran. */
+  (function(){
+    if(reduce || !('IntersectionObserver' in window)) return;
+    function tous(el, q){ return Array.prototype.slice.call(el.querySelectorAll(q)); }
+    function prepare(scene){
+      var t = .15, actes = [];
+      function un(el, effet, suite){
+        if(!el || el.hasAttribute('data-a')) return;
+        el.setAttribute('data-a', effet); el.style.setProperty('--t', t.toFixed(2) + 's'); t += suite;
+      }
+      function serie(els, effet, suite){ els.forEach(function(el){ un(el, effet, suite); }); }
+      /* le texte s'écrit mot par mot */
+      function ecrit(el){
+        if(!el || el.children.length) return;
+        var mots = el.textContent.split(' '), pas = Math.min(.09, 1.1 / mots.length);
+        el.textContent = '';
+        mots.forEach(function(m, i){
+          var x = document.createElement('x-mot'); x.textContent = m;
+          if(i) el.appendChild(document.createTextNode(' '));
+          el.appendChild(x); un(x, 'mot', pas);
+        });
+        t += .2;
+      }
+      function lecture(page){
+        var ligne = document.createElement('span'); ligne.className = 'scan'; page.appendChild(ligne);
+        var debut = t; un(ligne, 'scan', 0);
+        var marques = tous(page, 'mark'), pas = 1.5 / marques.length;
+        t = debut + .3; serie(marques, 'lu', pas); t = debut + 2;
+      }
+      function blocs(el){
+        if(el.matches('.h-papier')){ un(el, 'papier', .8); lecture(el); }
+        else if(el.matches('.h-range')) un(el, 'badge', .4);
+        else if(el.matches('.s-mail--rep')){
+          un(el, 'pose', .5); ecrit(el.querySelector('p')); t += .3;
+          var b = el.querySelector('i'); un(b, 'clic', .5);
+          if(b) actes.push([t - .2, function(){ b.textContent = 'Envoyé'; }]);
+        }
+        else if(el.matches('.s-prix')){
+          /* l'ancien prix partout, puis le nouveau : une fois ici, tout seul là-bas */
+          var prix = tous(el, 'b'), neuf = prix.map(function(b){ return b.textContent; });
+          prix.forEach(function(b){ b.textContent = '22,90\u00a0€'; b.classList.add('change'); });
+          function passe(b, n){ actes.push([t, function(){ b.textContent = neuf[n]; b.classList.add('vient'); setTimeout(function(){ b.classList.remove('vient'); }, 700); }]); }
+          t += .7; passe(prix[0], 0); t += .4; un(el.querySelector('svg'), 'trace', .8);
+          passe(prix[1], 1); t += .25; passe(prix[2], 2); t += .4;
+        }
+        else if(el.matches('.m-docs,.m-liste')){ serie(tous(el, 'li'), 'pose', .16); t += .3; serie(tous(el, 'em'), 'badge', .32); }
+        else if(el.matches('.m-bulle--moi')){ un(el, 'pose', .4); ecrit(el); }
+        else if(el.matches('.m-devis')){ un(el, 'pose', .45); tous(el, 'p').forEach(function(p){ un(p, 'pose', .2); un(p.querySelector('i'), 'large', .3); }); }
+        else if(el.matches('.m-temps')) tous(el, 'i').forEach(function(i){ var f = i.matches('.fort'); un(i.previousElementSibling, 'mot', .1); un(i, f ? 'reduit' : 'large', .8); });
+        else if(el.matches('.m-choix')){ serie(tous(el, 'span'), 'pose', .2); }
+        else if(el.matches('.m-flux')){ un(el.querySelector('b'), 'pose', .5); un(el.querySelector('i'), 'bas', .35); un(el.querySelector('div'), 'mot', .1); serie(tous(el, 'span'), 'pose', .25); }
+        else if(el.matches('.m-champs')){ un(el, 'pose', .5); serie(tous(el, 'em'), 'badge', .35); }
+        else if(el.matches('.m-google')){ un(el, 'pose', .45); ecrit(el.querySelector('b')); un(el.querySelector('p'), 'pose', .3); }
+        else if(el.matches('.m-barres,.s-carte')){ un(el, 'pose', .35); serie(tous(el, 'i'), 'haut', .12); un(el.querySelector('.s-axe'), 'mot', .3); t += .4; }
+        else if(el.matches('.m-titres,.m-code,.s-groupes')){ serie(tous(el, 'p'), 'pose', .35); }
+        else if(el.matches('.s-page')) Array.prototype.forEach.call(el.children, blocs);
+        else if(el.matches('.s-etat')) un(el, 'badge', .4);
+        else un(el, 'pose', .55);
+      }
+      if(scene.matches('.demo-cadre')){
+        var li = tous(scene, '.demo-recus li'), page = scene.querySelector('.demo-page');
+        serie(li, 'pose', .18); t += .2; un(page, 'pose', .4); lecture(page);
+        un(scene.querySelector('.demo-nom s'), 'mot', .3); un(scene.querySelector('.demo-nom b'), 'badge', .4);
+        serie(tous(scene, 'dl > div'), 'pose', .28); serie(tous(scene, '.demo-recus li span'), 'badge', .28);
+        un(scene.querySelector('.demo-note'), 'pose', .3);
+      }
+      else Array.prototype.forEach.call(scene.children, blocs);
+      return actes;
+    }
+    var plans = new Map();
+    var oeil = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(e){
+        if(!e.isIntersecting) return;
+        oeil.unobserve(e.target); e.target.classList.add('joue');
+        plans.get(e.target).forEach(function(a){ setTimeout(a[1], a[0] * 1000); });
+      });
+    }, {threshold:.3, rootMargin:'0px 0px -18% 0px'});
+    tous(document, '.feuille-scene, .mini, .demo-cadre').forEach(function(s){ plans.set(s, prepare(s)); oeil.observe(s); });
   })();
 
   /* ---------- CHEMIN DES ÉTAPES ----------
@@ -110,7 +196,6 @@
     var fond = document.createElementNS(ns, 'path'), plein = document.createElementNS(ns, 'path');
     svg.setAttribute('class', 'chemin-trace'); svg.setAttribute('aria-hidden', 'true');
     svg.appendChild(fond); svg.appendChild(plein); ol.insertBefore(svg, ol.firstChild);
-    if(!reduce) ol.classList.add('chemin--anime');
     var etapes = Array.prototype.slice.call(ol.querySelectorAll('.etape'));
     var points = [], long = 0, attente = false;
     function trace(){
@@ -139,10 +224,7 @@
         for(i = 0; i < 14; i++){ m = (bas + haut) / 2; if(plein.getPointAtLength(m).y < y) bas = m; else haut = m; }
       }
       plein.style.strokeDashoffset = long - haut;
-      etapes.forEach(function(e, n){
-        e.classList.toggle('est-passee', y >= points[n].y);
-        if(y + window.innerHeight * .24 >= points[n].y) e.classList.add('est-vue');
-      });
+      etapes.forEach(function(e, n){ e.classList.toggle('est-passee', y >= points[n].y); });
     }
     trace();
     window.addEventListener('scroll', function(){ if(!attente){ attente = true; requestAnimationFrame(avance); } }, {passive:true});
