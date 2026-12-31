@@ -504,6 +504,8 @@
   .capture{margin:clamp(30px,4vw,44px) 0 0}
   .g2 > .capture{margin:0}
   .capture img{display:block;width:100%;height:auto;border-radius:var(--r)}
+  .capture--bord img{border:1px solid var(--line)}
+  .capture + .g3{margin-top:clamp(30px,4vw,44px)}
   .capture figcaption{margin-top:12px;font-size:var(--t-sm);color:var(--ink-70)}
 
   .shot{border-radius:var(--r);overflow:hidden;background:var(--ink)}
