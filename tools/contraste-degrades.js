@@ -36,7 +36,9 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
       // Bloc amene dans la fenetre, textes releves puis masques : rien n'est
       // redimensionne, la mise en page reste celle qui est mesuree.
       const textes = await p.evaluate(bi => {
-        const bloc = document.querySelectorAll('[data-fond]')[bi];
+        const fond = document.querySelectorAll('[data-fond]')[bi];
+        // sur l'accueil le violet est un panneau voisin des textes : on mesure leur parent commun
+        const bloc = fond.matches('.hero-fond') ? fond.parentElement : fond;
         bloc.scrollIntoView({ block: 'start' });
         const out = [], walker = document.createTreeWalker(bloc, NodeFilter.SHOW_TEXT);
         let n;
@@ -53,7 +55,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
               x: box.left, y: box.top, w: box.width, h: box.height });
           }
         }
-        bloc.querySelectorAll('*').forEach(e => {
+        bloc.querySelectorAll('*:not([data-fond])').forEach(e => {
           e.dataset.c = '1'; e.style.setProperty('color', 'transparent', 'important');
           e.style.setProperty('border-color', 'transparent', 'important');
           e.style.setProperty('text-decoration-color', 'transparent', 'important');
