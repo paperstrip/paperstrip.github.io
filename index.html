@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="stylesheet" href="assets/site.css?v=2026-12-31d">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-31e">
 
 <script type="application/ld+json">
 {
@@ -464,38 +464,81 @@
 
 <main id="main" class="accueil">
 
-  <section class="hero" aria-labelledby="hero-title" data-fond="v1">
+  <section class="hero hero--ecran" aria-labelledby="hero-title" data-fond="v1">
     <div class="hero-content">
       <div class="wrap">
-        <h1 id="hero-title" data-rv>Consultant IA freelance en Belgique&nbsp;: <em>on commence par ce qui vous coûte le plus de temps.</em></h1>
-        <div class="hero-bas" data-rv>
-          <p class="hero-line">Consultance, agents IA branchés sur vos outils métier, automatisation des processus et
-          développement sur mesure. Pour les PME et les entreprises de Wallonie et de Bruxelles.</p>
-          <p class="hero-btns"><a href="contact/" class="btn">En parler</a>
-          <a href="#preuve" class="btn btn-clair">Voir ce qui tourne déjà</a></p>
+        <div class="hero-tete">
+          <h1 id="hero-title" data-rv>Consultant IA freelance en Belgique&nbsp;: <em>on commence par ce qui vous coûte le plus de temps.</em></h1>
+          <div class="hero-cote" data-rv>
+            <p class="hero-line">Consultance, agents IA branchés sur vos outils métier, automatisation des processus et
+            développement sur mesure. Pour les PME et les entreprises de Wallonie et de Bruxelles.</p>
+            <p class="hero-btns"><a href="contact/" class="btn">En parler</a>
+            <a href="#preuve" class="btn btn-clair">Voir ce qui tourne déjà</a></p>
+          </div>
         </div>
+        <picture class="hero-ecran">
+          <source media="(max-width:600px)" srcset="assets/img/cocoon-ecran-mobile.webp" width="532" height="700">
+          <img src="assets/img/cocoon-ecran.webp" srcset="assets/img/cocoon-ecran-1200.webp 1200w, assets/img/cocoon-ecran.webp 1920w" sizes="(max-width:1360px) 92vw, 1274px" width="1920" height="810" decoding="async" alt="Cocoon sur ordinateur et sur téléphone : objectif du mois, chiffre d'affaires, commandes, ventes par mois et newsletter à valider.">
+        </picture>
       </div>
     </div>
   </section>
 
+  <div class="wrap">
+    <p class="hero-legende"><span>Un exemple de réalisation : Cocoon, développé en collaboration avec Wecocoon.</span>
+    <span>Données de démonstration</span></p>
+  </div>
+
+  <div class="wrap parcours">
+    <p data-rv>Freelance, après plus de sept ans à la technique de Wibicom en marketing digital, et en
+    collaboration avec deux agences : Clevermint pour le développement sur mesure, Wecocoon pour l'intelligence
+    artificielle. C'est de cette expérience de terrain que je tire mon
+    approche : savoir trancher entre ce qui mérite d'être construit et ce qui n'en vaut pas la peine.</p>
+  </div>
+
   <section id="paliers" aria-labelledby="paliers-title">
     <div class="wrap">
       <h2 class="sec-head" id="paliers-title" data-rv>Trois niveaux d'intervention</h2>
-      <p class="lead" data-rv>Ils s'enchaînent ou se prennent séparément. On démarre là où le retour est le plus net.</p>
+      <p class="lead" data-rv>Ils s'enchaînent ou se prennent séparément. On démarre là où le retour est le plus net,
+      et on ne passe au niveau suivant que sur la base de résultats mesurés.</p>
       <div class="lignes">
         <article class="ligne" data-rv>
           <h3>Consultance</h3>
-          <p>On identifie ensemble où l'IA a un retour réel, avant qu'une ligne de code ne soit écrite. Vous savez où investir avant de dépenser.</p>
+          <div>
+          <p>On identifie ensemble où l'IA a un retour réel, avant qu'une ligne de code ne soit écrite. Vous
+          savez où investir avant de dépenser.</p>
+          <ul class="checks">
+            <li>Un cadrage à deux : vos tâches, votre estimation du temps passé, mes questions</li>
+            <li>Deux ou trois chantiers chiffrés en heures, et un devis</li>
+            <li>Audit ou analyse d'un existant si besoin, à 95 € de l'heure HTVA</li>
+          </ul>
+          </div>
           <p class="ligne-liens"><a class="lnk" href="consultance/">Voir la consultance</a></p>
         </article>
         <article class="ligne" data-rv>
           <h3>Agents métier</h3>
-          <p>Des agents IA branchés sur l'ERP, le CRM ou la boutique en ligne qui tournent déjà. Vos équipes ne changent pas d'écran.</p>
+          <div>
+          <p>Des agents IA construits puis livrés en API, branchés sur l'ERP, le CRM ou la boutique en
+          ligne qui tournent déjà. Vos équipes ne changent pas d'écran.</p>
+          <ul class="checks">
+            <li>Tri documentaire, réponses assistées, ponts entre systèmes</li>
+            <li>Livré en API : vos intégrateurs gardent la main sur leur plateforme</li>
+            <li>IA sur serveurs européens, aucune donnée conservée ni réutilisée</li>
+          </ul>
+          </div>
           <p class="ligne-liens"><a class="lnk" href="agents-metier/">Voir les agents métier</a></p>
         </article>
         <article class="ligne" data-rv>
           <h3>Production sur mesure</h3>
-          <p>Quand l'outil n'existe pas, il se construit : logiciel métier, site web ou WordPress, avec les cas limites traités.</p>
+          <div>
+          <p>Quand l'outil n'existe pas, je le construis. L'IA accélère l'écriture, le reste vient de dix ans
+          de développement web, du front-end à la direction technique.</p>
+          <ul class="checks">
+            <li>Logiciels métier construits en semaines plutôt qu'en trimestres</li>
+            <li>Sites statiques ou WordPress, générés puis repris à la main</li>
+            <li>Cas limites traités et tests là où une erreur coûte de l'argent</li>
+          </ul>
+          </div>
           <p class="ligne-liens"><a class="lnk" href="saas-sur-mesure/">Logiciel métier sur mesure</a>
             <a class="lnk" href="sites-web-ia/">Sites web</a>
             <a class="lnk" href="developpeur-wordpress/">Développeur WordPress</a>
@@ -508,45 +551,91 @@
     </div>
   </section>
 
+  <section class="sec-soft" id="constat" aria-labelledby="constat-title">
+    <div class="wrap">
+      <div class="constantes">
+        <h2 class="sec-head" id="constat-title" data-rv>Le problème : le travail invisible</h2>
+        <div class="texte" data-rv>
+          <p>La plupart des entreprises que je rencontre ne manquent pas d'outils. Elles en ont souvent trop. Un ERP, un CRM, une boutique en ligne, et deux ou trois tableurs qui font le joint entre les trois sans que personne ne sache lequel fait foi.</p>
+          <p><b>Conséquence :</b> l'information se disperse. Les documents arrivent par mail, quelqu'un les ouvre un par un, les renomme et les classe. Une réponse client est réécrite de zéro alors que le même cas s'est présenté vingt fois depuis janvier. Les stocks et les prix sont ressaisis à deux endroits, et un jour les deux ne disent plus la même chose.</p>
+          <p><b>Le résultat :</b> des personnes compétentes passent une partie de leur semaine sur du travail répétitif que personne ne facture et que tout le monde paie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="preuve" aria-labelledby="preuve-title">
     <div class="wrap">
       <h2 class="sec-head" id="preuve-title" data-rv>Ce qui tourne déjà chez des clients</h2>
-      <p class="lead" data-rv>Les noms restent confidentiels, les mécanismes et les volumes sont publics.</p>
+      <p class="lead" data-rv>Des systèmes en service aujourd'hui. Les noms restent confidentiels,
+      les mécanismes et les volumes sont publics.</p>
       <ul class="lignes">
         <li class="ligne" data-rv>
           <p class="ligne-type">Agent métier</p>
           <h3>Des documents rattachés au bon dossier, automatiquement</h3>
-          <p>Cent à deux cents documents par mois. Les cas douteux sont mis de côté pour un humain. <a class="lnk" href="articles/pourquoi-une-automatisation-plante-en-production/">Comment il a été fiabilisé</a></p>
+          <div>
+            <p>L'agent lit chaque document entrant, puis le croise avec l'ERP pour retrouver le bon
+          client avant de le classer. Le document seul ne suffit pas : la clé est dans vos données.</p>
+            <p class="fait-l">Cent à deux cents documents par mois. Les cas douteux sont mis de côté pour un humain,
+          jamais tranchés à l'aveugle.</p>
+            <p><a class="lnk" href="articles/pourquoi-une-automatisation-plante-en-production/">Comment il a été
+          fiabilisé</a></p>
+          </div>
         </li>
         <li class="ligne" data-rv>
           <p class="ligne-type">Réponses client</p>
           <h3>Une équipe de première ligne qui ne repart plus de zéro</h3>
-          <p>Un volume d'environ 10 000 mails par mois.</p>
+          <div>
+            <p>Un système de recherche branché sur Salesforce va chercher le contexte du dossier et
+          pré-rédige la réponse. L'agent relit, corrige et envoie. Personne n'écrit sous la dictée d'un
+          modèle.</p>
+            <p class="fait-l">Un volume d'environ 10 000 mails par mois.</p>
+          </div>
         </li>
         <li class="ligne" data-rv>
           <p class="ligne-type">Automatisation</p>
           <h3>Un audit de référencement qui se fait tout seul</h3>
-          <p>Un rapport par mois, pour une vingtaine de centimes. <a class="lnk" href="articles/combien-coute-une-automatisation-ia/">Le détail du calcul</a></p>
+          <div>
+            <p>Il va chercher les données de la Search Console, regarde ce que font les concurrents,
+          interroge PageSpeed Insights, puis rédige le rapport.</p>
+            <p class="fait-l">80 000 tokens par exécution, soit un rapport par mois pour une vingtaine de
+          centimes.</p>
+            <p><a class="lnk" href="articles/combien-coute-une-automatisation-ia/">Le détail du calcul</a></p>
+          </div>
         </li>
         <li class="ligne" data-rv>
           <p class="ligne-type">Adoption</p>
           <h3>Une extension de navigateur que le client étend à toute son équipe</h3>
-          <p>Installée pour un test, le client la déploie maintenant chez ses cinq autres employés.</p>
+          <div>
+            <p>Elle suggère la réponse à l'agent et récupère le contexte toute seule, dans
+          l'interface qu'il utilisait déjà. Installée pour un test, elle n'a plus quitté le poste.</p>
+            <p class="fait-l">Le client la déploie maintenant sur les postes de ses cinq autres employés.</p>
+          </div>
         </li>
         <li class="ligne" data-rv>
           <p class="ligne-type">Exploitation</p>
           <h3>Une supervision qui prévient avant le client</h3>
-          <p>Dix sites clients sous surveillance.</p>
+          <div>
+            <p>Elle vérifie l'état des sites en continu et donne l'alerte dès que l'un d'eux tombe,
+          sans attendre qu'un client appelle.</p>
+            <p class="fait-l">Dix sites clients sous surveillance.</p>
+          </div>
         </li>
         <li class="ligne" data-rv>
           <p class="ligne-type">Production</p>
           <h3>Des pages WordPress produites sans ouvrir WordPress</h3>
-          <p>Une quinzaine de pages. Tout arrive en brouillon, rien ne se publie tout seul. <a class="lnk" href="articles/brancher-un-mcp-sur-wordpress/">Comment c'est branché</a></p>
+          <div>
+            <p>Un serveur MCP posé sur le page builder : les pages se créent et se modifient de l'extérieur,
+          en restant dans la charte, sans passer par l'administration.</p>
+            <p class="fait-l">Une quinzaine de pages produites ainsi. Tout arrive en brouillon, rien ne se
+          publie tout seul.</p>
+            <p><a class="lnk" href="articles/brancher-un-mcp-sur-wordpress/">Comment c'est branché</a></p>
+          </div>
         </li>
         <li class="ligne" data-rv>
           <p class="ligne-type">Sites web</p>
           <h3>Plus de cinquante sites en production</h3>
-          <p>L'un d'eux a été élu <a class="lnk" href="https://www.cssdesignawards.com/sites/panda-gin/39696/" rel="noopener" target="_blank">Website of the Day</a> par CSS Design Awards.</p>
+          <p>Construits avant que l'IA ne s'en mêle. C'est de là que vient le jugement sur ce qu'elle sait faire, et sur ce qu'elle ne fait pas. L'un d'eux a été élu <a class="lnk" href="https://www.cssdesignawards.com/sites/panda-gin/39696/" rel="noopener" target="_blank">Website of the Day</a> par CSS Design Awards.</p>
         </li>
       </ul>
     </div>
@@ -560,8 +649,7 @@
       <div class="g2 tuiles">
         <article class="tuile" data-rv>
           <picture>
-            <source media="(max-width:600px)" srcset="assets/img/cocoon-accueil-tuile.webp">
-            <img src="assets/img/cocoon-accueil.webp" srcset="assets/img/cocoon-accueil-800.webp 800w, assets/img/cocoon-accueil-1200.webp 1200w, assets/img/cocoon-accueil.webp 2000w" sizes="(max-width:900px) 92vw, 640px" width="2000" height="1250" loading="lazy" decoding="async" alt="Cocoon : les ventes, les prévisions et les newsletters réunies dans un seul écran, sur ordinateur et sur téléphone.">
+            <img src="assets/img/cocoon-activite.webp" srcset="assets/img/cocoon-activite-800.webp 800w, assets/img/cocoon-activite-1200.webp 1200w, assets/img/cocoon-activite.webp 2000w" sizes="(max-width:900px) 92vw, 640px" width="2000" height="1250" loading="lazy" decoding="async" alt="Cocoon : le chiffre d'affaires, les commandes et le panier moyen du mois, comparés à la période précédente.">
           </picture>
           <p class="tuile-ex">Exemple : Cocoon, développé en collaboration avec Wecocoon</p>
           <h3>Une plateforme de pilotage</h3>
@@ -598,24 +686,77 @@
         <div class="points">
           <div class="point" data-rv>
             <h3>Vous parlez à la personne qui construit</h3>
-            <p>Celui qui chiffre est celui qui écrit le code, et c'est aussi lui qui répond quand ça coince.</p>
+            <p>Pas de chef de projet qui traduit, pas d'équipe qu'on ne verra jamais. Celui qui chiffre est celui qui écrit le code, et c'est aussi lui qui répond quand ça coince.</p>
           </div>
           <div class="point" data-rv>
             <h3>On commence petit, exprès</h3>
-            <p>Un seul cas d'usage, mis en service vite et jugé sur des faits. Dès 500&nbsp;€ HT pour un premier agent.</p>
+            <p>Un seul cas d'usage mis en production vite et jugé en conditions réelles. Un périmètre étroit coûte moins cher à mener qu'un grand projet, et il se juge sur des faits au lieu d'une promesse. Dès 500&nbsp;€ HT pour un premier agent, chiffré avant de commencer.</p>
           </div>
           <div class="point" data-rv>
             <h3>On mesure avant, puis après</h3>
-            <p>Le temps passé est chiffré avant de toucher à quoi que ce soit. <a class="lnk" href="consultance/">Le déroulé, du cadrage au déploiement</a></p>
+            <p>Le temps passé sur le geste répétitif est chiffré avant qu'on touche à quoi que ce soit. Sans ce point de départ, personne ne peut dire si le projet a servi.</p>
           </div>
           <div class="point" data-rv>
-            <h3>Vos données restent en Europe</h3>
-            <p>Modèles d'IA sur serveurs européens. Rien n'est conservé, rien ne sert à entraîner un modèle. <a class="lnk" href="articles/ia-rgpd-ai-act-donnees-entreprise/">Le RGPD et l'AI Act en détail</a></p>
+            <h3>Dix ans de développement web</h3>
+            <p>Du front-end à la direction technique. Un profil full stack, et des systèmes qui tournent encore.</p>
           </div>
         </div>
       </div>
-      <p class="mention" data-rv>Pour aller plus loin : <a class="lnk" href="ia-maitrisee/">la méthode pour garder
-      l'IA sous contrôle</a> et <a class="lnk" href="articles/">les articles écrits depuis des projets réels</a>.</p>
+      <p class="mention" data-rv>La méthode de production, elle, est détaillée à part :
+      <a class="lnk" href="ia-maitrisee/">comment je tiens l'IA au lieu de la subir</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec-soft" id="methode" aria-labelledby="methode-title">
+    <div class="wrap">
+      <div class="constantes">
+        <h2 class="sec-head" id="methode-title" data-rv>Le cadrage vient toujours avant le reste</h2>
+        <div class="texte" data-rv>
+          <p>Avant de chiffrer quoi que ce soit, on regarde ensemble ce qui vous coûte du temps
+      aujourd'hui et ce qu'une automatisation demanderait. Vous apportez vos tâches et le temps qu'elles
+      prennent, j'apporte les questions et le chiffrage. C'est la première étape de la
+      <a class="lnk" href="consultance/">consultance</a>, et c'est là que se joue si un chantier vaut la peine.</p>
+          <p><a class="lnk" href="consultance/">Voir le déroulé, du cadrage au déploiement</a></p>
+          <p>Et pour voir comment ça se passe une fois lancé :
+          <a class="lnk" href="articles/">les articles écrits depuis des projets réels</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cadre-title">
+    <div class="wrap">
+      <h2 class="sec-head" id="cadre-title" data-rv>Vos données travaillent pour vous, et pour personne d'autre</h2>
+      <p class="lead" data-rv>RGPD, AI Act, entraînement des modèles : les questions que pose votre délégué à la
+          protection des données ont une réponse écrite avant la première ligne de code. Six garanties, qui ne se
+          renégocient pas en cours de route. Le détail est dans
+          <a class="lnk" href="articles/ia-rgpd-ai-act-donnees-entreprise/">l'article sur le RGPD et l'AI Act</a>.</p>
+      <div class="points points--3">
+        <div class="point" data-rv>
+          <h3>Une IA sur serveurs européens</h3>
+          <p>Les modèles d'IA tournent sur des serveurs situés en Europe, via une plateforme européenne soumise au RGPD et encadrée par un contrat de sous-traitance des données. Les modèles hébergés hors d'Europe sont refusés. Rien ne passe par un service d'IA grand public.</p>
+        </div>
+        <div class="point" data-rv>
+          <h3>Aucun entraînement sur vos données</h3>
+          <p>Rétention nulle de bout en bout : ni la plateforme ni le fournisseur du modèle ne conservent vos demandes, et elles n'entraînent aucun modèle. Vos documents, vos clients et vos chiffres servent à traiter votre demande, puis s'arrêtent là.</p>
+        </div>
+        <div class="point" data-rv>
+          <h3>Conçu pour l'AI Act</h3>
+          <p>Chaque cas d'usage est classé selon le règlement européen sur l'IA dès le cadrage. Ceux qui lisent un texte préparé par l'IA le savent, et un humain tranche partout où la décision engage l'entreprise.</p>
+        </div>
+        <div class="point" data-rv>
+          <h3>Anonymisation avant traitement</h3>
+          <p>Les données personnelles sont retirées ou masquées avant d'entrer dans la chaîne, jamais après coup.</p>
+        </div>
+        <div class="point" data-rv>
+          <h3>Sites et plateformes hébergés en Belgique</h3>
+          <p>Les sites, interfaces et applications livrés tournent sur notre infrastructure en Belgique, bases de données comprises.</p>
+        </div>
+        <div class="point" data-rv>
+          <h3>Traçabilité de bout en bout</h3>
+          <p>Chaque traitement laisse une trace : ce qui est entré, ce qui en est sorti, et quand. Vous remontez le fil d'une décision automatisée sans dépendre de personne.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -624,7 +765,7 @@
       <div class="cta-in">
         <div>
           <h2 id="contact-title">Vous avez un chantier en tête, ou seulement un doute ?</h2>
-          <p>Un appel, sans engagement. Vous repartez en sachant par où commencer et ce que ça demande comme travail.</p>
+          <p>Un appel, sans engagement. Vous repartez en sachant par quel palier commencer, ce que ça demande comme travail et ce que vous pouvez en attendre.</p>
         </div>
         <a href="contact/" class="btn btn-block">En parler</a>
       </div>

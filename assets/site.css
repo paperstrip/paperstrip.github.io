@@ -1048,6 +1048,28 @@
   }
   .accueil .hero-line{flex:1 1 320px;max-width:58ch;margin:0;font-size:18px}
   .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+  /* hero avec un ecran de produit pose sur le bord bas du panneau */
+  .accueil .hero--ecran{display:block;min-height:0;padding-block:0}
+  .accueil .hero--ecran .hero-content{padding-top:clamp(120px,11.5vw,184px);padding-bottom:0}
+  .hero-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 64px}
+  .accueil .hero--ecran h1{flex:999 1 520px;margin-bottom:0}
+  .hero-cote{flex:1 1 380px;max-width:480px}
+  .accueil .hero--ecran .hero-line{margin-bottom:24px}
+  .hero-ecran{display:block;margin-top:clamp(36px,4.2vw,64px)}
+  .hero-ecran img{width:100%;height:auto;border-radius:var(--r) var(--r) 0 0}
+  .hero-legende{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-top:14px;font-size:15px;color:var(--ink-45)}
+  p.hero-legende{max-width:none}
+  .parcours{padding-top:clamp(48px,5vw,80px)}
+  .parcours p{font-size:clamp(19px,1.7vw,24px);line-height:1.42;max-width:62ch}
+  .texte{display:grid;gap:20px;max-width:68ch}
+  .texte p{color:var(--ink-70);line-height:1.55}
+  .texte b{color:var(--ink);font-weight:600}
+  .ligne > div{display:grid;gap:12px;align-content:start}
+  .accueil .ligne .fait-l{color:var(--ink)}
+  article.ligne{grid-template-columns:1fr 1.5fr .7fr}
+  li.ligne{grid-template-columns:.6fr 1.1fr 1.6fr}
+  .accueil .ligne .checks{margin-top:4px;gap:8px}
+  .accueil .points--3{grid-template-columns:repeat(3,1fr);margin-top:clamp(32px,4vw,56px)}
   .btn-clair{background:transparent;color:var(--on-dark);border:1px solid var(--on-dark-40)}
   .btn-clair:hover{background:var(--on-dark-12)}
   .lignes{margin-top:clamp(32px,4vw,56px)}
@@ -1059,7 +1081,7 @@
   article.ligne h3{font-size:clamp(21px,1.8vw,26px);line-height:1.2}
   li.ligne h3,.point h3,.tuile h3{font-weight:500}
   .ligne-liens{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-  .accueil .ligne .lnk,.accueil .tuile .lnk,.accueil .point .lnk{color:var(--coral-t)}
+  .accueil .ligne .lnk,.accueil .texte .lnk,.accueil .tuile .lnk,.accueil .point .lnk{color:var(--coral-t)}
   .tuiles{gap:48px clamp(20px,2.4vw,36px);margin-top:clamp(32px,4vw,56px)}
   .tuile img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:20% 50%;border-radius:var(--r);margin-bottom:22px}
   .tuile-ex{font-size:15px;font-weight:600}
@@ -1083,7 +1105,7 @@
   .accueil .cta-in > div{flex:1 1 320px}
   .accueil .cta-in p{margin-bottom:0}
   @media(max-width:900px){
-    .ligne,.constantes,.points{grid-template-columns:1fr}
+    article.ligne,li.ligne,.constantes,.points,.accueil .points--3{grid-template-columns:1fr}
     .constantes .sec-head{max-width:none}
     .points{gap:28px}
   }
