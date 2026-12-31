@@ -71,7 +71,12 @@
   if(/^\/contact\/merci\/?$/.test(location.pathname)){
     var envoye = null;
     try { envoye = sessionStorage.getItem(ENVOI); sessionStorage.removeItem(ENVOI); } catch(err){}
-    if(envoye){ gtag('event', 'generate_lead', { form_id: 'contact' }); }
+    if(envoye){
+      gtag('event', 'generate_lead', { form_id: 'contact' });
+      /* pas de chargement differe ici : un visiteur qui ferme la page dans
+         les quatre secondes ne serait pas compte */
+      chargeGTM();
+    }
   }
 
   /* ---------- BANDEAU ---------- */
