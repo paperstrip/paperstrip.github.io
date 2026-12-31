@@ -323,7 +323,7 @@
           <li><span aria-current="page">Pilotage par les données</span></li>
         </ol>
       </nav>
-      <div class="hero-tete">
+      <div class="hero-tete hero-tete--visuel">
         <div class="hero-titre">
       <h1 id="h1" data-rv>Prévoir vos ventes et savoir <em>quoi faire ensuite</em>.</h1>
         </div>
@@ -333,6 +333,7 @@
         <a href="../contact/" class="btn btn-block">Parler de mes chiffres</a>
       </p>
         </div>
+        <div class="hero-visuel mini" aria-hidden="true"><div class="s-carte"><p><b>Ventes de la semaine</b><span>Exemple fictif</span></p><div class="s-prev"><i style="height:56%"></i><i style="height:62%"></i><i style="height:34%"></i><i style="height:70%"></i><i class="prev" style="height:78%"></i><i class="prev" style="height:92%"></i></div></div><div class="m-bulle m-bulle--moi">Mercredi, il a plu toute la journée.</div></div>
       </div>
     </div>
   </section>
@@ -417,18 +418,27 @@
         <h2 class="sec-head" id="s-action" data-rv>Agir avant la prochaine mauvaise semaine</h2>
         <p class="lead" data-rv>La plateforme prévoit vos ventes, puis prépare les newsletters et les publicités. Une personne valide avant chaque envoi.</p>
       </div>
-      <div class="g3">
-        <article class="card" data-rv>
-          <h3>Prévoir les ventes</h3>
-          <p>Une estimation calculée sur vos ventes passées, la météo, les congés et les grèves. Vous adaptez le stock, le personnel et les promotions à temps.</p>
+      <div class="pile">
+        <article class="feuille">
+          <div class="feuille-texte">
+            <h3>Prévoir les ventes</h3>
+            <p>Une estimation calculée sur vos ventes passées, la météo, les congés et les grèves. Vous adaptez le stock, le personnel et les promotions à temps.</p>
+          </div>
+          <div class="feuille-scene feuille-scene--lavande"><div class="s-carte" aria-hidden="true"><p><b>Ventes prévues</b><span>Exemple fictif</span></p><div class="s-prev"><i style="height:52%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:66%"></i><i class="prev" style="height:40%"></i><i class="prev" style="height:82%"></i><i class="prev" style="height:90%"></i></div><p class="s-axe"><span>Passé</span><span>Pluie</span><span>Week-end férié</span></p></div></div>
         </article>
-        <article class="card" data-rv>
-          <h3>Des audiences pour vos newsletters</h3>
-          <p>Vos clients sont regroupés selon ce qu'ils achètent. Vous envoyez à chaque groupe une newsletter qui le concerne, plutôt que la même à tout le monde.</p>
+        <article class="feuille">
+          <div class="feuille-texte">
+            <h3>Des audiences pour vos newsletters</h3>
+            <p>Vos clients sont regroupés selon ce qu'ils achètent. Vous envoyez à chaque groupe une newsletter qui le concerne, plutôt que la même à tout le monde.</p>
+          </div>
+          <div class="feuille-scene" data-fond="v2"><div class="s-groupes" aria-hidden="true"><p><b>Achètent du vin rouge</b><span>Newsletter&nbsp;: les nouveaux rouges</span></p><p><b>Offrent des coffrets</b><span>Newsletter&nbsp;: les fêtes</span></p><p><b>Pas revenus depuis un an</b><span>Newsletter&nbsp;: ce qui a changé</span></p></div></div>
         </article>
-        <article class="card" data-rv>
-          <h3>Des audiences pour le retargeting</h3>
-          <p>Les mêmes groupes servent à vos publicités en ligne, pour vous adresser à des personnes qui ont déjà acheté chez vous.</p>
+        <article class="feuille">
+          <div class="feuille-texte">
+            <h3>Des audiences pour le retargeting</h3>
+            <p>Les mêmes groupes servent à vos publicités en ligne, pour vous adresser à des personnes qui ont déjà acheté chez vous.</p>
+          </div>
+          <div class="feuille-scene feuille-scene--nuit"><div class="s-pub" aria-hidden="true"><span>Publicité</span><b>Vos coffrets sont de retour</b><p>Montrée aux clients qui en ont déjà acheté.</p></div></div>
         </article>
       </div>
       <div class="g2">
@@ -469,7 +479,7 @@
       <div class="g3">
         <article class="card" data-rv>
           <h3>Le socle</h3>
-          <p>On connecte votre caisse, votre boutique, votre ERP et votre comptabilité. Les données sont nettoyées et conservées pour pouvoir comparer d'une année à l'autre.</p>
+          <p>On connecte votre caisse, votre boutique, votre ERP et votre comptabilité. Vous comparez d'une année à l'autre.</p>
         </article>
         <article class="card" data-rv>
           <h3>Les modules</h3>
@@ -477,7 +487,7 @@
         </article>
         <article class="card" data-rv>
           <h3>L'assistant</h3>
-          <p>Vous posez une question en français, il répond et montre les chiffres utilisés. Il tourne sur des serveurs européens, et vos données ne sont ni conservées ni utilisées pour l'entraîner.</p>
+          <p>Vous posez une question en français, il répond et montre les chiffres utilisés. Serveurs européens, sans entraînement sur vos données.</p>
         </article>
         <article class="card" data-rv>
           <h3>Le sur-mesure</h3>
@@ -485,19 +495,15 @@
         </article>
         <article class="card" data-rv>
           <h3>Ce que vous payez</h3>
-          <p>L'adaptation à votre métier au départ, puis un abonnement qui couvre la plateforme, l'hébergement, les
-          mises à jour et l'accès aux données de contexte. Les deux montants sont annoncés avant de commencer.</p>
+          <p>L'adaptation à votre métier au départ, puis un abonnement. Les deux montants sont annoncés avant de commencer.</p>
         </article>
         <article class="card" data-rv>
           <h3>Où vivent les données</h3>
-          <p>La plateforme tourne sur notre infrastructure, en Belgique. Vous n'avez ni serveur à fournir ni
-          administration à assurer. Chaque client accède à son espace, et à rien d'autre&nbsp;: les données d'une
-          entreprise ne croisent jamais celles d'une autre.</p>
+          <p>En Belgique, sans serveur à fournir. Les données d'une entreprise ne croisent jamais celles d'une autre.</p>
         </article>
         <article class="card" data-rv>
           <h3>Ce qui est anonymisé</h3>
-          <p>Les données personnelles sont anonymisées avant d'entrer dans la chaîne de traitement, jamais après
-          coup. Pour suivre des ventes, il suffit d'avoir des quantités, des dates et des montants.</p>
+          <p>Les données personnelles, avant tout traitement. Pour suivre des ventes, des quantités, des dates et des montants suffisent.</p>
         </article>
         <article class="card" data-rv>
           <h3>La suite</h3>

@@ -296,7 +296,7 @@
           <li><span aria-current="page">Logiciel métier sur mesure</span></li>
         </ol>
       </nav>
-      <div class="hero-tete">
+      <div class="hero-tete hero-tete--visuel">
         <div class="hero-titre">
       <h1 id="h1" data-rv>Logiciel métier sur mesure, fait pour votre <em>façon de travailler</em>.</h1>
         </div>
@@ -306,6 +306,7 @@
         <a href="../contact/" class="btn btn-block">Décrire votre besoin</a>
       </p>
         </div>
+        <div class="hero-visuel mini" aria-hidden="true"><div class="m-carte m-champs"><b>Commande 4512</b><p><span>Client</span><em>Imprimerie Exemple</em></p><p><span>Stock</span><em>Réservé</em></p><p><span>Livraison</span><em>Jeudi</em></p><p><span>Facture</span><em>Prête</em></p></div></div>
       </div>
     </div>
   </section>
@@ -345,7 +346,7 @@
     </div>
   </section>
 
-  <section class="sec-soft" aria-labelledby="s2">
+  <section class="sec-nuit" aria-labelledby="s2">
     <div class="wrap">
       <div class="intro">
         <h2 class="sec-head" id="s2" data-rv>Applications et outils métier sur mesure&nbsp;: quelques exemples</h2>
@@ -353,33 +354,38 @@
       <a class="lnk" href="../articles/logiciel-metier-sur-mesure-ou-logiciel-du-marche/">sur mesure ou
       logiciel du marché, comment choisir</a>.</p>
       </div>
-
-      <div class="g3">
-        <article class="card on-soft" data-rv>
+      <ul class="tuiles">
+        <li class="tuile" data-rv>
+          <div class="mini mini--l" aria-hidden="true"><div class="m-carte m-champs"><b>Espace client</b><p><span>Commande 4512</span><em>Expédiée</em></p><p><span>Facture de novembre</span><em>PDF</em></p></div></div>
           <h3>Portails clients et espaces pro</h3>
           <p>Vos clients se connectent pour voir leurs tarifs, passer commande et retrouver leurs factures. Tout vient de votre logiciel de gestion.</p>
-        </article>
-        <article class="card on-soft" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--n" aria-hidden="true"><ul class="m-liste"><li class="ok">Dossier reçu</li><li class="ok">Validé par le service achats</li><li class="non">Export refait à la main</li></ul></div>
           <h3>Outils internes de traitement</h3>
-          <p>Des dossiers à traiter, à faire valider par plusieurs personnes ou à exporter chaque mois. Aujourd'hui, c'est souvent un tableur partagé que personne n'ose modifier.</p>
-        </article>
-        <article class="card on-soft" data-rv>
+          <p>Des dossiers à traiter, à faire valider ou à exporter chaque mois, à la place du tableur partagé que personne n'ose modifier.</p>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--c" aria-hidden="true"><div class="m-flux"><b>Commande</b><i></i><div><span>Gestion</span><span>Logistique</span></div></div></div>
           <h3>Passerelles et synchronisations</h3>
           <p>Votre boutique, votre gestion et votre logistique s'échangent les données automatiquement. Après une panne, ce qui n'est pas passé est renvoyé.</p>
-        </article>
-        <article class="card on-soft" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--c" aria-hidden="true"><div class="m-carte m-barres"><div><i style="height:50%"></i><i style="height:42%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:88%"></i></div><p>Commandes de la semaine</p></div></div>
           <h3>Tableaux de bord opérationnels</h3>
           <p>Les quelques chiffres dont vous avez besoin pour décider, à jour, sur un seul écran.</p>
-        </article>
-        <article class="card on-soft" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--l" aria-hidden="true"><ul class="m-docs"><li>Demande de prix<em>À valider</em></li><li>Réclamation<em class="nuit">Urgent</em></li></ul></div>
           <h3>Agents branchés sur vos données</h3>
           <p>L'IA lit vos documents ou vos demandes et propose quoi en faire. Une personne valide les décisions importantes.</p>
-        </article>
-        <article class="card on-soft" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--n" aria-hidden="true"><div class="m-code"><p class="moins">Personne n'ose y toucher</p><p class="plus">Documenté</p><p class="plus">Testé</p></div></div>
           <h3>Reprise d'un ancien outil</h3>
-          <p>Vous dépendez d'un vieil outil que personne n'ose plus modifier. Je le documente, je le teste et je corrige ce qui est fragile, avant d'ajouter quoi que ce soit.</p>
-        </article>
-      </div>
+          <p>Je documente votre vieil outil, je le teste et je corrige ce qui est fragile, avant d'ajouter quoi que ce soit.</p>
+        </li>
+      </ul>
       <p class="mention" data-rv>Pour un logiciel ou un outil métier sur mesure près de chez vous&nbsp;:
       <a class="lnk" href="../consultant-ia-liege/">logiciel sur mesure à Liège</a>,
       <a class="lnk" href="../consultant-ia-namur/">à Namur</a>,
@@ -437,21 +443,30 @@
   <section class="sec-soft" aria-labelledby="s3">
     <div class="wrap">
       <h2 class="sec-head" id="s3" data-rv>Comment ça se déroule</h2>
-      <ol class="g3">
-        <li class="card on-soft" data-rv>
-          <p class="n" aria-hidden="true">1</p>
-          <h3>On choisit par quoi commencer</h3>
-          <p>Vous m'expliquez ce qui vous prend du temps. On décide ensemble ce que fera la première version, et ce qui attendra.</p>
+      <ol class="chemin">
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">1</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><ul class="m-liste"><li class="ok">Suivre les commandes</li><li class="ok">Envoyer les factures</li><li class="non">Refaire tout le logiciel</li></ul></div>
+            <h3>On choisit par quoi commencer</h3>
+            <p>Vous m'expliquez ce qui vous prend du temps. On décide ensemble ce que fera la première version, et ce qui attendra.</p>
+          </div>
         </li>
-        <li class="card on-soft" data-rv>
-          <p class="n" aria-hidden="true">2</p>
-          <h3>Une version utilisable, vite</h3>
-          <p>Après quelques semaines, votre équipe l'utilise vraiment et vous dit ce qui va et ce qui ne va pas.</p>
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">2</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><div class="m-carte m-champs"><b>Première version</b><p><span>Suivi des commandes</span><em>En service</em></p><p><span>Factures</span><em>En service</em></p></div></div>
+            <h3>Une version utilisable, vite</h3>
+            <p>Après quelques semaines, votre équipe l'utilise vraiment et vous dit ce qui va et ce qui ne va pas.</p>
+          </div>
         </li>
-        <li class="card on-soft" data-rv>
-          <p class="n" aria-hidden="true">3</p>
-          <h3>On améliore et on complète</h3>
-          <p>On corrige, on ajoute les fonctions utiles et on retire celles dont personne ne se sert.</p>
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">3</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><ul class="m-liste"><li class="ok">Ajouter un export</li><li class="ok">Corriger la recherche</li><li class="non">Retirer un écran inutile</li></ul></div>
+            <h3>On améliore et on complète</h3>
+            <p>On corrige, on ajoute les fonctions utiles et on retire celles dont personne ne se sert.</p>
+          </div>
         </li>
       </ol>
     </div>

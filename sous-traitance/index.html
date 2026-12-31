@@ -288,7 +288,7 @@
           <li><span aria-current="page">Sous-traitance</span></li>
         </ol>
       </nav>
-      <div class="hero-tete">
+      <div class="hero-tete hero-tete--visuel">
         <div class="hero-titre">
       <h1 id="h1" data-rv>Sous-traitance technique pour agences&nbsp;: un développeur <em>en renfort</em>.</h1>
         </div>
@@ -298,6 +298,7 @@
         <a href="../contact/" class="btn btn-block">Parler d'un projet en cours</a>
       </p>
         </div>
+        <div class="hero-visuel mini" aria-hidden="true"><ul class="m-docs"><li>Maquette<em>Vous</em></li><li>Site<em>Vous</em></li><li>Agent IA<em class="nuit">Moi</em></li><li>Contact avec le client<em>Vous</em></li></ul></div>
       </div>
     </div>
   </section>
@@ -308,21 +309,23 @@
         <h2 class="sec-head" id="s1" data-rv>Quand faire appel à un renfort</h2>
         <p class="lead" data-rv>Trois situations reviennent souvent.</p>
       </div>
-
-      <div class="g3">
-        <article class="card" data-rv>
+      <ul class="tuiles">
+        <li class="tuile" data-rv>
+          <div class="mini mini--l" aria-hidden="true"><ul class="m-docs"><li>Projet A<em>Votre équipe</em></li><li>Projet B<em>Votre équipe</em></li><li>Projet C<em class="nuit">Moi</em></li></ul></div>
           <h3>Trop de projets en même temps</h3>
           <p>Vous avez signé trois projets et votre équipe peut en faire deux. Je prends le troisième, ou une partie.</p>
-        </article>
-        <article class="card" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--n" aria-hidden="true"><div class="m-flux"><b>Projet du client</b><i></i><div><span>Le site&nbsp;: vous</span><span>L'IA&nbsp;: moi</span></div></div></div>
           <h3>Personne pour la partie IA</h3>
           <p>Votre client veut connecter l'IA à ses logiciels, ou relier deux systèmes entre eux. Vous faites le site, je fais cette partie-là.</p>
-        </article>
-        <article class="card" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--c" aria-hidden="true"><div class="m-code"><p class="moins">Auteur inconnu</p><p class="moins">Aucune documentation</p><p class="plus">Analysé avant votre offre</p></div></div>
           <h3>Un ancien projet à reprendre</h3>
           <p>Le code vient d'un autre prestataire et personne chez vous ne le connaît. Je l'analyse avant que vous vous engagiez auprès du client.</p>
-        </article>
-      </div>
+        </li>
+      </ul>
       <p class="suite" data-rv>Exemple d'outil né de ce contexte&nbsp;:
       <a class="lnk" href="../articles/brancher-un-mcp-sur-wordpress/">produire des pages WordPress
       sans ouvrir l'administration</a>.</p>

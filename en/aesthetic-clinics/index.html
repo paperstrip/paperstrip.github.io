@@ -264,7 +264,7 @@
           <li><span aria-current="page">Aesthetic clinics</span></li>
         </ol>
       </nav>
-      <div class="hero-tete">
+      <div class="hero-tete hero-tete--visuel">
         <div class="hero-titre">
       <h1 id="h1" data-rv>Filing, copying, replying: your front desk spends its days on it. <em>What if your tools took care of it?</em></h1>
         </div>
@@ -277,6 +277,7 @@
       </p>
       <p class="date-art" data-rv lang="fr"><a href="../../medecins-esthetiques/" hreflang="fr">Version française</a></p>
         </div>
+        <div class="hero-visuel mini" aria-hidden="true"><div class="m-bulle">Can I exercise after the session?</div><div class="m-bulle m-bulle--moi">Draft ready. To be reviewed by the team.</div><ul class="m-docs"><li>Aftercare instructions<em>Ready</em></li></ul></div>
       </div>
     </div>
   </section>
@@ -309,32 +310,38 @@
         <p class="lead" data-rv>Inside the tools your clinic already uses. Nothing new to install: your team keeps its
       habits, and keeps control of everything that goes to a patient.</p>
       </div>
-      <div class="g3">
-        <article class="card" data-rv>
+      <ul class="tuiles">
+        <li class="tuile" data-rv>
+          <div class="mini mini--l" aria-hidden="true"><div class="m-bulle">How long is the recovery?</div><div class="m-bulle m-bulle--moi">Draft ready to review.</div></div>
           <h3>Patient enquiries, answered in draft</h3>
           <p>Replies are drafted from information you have approved (how a treatment works, aftercare, price ranges), straight in your inbox. Your team reviews, adjusts and sends.</p>
-        </article>
-        <article class="card" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--n" aria-hidden="true"><div class="m-carte m-champs"><b>Request</b><p><span>Treatment</span><em>Laser</em></p><p><span>Phone</span><em>Missing</em></p></div></div>
           <h3>Appointment requests, sorted</h3>
           <p>The treatment requested and any missing information are picked out, and the appointment proposal is prepared. Your front desk confirms instead of rebuilding each request.</p>
-        </article>
-        <article class="card" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--c" aria-hidden="true"><ul class="m-docs"><li>Before the visit<em>Ready</em></li><li>Aftercare<em>Ready</em></li></ul></div>
           <h3>Instructions and reminders</h3>
           <p>The before and after care instructions you wrote are prepared for each patient at the right time, together with appointment reminders.</p>
-        </article>
-        <article class="card" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--c" aria-hidden="true"><ul class="m-docs"><li>scan_01.pdf<em>Quote</em></li><li>scan_02.pdf<em>Consent</em></li><li>scan_03.pdf<em class="nuit">To review</em></li></ul></div>
           <h3>Documents filed</h3>
           <p>Quotes, consent forms and correspondence are read by OCR, renamed to your convention and filed in the right record. Doubtful cases are set aside for a person.</p>
-        </article>
-        <article class="card" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--l" aria-hidden="true"><div class="m-flux"><b>Calendar</b><i></i><div><span>Billing</span><span>Patient record</span></div></div></div>
           <h3>No more double entry</h3>
           <p>Your calendar, billing and other tools talk to each other. Information entered once reaches every place it needs to be.</p>
-        </article>
-        <article class="card" data-rv>
+        </li>
+        <li class="tuile" data-rv>
+          <div class="mini mini--n" aria-hidden="true"><div class="m-carte m-barres"><div><i style="height:40%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:78%"></i></div><p>Requests received</p></div></div>
           <h3>Your figures, without spreadsheets</h3>
           <p>Requests received, appointments booked, most requested treatments: gathered in one place and queryable in plain language.</p>
-        </article>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -384,22 +391,38 @@
 
   <section class="sec-soft" aria-labelledby="s5">
     <div class="wrap">
-      <div class="bloc">
-        <div class="bloc-tete">
-          <h2 class="sec-head" id="s5" data-rv>How it starts</h2>
-        </div>
-        <div class="bloc-corps">
-          <ul class="checks checks--rangs">
-        <li data-rv><b>Joint scoping</b> By video call wherever your clinic is. You list the questions and tasks
-        that come back, with their volume; the questions we ask help pin them down and price them. Scoping is not
-        billed.</li>
-        <li data-rv><b>A first type of request</b> Goes live in your tools and is used by your team.</li>
-        <li data-rv><b>Then we move on to other tasks</b> If the first one works well.</li>
-      </ul>
-      <p data-rv>A first automation starts from&nbsp;€500 excluding VAT. The mechanisms described here already run in
-      production in other sectors. Projects are run in English or French.</p>
-        </div>
+      <div class="intro">
+        <h2 class="sec-head" id="s5" data-rv>How it starts</h2>
+        
       </div>
+      <ol class="chemin">
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">1</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><ul class="m-liste"><li class="ok">Patient enquiries</li><li class="ok">Appointments</li><li class="non">Diagnosis</li></ul></div>
+            <h3>Joint scoping</h3>
+            <p>By video call wherever your clinic is. You list the questions and tasks that come back, with their volume; the questions we ask help pin them down and price them. Scoping is not billed.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">2</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><ul class="m-docs"><li>Patient enquiry<em>Reviewed</em></li><li>Patient enquiry<em>Reviewed</em></li></ul></div>
+            <h3>A first type of request</h3>
+            <p>Goes live in your tools and is used by your team.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">3</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><div class="m-choix"><span class="fort">Next task</span><span>Stop here</span></div></div>
+            <h3>Then we move on to other tasks</h3>
+            <p>If the first one works well.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="suite"><p data-rv>A first automation starts from&nbsp;€500 excluding VAT. The mechanisms described here already run in
+      production in other sectors. Projects are run in English or French.</p></div>
     </div>
   </section>
 

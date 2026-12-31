@@ -244,9 +244,10 @@
 
   <section aria-labelledby="s1">
     <div class="wrap">
-      <div class="bloc">
+      <h2 class="sec-head" id="s1">Le parcours</h2>
+      <div class="bloc bloc--photo">
         <div class="bloc-tete">
-          <h2 class="sec-head" id="s1">Le parcours</h2>
+          
           <figure class="portrait"><img src="../assets/img/arnaud-herr-face.webp" width="792" height="792" loading="lazy" decoding="async" alt="Arnaud Herr, consultant IA et développeur freelance"></figure>
         </div>
         <div class="bloc-corps prose" data-rv="cote">
@@ -271,26 +272,40 @@
         <h2 class="sec-head" id="s2" data-rv>La méthode, en quatre points</h2>
         <p class="lead" data-rv>La même sur chaque projet.</p>
       </div>
-
-      <div class="g3">
-        <article class="card" data-rv>
-          <h3>On identifie les tâches ensemble</h3>
-          <p>Vos équipes savent ce qui leur prend du temps. On fait la liste avec elles et on garde les tâches qui reviennent tous les jours.</p>
-        </article>
-        <article class="card" data-rv>
-          <h3>On commence par une seule tâche</h3>
-          <p>Le prix est plus facile à estimer et vous voyez vite si ça marche. On passe ensuite à la suivante.</p>
-        </article>
-        <article class="card" data-rv>
-          <h3>On note le temps passé aujourd'hui</h3>
-          <p>Sans ce chiffre de départ, impossible de savoir ensuite si vous avez gagné du temps.</p>
-        </article>
-        <article class="card" data-rv>
-          <h3>On dit non quand c'est non</h3>
-          <p>Si un logiciel du marché fait le travail, je vous le dis. Si le délai est trop court, je vous le dis avant de commencer.</p>
-        </article>
-      </div>
-
+      <ol class="chemin">
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">1</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><ul class="m-liste"><li class="ok">Classer les factures</li><li class="ok">Répondre aux mêmes mails</li><li class="non">Négocier avec un client</li></ul></div>
+            <h3>On identifie les tâches ensemble</h3>
+            <p>Vos équipes savent ce qui leur prend du temps. On fait la liste avec elles et on garde les tâches qui reviennent tous les jours.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">2</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><ul class="m-docs"><li>Classer les factures<em>D'abord</em></li><li>Répondre aux mails<em class="nuit">Ensuite</em></li></ul></div>
+            <h3>On commence par une seule tâche</h3>
+            <p>Le prix est plus facile à estimer et vous voyez vite si ça marche. On passe ensuite à la suivante.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">3</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><div class="m-temps"><p>Temps passé aujourd'hui</p><i style="width:100%"></i><p>Temps passé ensuite</p><i class="fort" style="width:36%"></i></div></div>
+            <h3>On note le temps passé aujourd'hui</h3>
+            <p>Sans ce chiffre de départ, impossible de savoir ensuite si vous avez gagné du temps.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <span class="etape-n" aria-hidden="true">4</span>
+          <div class="etape-carte">
+            <div class="mini" aria-hidden="true"><div class="m-choix"><span class="fort">Un logiciel existe déjà</span><span>Je le développe</span></div></div>
+            <h3>On dit non quand c'est non</h3>
+            <p>Si un logiciel du marché fait le travail, je vous le dis. Si le délai est trop court, je vous le dis avant de commencer.</p>
+          </div>
+        </li>
+      </ol>
       <p class="mention" data-rv>Pour en savoir plus&nbsp;:
       <a class="lnk" href="../ia-maitrisee/">comment je vérifie ce que l'IA produit</a>.</p>
     </div>
