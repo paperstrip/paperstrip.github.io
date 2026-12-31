@@ -299,7 +299,8 @@
   .mm-carte a{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:17px;color:inherit}
   .mm-carte a::after{content:'';flex:none;width:7px;height:7px;margin-right:3px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
   .mm-carte a:hover::after,.mm-carte a:focus-visible::after{transform:translateX(4px) rotate(45deg)}
-  .mm-carte a[aria-current="page"]{font-weight:600}
+  /* page ouverte : un point a la place de la fleche, sans gras */
+  .mm-carte a[aria-current="page"]::after{width:8px;height:8px;margin-right:2px;border:0;border-radius:50%;background:currentColor;transform:none}
   .mm-bas{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:32px}
   .mm-bas > :last-child{grid-column:1 / -1}
   .mm-l{margin:0 0 6px;font-weight:500;font-size:16px;color:#fff}
