@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="stylesheet" href="assets/site.css?v=2026-12-31f">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-31h">
 
 <script type="application/ld+json">
 {
@@ -478,7 +478,7 @@
         </div>
         <picture class="hero-ecran">
           <source media="(max-width:600px)" srcset="assets/img/cocoon-ecran-mobile.webp" width="532" height="700">
-          <img src="assets/img/cocoon-ecran.webp" srcset="assets/img/cocoon-ecran-1200.webp 1200w, assets/img/cocoon-ecran.webp 1920w" sizes="(max-width:1360px) 92vw, 1274px" width="1920" height="810" decoding="async" alt="Cocoon sur ordinateur et sur téléphone : objectif du mois, chiffre d'affaires, commandes, ventes par mois et newsletter à valider.">
+          <img src="assets/img/cocoon-ecran.webp" srcset="assets/img/cocoon-ecran-1200.webp 1200w, assets/img/cocoon-ecran.webp 1920w" sizes="(max-width:1360px) 92vw, 1274px" width="1920" height="810" fetchpriority="high" decoding="async" alt="Cocoon sur ordinateur et sur téléphone : objectif du mois, chiffre d'affaires, commandes, ventes par mois et newsletter à valider.">
         </picture>
       </div>
     </div>
@@ -489,14 +489,21 @@
     <span>Données de démonstration</span></p>
   </div>
 
-  <div class="wrap parcours">
-    <p data-rv>Freelance, après plus de sept ans à la technique de Wibicom en marketing digital, et en
-    collaboration avec deux agences : Clevermint pour le développement sur mesure, Wecocoon pour l'intelligence
-    artificielle. C'est de cette expérience de terrain que je tire mon
-    approche : savoir trancher entre ce qui mérite d'être construit et ce qui n'en vaut pas la peine.</p>
-  </div>
+  <section id="constat" aria-labelledby="constat-title">
+    <div class="wrap">
+      <div class="constantes">
+        <h2 class="sec-head" id="constat-title" data-rv>Le problème : le travail invisible</h2>
+        <div class="texte texte--fort" data-rv>
+          <p>Des documents ouverts, renommés et classés un par un. Des réponses client réécrites de zéro. Des prix et des
+          stocks encodés à deux endroits.</p>
+          <p>Des personnes compétentes y passent une partie de leur semaine, sur du travail que personne ne facture et que
+          tout le monde paie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section id="paliers" aria-labelledby="paliers-title">
+  <section class="sec-soft" id="paliers" aria-labelledby="paliers-title">
     <div class="wrap">
       <h2 class="sec-head" id="paliers-title" data-rv>Trois niveaux d'intervention</h2>
       <p class="lead" data-rv>Ils s'enchaînent ou se prennent séparément. On démarre là où le retour est le plus net.</p>
@@ -520,22 +527,9 @@
             <a class="lnk" href="consultant-geo/">Consultant GEO</a></p>
         </article>
       </div>
-      <p class="mention" data-rv>Vous êtes une agence ou un studio, pas le client final ? Le renfort technique
+      <p class="mention" data-rv>Vous êtes une agence ou un studio, pas le client final&nbsp;? Le renfort technique
       aux couleurs de votre agence se traite à part, sans que j'apparaisse jamais devant votre client :
       <a class="lnk" href="sous-traitance/">la sous-traitance</a>.</p>
-    </div>
-  </section>
-
-  <section class="sec-soft" id="constat" aria-labelledby="constat-title">
-    <div class="wrap">
-      <div class="constantes">
-        <h2 class="sec-head" id="constat-title" data-rv>Le problème : le travail invisible</h2>
-        <div class="texte" data-rv>
-          <p>La plupart des entreprises que je rencontre ne manquent pas d'outils. Elles en ont souvent trop. Un ERP, un CRM, une boutique en ligne, et deux ou trois tableurs qui font le joint entre les trois sans que personne ne sache lequel fait foi.</p>
-          <p><b>Conséquence :</b> l'information se disperse. Les documents arrivent par mail, quelqu'un les ouvre un par un, les renomme et les classe. Une réponse client est réécrite de zéro alors que le même cas s'est présenté vingt fois depuis janvier. Les stocks et les prix sont ressaisis à deux endroits, et un jour les deux ne disent plus la même chose.</p>
-          <p><b>Le résultat :</b> des personnes compétentes passent une partie de leur semaine sur du travail répétitif que personne ne facture et que tout le monde paie.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -558,16 +552,6 @@
           <p class="ligne-type">Automatisation</p>
           <h3>Un audit de référencement qui se fait tout seul</h3>
           <p>Un rapport par mois, pour une vingtaine de centimes. <a class="lnk" href="articles/combien-coute-une-automatisation-ia/">Le détail du calcul</a></p>
-        </li>
-        <li class="ligne" data-rv>
-          <p class="ligne-type">Adoption</p>
-          <h3>Une extension de navigateur que le client étend à toute son équipe</h3>
-          <p>Installée pour un test, le client la déploie maintenant chez ses cinq autres employés.</p>
-        </li>
-        <li class="ligne" data-rv>
-          <p class="ligne-type">Exploitation</p>
-          <h3>Une supervision qui prévient avant le client</h3>
-          <p>Dix sites clients sous surveillance.</p>
         </li>
         <li class="ligne" data-rv>
           <p class="ligne-type">Production</p>
@@ -616,7 +600,8 @@
     <figure class="mani" data-rv data-fond="v4">
       <blockquote>
         <p>La technologie n'est pas le sujet. Ce qui compte, c'est ce qu'elle enlève du quotidien de quelqu'un.</p>
-        <footer><a class="lnk" href="a-propos/">Arnaud Herr</a>, dix ans de développement web, du front-end à la direction technique.</footer>
+        <footer><a class="lnk" href="a-propos/">Arnaud Herr</a>, freelance, dix ans de développement web. Plus de sept ans à la
+        technique de Wibicom, aujourd'hui en collaboration avec Clevermint et Wecocoon.</footer>
       </blockquote>
     </figure>
   </section>
@@ -628,88 +613,58 @@
         <div class="points">
           <div class="point" data-rv>
             <h3>Vous parlez à la personne qui construit</h3>
-            <p>Pas de chef de projet qui traduit, pas d'équipe qu'on ne verra jamais. Celui qui chiffre est celui qui écrit le code, et c'est aussi lui qui répond quand ça coince.</p>
+            <p>Celui qui chiffre est celui qui écrit le code, et c'est aussi lui qui répond quand ça coince.</p>
           </div>
           <div class="point" data-rv>
             <h3>On commence petit, exprès</h3>
-            <p>Un seul cas d'usage mis en production vite et jugé en conditions réelles. Un périmètre étroit coûte moins cher à mener qu'un grand projet, et il se juge sur des faits au lieu d'une promesse. Dès 500&nbsp;€ HT pour un premier agent, chiffré avant de commencer.</p>
+            <p>Un seul cas d'usage, mis en service vite et jugé sur des faits. Dès 500&nbsp;€ HT pour un premier agent.</p>
           </div>
           <div class="point" data-rv>
             <h3>On mesure avant, puis après</h3>
-            <p>Le temps passé sur le geste répétitif est chiffré avant qu'on touche à quoi que ce soit. Sans ce point de départ, personne ne peut dire si le projet a servi.</p>
+            <p>Le temps passé est chiffré avant de toucher à quoi que ce soit. <a class="lnk" href="consultance/">Le déroulé, du cadrage au déploiement</a></p>
           </div>
           <div class="point" data-rv>
-            <h3>Dix ans de développement web</h3>
-            <p>Du front-end à la direction technique. Un profil full stack, et des systèmes qui tournent encore.</p>
+            <h3>Vos données restent en Europe</h3>
+            <p>Modèles d'IA sur serveurs européens. Rien n'est conservé, rien ne sert à entraîner un modèle. <a class="lnk" href="articles/ia-rgpd-ai-act-donnees-entreprise/">Le RGPD et l'AI Act en détail</a></p>
           </div>
         </div>
       </div>
-      <p class="mention" data-rv>La méthode de production, elle, est détaillée à part :
-      <a class="lnk" href="ia-maitrisee/">comment je tiens l'IA au lieu de la subir</a>.</p>
     </div>
   </section>
 
-  <section class="sec-soft" id="methode" aria-labelledby="methode-title">
+  <section class="sec-soft" aria-labelledby="lire-title">
     <div class="wrap">
-      <div class="constantes">
-        <h2 class="sec-head" id="methode-title" data-rv>Le cadrage vient toujours avant le reste</h2>
-        <div class="texte" data-rv>
-          <p>Avant de chiffrer quoi que ce soit, on regarde ensemble ce qui vous coûte du temps
-      aujourd'hui et ce qu'une automatisation demanderait. Vous apportez vos tâches et le temps qu'elles
-      prennent, j'apporte les questions et le chiffrage. C'est la première étape de la
-      <a class="lnk" href="consultance/">consultance</a>, et c'est là que se joue si un chantier vaut la peine.</p>
-          <p><a class="lnk" href="consultance/">Voir le déroulé, du cadrage au déploiement</a></p>
-          <p>Et pour voir comment ça se passe une fois lancé :
-          <a class="lnk" href="articles/">les articles écrits depuis des projets réels</a>.</p>
-        </div>
+      <h2 class="sec-head" id="lire-title" data-rv>À lire avant de se lancer</h2>
+      <div class="niveaux">
+        <article class="niveau" data-rv>
+          <h3><a href="articles/quelle-tache-automatiser-en-premier/">Quelle tâche automatiser en premier&nbsp;?</a></h3>
+          <p>Quatre critères pour choisir la première tâche à confier à un agent IA.</p>
+        </article>
+        <article class="niveau" data-rv>
+          <h3><a href="articles/combien-coute-une-automatisation-ia/">Combien coûte une automatisation IA&nbsp;?</a></h3>
+          <p>Les prix en Belgique, et un coût de fonctionnement mesuré.</p>
+        </article>
+        <article class="niveau" data-rv>
+          <h3><a href="articles/logiciel-metier-sur-mesure-ou-logiciel-du-marche/">Sur mesure ou logiciel du marché&nbsp;?</a></h3>
+          <p>Les trois signaux qui justifient un logiciel développé pour vous.</p>
+        </article>
       </div>
+      <p class="mention" data-rv><a class="lnk" href="articles/">Tous les articles, écrits depuis des projets réels</a>, et
+      <a class="lnk" href="ia-maitrisee/">la méthode pour garder l'IA sous contrôle</a>.</p>
     </div>
   </section>
 
-  <section aria-labelledby="cadre-title">
-    <div class="wrap">
-      <h2 class="sec-head" id="cadre-title" data-rv>Vos données travaillent pour vous, et pour personne d'autre</h2>
-      <p class="lead" data-rv>RGPD, AI Act, entraînement des modèles : les questions que pose votre délégué à la
-          protection des données ont une réponse écrite avant la première ligne de code. Six garanties, qui ne se
-          renégocient pas en cours de route. Le détail est dans
-          <a class="lnk" href="articles/ia-rgpd-ai-act-donnees-entreprise/">l'article sur le RGPD et l'AI Act</a>.</p>
-      <div class="points points--3">
-        <div class="point" data-rv>
-          <h3>Une IA sur serveurs européens</h3>
-          <p>Les modèles d'IA tournent sur des serveurs situés en Europe, via une plateforme européenne soumise au RGPD et encadrée par un contrat de sous-traitance des données. Les modèles hébergés hors d'Europe sont refusés. Rien ne passe par un service d'IA grand public.</p>
-        </div>
-        <div class="point" data-rv>
-          <h3>Aucun entraînement sur vos données</h3>
-          <p>Rétention nulle de bout en bout : ni la plateforme ni le fournisseur du modèle ne conservent vos demandes, et elles n'entraînent aucun modèle. Vos documents, vos clients et vos chiffres servent à traiter votre demande, puis s'arrêtent là.</p>
-        </div>
-        <div class="point" data-rv>
-          <h3>Conçu pour l'AI Act</h3>
-          <p>Chaque cas d'usage est classé selon le règlement européen sur l'IA dès le cadrage. Ceux qui lisent un texte préparé par l'IA le savent, et un humain tranche partout où la décision engage l'entreprise.</p>
-        </div>
-        <div class="point" data-rv>
-          <h3>Anonymisation avant traitement</h3>
-          <p>Les données personnelles sont retirées ou masquées avant d'entrer dans la chaîne, jamais après coup.</p>
-        </div>
-        <div class="point" data-rv>
-          <h3>Sites et plateformes hébergés en Belgique</h3>
-          <p>Les sites, interfaces et applications livrés tournent sur notre infrastructure en Belgique, bases de données comprises.</p>
-        </div>
-        <div class="point" data-rv>
-          <h3>Traçabilité de bout en bout</h3>
-          <p>Chaque traitement laisse une trace : ce qui est entré, ce qui en est sorti, et quand. Vous remontez le fil d'une décision automatisée sans dépendre de personne.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bande" id="contact" aria-labelledby="contact-title">
+  <section class="bande bande--fin" id="contact" aria-labelledby="contact-title">
     <div class="cta" data-rv data-fond="v5">
       <div class="cta-in">
         <div>
           <h2 id="contact-title">Vous avez un chantier en tête, ou seulement un doute ?</h2>
           <p>Un appel, sans engagement. Vous repartez en sachant par quel palier commencer, ce que ça demande comme travail et ce que vous pouvez en attendre.</p>
         </div>
-        <a href="contact/" class="btn btn-block">En parler</a>
+        <div class="cta-actions">
+          <a href="contact/" class="btn btn-block">En parler</a>
+          <a class="lnk" href="tel:+32477672928">ou appelez le +32 477 67 29 28</a>
+        </div>
       </div>
     </div>
   </section>
