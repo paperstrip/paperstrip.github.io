@@ -64,8 +64,11 @@ const gabarit = (titre, gauche, droite, classe) => `<!DOCTYPE html><html lang="f
    cote ne se confondent pas. Le titre est lu dans le <h1> de la page, qui
    reste la seule source. Les pages en noindex n'ont pas d'image. */
 const cibles = [{
-  /* Meme phrase et meme ligne que la banniere LinkedIn. */
-  sortie: 'assets/og.jpg',
+  /* Meme phrase et meme ligne que la banniere LinkedIn. LinkedIn garde les
+     images en memoire par adresse : si le visuel change, changer aussi le nom
+     du fichier ici et dans les pages. assets/og.jpg reste pour les anciens
+     partages. */
+  sortie: 'assets/og-partage.jpg',
   html: gabarit('Personne ne travaille comme vous.<br><em>Vos outils devraient le savoir.</em>',
     'Agents IA, logiciels sur mesure, sites web', 'arnaudherr.be', 'accroche'),
 }, {
