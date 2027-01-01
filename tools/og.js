@@ -40,11 +40,14 @@ const gabarit = (titre, gauche, droite, classe) => `<!DOCTYPE html><html lang="f
   .trait{width:64px;height:3px;background:${ACCENT};margin-bottom:34px}
   h1{font-size:64px;font-weight:400;line-height:1.1;letter-spacing:-.025em;max-width:17ch}
   h1 em{color:#DAD1F2;font-style:normal}
+  h1.accroche{font-size:60px;font-weight:500;line-height:1.18;letter-spacing:-.03em;max-width:none;white-space:nowrap}
+  .sans-trait .trait{display:none}
+  .sans-trait .bas{font-size:25px;color:#fff}
   h1.art{font-size:56px;max-width:22ch}
   h1.art.long{font-size:48px;max-width:25ch}
   .bas{display:flex;justify-content:space-between;align-items:flex-end;
     font-size:23px;color:rgba(255,255,255,.66);letter-spacing:.005em}
-</style></head><body>
+</style></head><body class="${classe === 'accroche' ? 'sans-trait' : ''}">
   <p class="marque">Arnaud Herr<i>.</i></p>
   <div>
     <div class="trait"></div>
@@ -61,9 +64,14 @@ const gabarit = (titre, gauche, droite, classe) => `<!DOCTYPE html><html lang="f
    cote ne se confondent pas. Le titre est lu dans le <h1> de la page, qui
    reste la seule source. Les pages en noindex n'ont pas d'image. */
 const cibles = [{
+  /* Meme phrase et meme ligne que la banniere LinkedIn. */
   sortie: 'assets/og.jpg',
-  html: gabarit('Intégration IA en entreprise&nbsp;: on commence par <em>ce qui vous coûte le plus de temps</em>.',
-    'Agents IA &middot; Logiciels sur mesure &middot; Consultance', 'Bruxelles et Wallonie', 'art'),
+  html: gabarit('Personne ne travaille comme vous.<br><em>Vos outils devraient le savoir.</em>',
+    'Agents IA, logiciels sur mesure, sites web', 'arnaudherr.be', 'accroche'),
+}, {
+  sortie: 'assets/og-en.jpg',
+  html: gabarit('No one works quite like you.<br><em>Your tools should know that.</em>',
+    'AI agents, custom software, websites', 'arnaudherr.be', 'accroche'),
 }];
 const dossierArticles = path.join(RACINE, 'articles');
 for (const slug of fs.readdirSync(dossierArticles).sort()) {
